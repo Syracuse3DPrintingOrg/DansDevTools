@@ -1,0 +1,17 @@
+title = "Blade Fuse Colours"
+group = "Power"
+words = "blade fuse ato atc mini maxi car colour color amp automotive"
+says = "10 A red, 15 A blue, 20 A yellow, 30 A green."
+columns = ["Rating", "Mini, regular (ATO, ATC)", "Maxi"]
+swatches = [1, 2]
+rows = [
+  ["1 A", "black", ""], ["2 A", "grey", ""], ["3 A", "violet", ""], ["4 A", "pink", ""], ["5 A", "tan", ""], ["7.5 A", "brown", ""], ["10 A", "red", ""], ["15 A", "blue", ""], ["20 A", "yellow", "yellow"], ["25 A", "clear", "grey"], ["30 A", "green", "green"], ["35 A", "teal", "brown"], ["40 A", "orange", "orange"], ["50 A", "", "red"], ["60 A", "", "blue"], ["70 A", "", "tan"], ["80 A", "", "clear"], ["100 A", "", "violet"],
+]
+
+[[sources]]
+name = "Littelfuse, ATO, MINI and MAXI blade fuses"
+url = "https://www.farnell.com/datasheets/82316.pdf"
+
+[[sources]]
+name = "Wikipedia, Automotive fuse"
+url = "https://en.wikipedia.org/wiki/Automotive_fuse"

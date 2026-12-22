@@ -1,0 +1,26 @@
+title = "AVR ICSP, 6 Pin"
+group = "Debug"
+words = "icsp isp avr arduino spi programmer usbasp 6 pin"
+says = "SPI with reset: 1 MISO, 3 SCK, 4 MOSI, 5 reset, 2 supply, 6 ground."
+view = "Looking down on the board's header"
+flip = "Looking into the cable's plug"
+shape = "header2"
+rows = ["2 4 6", "1 3 5"]
+pitch = 2.54
+notes = ["The 10 pin version: 1 MOSI, 2 supply, 5 reset, 7 SCK, 9 MISO, and 4, 6, 8, 10 ground.", "On an Uno this header has 5 V on pin 2."]
+pins = [["1", "MISO", "bus", "Data from the chip"], ["2", "VCC", "power", ""], ["3", "SCK", "bus", "Clock"], ["4", "MOSI", "bus", "Data to the chip"], ["5", "RESET", "ctl", "Held low while programming"], ["6", "GND", "gnd", ""]]
+
+[[sources]]
+name = "Microchip, AVRISP mkII user guide"
+url = "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-42093-AVR-ISP-mkII_UserGuide.pdf"
+face = "Figure 2-3, connector with 1 3 5 in the left column and 2 4 6 in the right"
+
+[[sources]]
+name = "Arduino, UNO R3 full pinout"
+url = "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf"
+face = "Page 4, both ICSP headers from above, numbered, 5 V on pin 2"
+
+[[sources]]
+name = "KiCad, AVR-ISP-6 and AVR-ISP-10 symbols"
+url = "https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/6.0.0/Connector.kicad_sym"
+face = "Pin numbers and names, no picture"

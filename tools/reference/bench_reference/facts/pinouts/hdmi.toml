@@ -1,0 +1,39 @@
+title = "HDMI Socket"
+group = "Video"
+words = "hdmi type a tmds dvi monitor tv arc cec"
+says = "19 pins. 18 is 5 V from the source, 19 tells it a screen is there."
+view = "Looking into the socket, with the wide side at the top"
+flip = "Looking at the plug's end, with the wide side at the top"
+shape = "hdmi"
+rows = ["19 17 15 13 11 9 7 5 3 1", "18 16 14 12 10 8 6 4 2"]
+shift = [0, 0.5]
+notes = ["No picture: check for 5 V on 18, then for more than 2 V on 19.", "Pins 15 and 16 are I2C to the screen's EDID, at address 0x50."]
+pins = [
+  ["1", "Data2 +", "io", ""], ["2", "Data2 shield", "gnd", ""], ["3", "Data2 \u2212", "io", ""], ["4", "Data1 +", "io", ""], ["5", "Data1 shield", "gnd", ""], ["6", "Data1 \u2212", "io", ""], ["7", "Data0 +", "io", ""], ["8", "Data0 shield", "gnd", ""], ["9", "Data0 \u2212", "io", ""], ["10", "Clock +", "io", ""], ["11", "Clock shield", "gnd", ""], ["12", "Clock \u2212", "io", ""],
+  ["13", "CEC", "ctl", "One wire control between the boxes"], ["14", "Utility, HEAC+", "ctl", "ARC and Ethernet"], ["15", "SCL", "bus", "DDC clock"], ["16", "SDA", "bus", "DDC data"], ["17", "GND", "gnd", "For DDC, CEC and ARC"], ["18", "+5 V", "power", "From the source, 55 mA at least"], ["19", "Hot plug, HEAC\u2212", "ctl", "High when a screen is there"],
+]
+
+[[sources]]
+name = "Switchcraft, drawing RAVHD19TR, HDMI type A socket"
+url = "https://www.switchcraft.com/assets/1/24/RAVHD19TR_CD.pdf"
+face = "Socket from the front, standing on its end, with pins 1, 2, 18 and 19 marked"
+
+[[sources]]
+name = "CUI Devices, HD01-19-RA-TH datasheet"
+url = "https://www.sameskydevices.com/product/resource/hd01-19-ra-th.pdf"
+face = "Socket from the front, standing on its end, and the pin table"
+
+[[sources]]
+name = "Wikipedia, HDMI"
+url = "https://en.wikipedia.org/wiki/HDMI"
+face = "Socket from the front, wide side at the top, and the pin table"
+
+[[sources]]
+name = "Texas Instruments, TPD12S016 datasheet"
+url = "https://www.ti.com/lit/ds/symlink/tpd12s016.pdf"
+face = "5 V at 55 mA, and 2.0 V as the least hot plug level"
+
+[[sources]]
+name = "Wikipedia, Extended Display Identification Data"
+url = "https://en.wikipedia.org/wiki/Extended_Display_Identification_Data"
+face = "I2C address 0x50"

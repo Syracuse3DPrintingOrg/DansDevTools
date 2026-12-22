@@ -1,0 +1,30 @@
+title = "Battery State of Charge"
+group = "Power"
+words = "battery percent state of charge soc voltage lead acid lifepo4 li-ion resting"
+says = "At rest. Lead acid needs 6 hours or more after charging or use. Under load it reads low, on charge it reads high."
+columns = ["Charge", "12 V lead acid, deep cycle", "Li-ion cell", "LiFePO\u2084 cell", "LiFePO\u2084, 4 cells"]
+notes = ["LiFePO\u2084 hardly changes from 90 to 20%, so voltage says little there. Count amp hours instead.", "Lead acid is a Trojan flooded battery. An AGM reads about 0.1 V higher. A car battery is empty at 11.9 V.", "The lithium columns are typical figures. Makers' own tables differ, most of all under 20%."]
+rows = [
+  ["100%", "12.7 V", "4.20 V", "3.40 V", "13.6 V"], ["90%", "12.6 V", "4.06 V", "3.35 V", "13.4 V"], ["80%", "12.5 V", "3.98 V", "3.32 V", "13.3 V"], ["70%", "12.4 V", "3.92 V", "3.30 V", "13.2 V"], ["60%", "12.2 V", "3.87 V", "3.27 V", "13.1 V"], ["50%", "12.1 V", "3.82 V", "3.26 V", "13.0 V"],
+  ["40%", "12.0 V", "3.79 V", "3.25 V", "13.0 V"], ["30%", "11.8 V", "3.77 V", "3.22 V", "12.9 V"], ["20%", "11.7 V", "3.74 V", "3.20 V", "12.8 V"], ["10%", "11.5 V", "3.68 V", "3.00 V", "12.0 V"], ["0%", "", "3.00 V", "2.50 V", "10.0 V"],
+]
+
+[[sources]]
+name = "Trojan Battery, User's Guide, Table 7"
+url = "https://cdn.shopify.com/s/files/1/0656/3128/9563/files/Trojan_User_Guide.pdf"
+
+[[sources]]
+name = "Battery University, BU-903: How to Measure State-of-charge (BCI table)"
+url = "https://batteryuniversity.com/article/bu-903-how-to-measure-state-of-charge"
+
+[[sources]]
+name = "Renogy, LiFePO4 Voltage Chart"
+url = "https://www.renogy.com/blogs/general-solar/lifepo4-voltage-chart"
+
+[[sources]]
+name = "EcoFlow, LiFePO4 Voltage Chart"
+url = "https://www.ecoflow.com/ph/blog/lifepo4-voltage-chart"
+
+[[sources]]
+name = "Benzo Energy, Voltage and capacity of an 18650 Li-ion battery"
+url = "https://www.benzoenergy.com/blog/post/what-is-the-relationship-between-voltage-and-capacity-of-18650-li-ion-battery.html"

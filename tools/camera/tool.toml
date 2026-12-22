@@ -1,0 +1,21 @@
+name = "camera"
+version = "0.2.1"
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/tools/camera"
+title = "Inspection Camera"
+description = "A USB microscope or webcam as an inspection station: look closely, measure, compare with a good board, read codes and markings, keep pictures and reports"
+port = 8890
+health = "/healthz"
+health_says = "ok"
+kiosk = "/panel"
+summary = "/api/summary"
+category = "Measure"
+groups = ["video"]
+apt = ["tesseract-ocr"]
+notes = "Any USB camera that works on Linux without a driver of its own (UVC) will do. The camera is on only while somebody looks at it or a time lapse runs, and one program at a time can use it. It sets nothing but the camera's own exposure, focus, light and colour, which the camera forgets when it is unplugged, so there is no writes switch. The camera and its pictures are seen on the device's own screen only, until somebody there allows other computers; there is no sign-in after that. Pictures, clips and inspections are kept in /var/lib/camera. Reading printed text uses Tesseract; codes are read without it. Network cameras belong to GlanceCam. /panel?demo=1 shows it on a made-up board."
+
+[[accessories]]
+name = "USB microscope or webcam"
+usb_class = "0e"
+note = "JPEG at 1280 x 720 or better, 30 a second, gives the smoothest picture. A focus that can be set from the program and a light are worth having."

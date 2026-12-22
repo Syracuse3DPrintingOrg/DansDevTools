@@ -1,0 +1,13 @@
+name = "launcher"
+version = "0.5.1"
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/tools/launcher"
+title = "Launcher"
+description = "The device's home screen: every tool on it, a panel that pulls down, notifications, files and settings"
+port = 8700
+health = "/healthz"
+health_says = "ok"
+kiosk = "/"
+home = true
+notes = "Installing it gives the screen to the launcher: other tools' own kiosk screens are removed, and their pages open inside it instead, so no tool has to give up the screen for another. Tools installed later open inside it too. A tool shows here once it is installed and answers its health check. A small root service (ddt-launcher-helper) starts and stops tools, sets the brightness, takes screenshots, joins Wi-Fi, copies files to USB sticks and restarts the device, only when asked on the device's own screen. It needs about 40 MB of memory; the kiosk's Chromium about 500 MB more, so use a board with 2 GB or more."

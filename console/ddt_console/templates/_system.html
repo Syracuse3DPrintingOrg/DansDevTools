@@ -1,0 +1,44 @@
+<div class="grid-2">
+<section class="card">
+  <div class="card-header"><h2>System</h2>{% if f %}<span class="hint">Read {{ d.facts_at|ago }}</span>{% endif %}</div>
+  {% if f %}
+  {% set mem = (f.mem or "").split() %}{% set disk = (f.disk or "").split() %}
+  <dl class="facts">
+    <dt>Model</dt><dd>{{ f.model or "" }}</dd>
+    <dt>Host name</dt><dd class="mono">{{ f.hostname or "" }}</dd>
+    <dt>OS</dt><dd>{{ f.os or "" }}</dd>
+    <dt>Kernel</dt><dd class="mono">{{ f.kernel or "" }}</dd>
+    <dt>Uptime</dt><dd>{{ (f.uptime or "")|duration }}</dd>
+    <dt>Load</dt><dd>{{ f.load or "" }}</dd>
+    <dt>Memory</dt><dd>{% if mem|length == 2 %}{{ mem[1]|kib }} free of {{ mem[0]|kib }}{% endif %}</dd>
+    <dt>Storage</dt><dd>{% if disk|length == 2 %}{{ disk[1]|kib }} free of {{ disk[0]|kib }}{% endif %}</dd>
+    <dt>Temperature</dt><dd>{% if f.temp %}{{ "%.1f"|format(f.temp|int / 1000) }} °C{% endif %}</dd>
+  </dl>
+  {% else %}<div class="empty">Not read yet.{% if not d.ssh_user %} Set an SSH user in Configuration.{% endif %}</div>{% endif %}
+</section>
+<section class="card">
+  <div class="card-header"><h2>Power</h2></div>
+  <dl class="facts">
+    {% if d.config.power %}<dt>Supply</dt><dd>{{ d.config.power }}</dd>{% endif %}
+    {% if f.input_volts and f.input_volts[0].isdigit() %}<dt>Input</dt><dd>{{ f.input_volts }}</dd>{% endif %}
+    {% if f.volts and f.volts[0].isdigit() %}<dt>Core</dt><dd>{{ f.volts }}</dd>{% endif %}
+    <dt>Throttling</dt><dd>{% for line in throttle_text(f.throttled) %}<div{% if not line.startswith('No ') %} class="warn"{% endif %}>{{ line }}</div>{% endfor %}</dd>
+  </dl>
+</section>
+</div>
+
+<section class="card">
+  <div class="card-header"><h2>Connections</h2></div>
+  <div class="table-wrap">
+  <table class="table">
+  <thead><tr><th>Interface</th><th>State</th><th>Addresses</th></tr></thead>
+  <tbody>{% for n in f.net or [] %}<tr><td class="mono">{{ n.name }}</td><td>{{ n.state }}</td><td class="mono">{{ n.addresses|join(" ") }}</td></tr>{% else %}<tr><td colspan="3" class="hint">None read</td></tr>{% endfor %}</tbody>
+  </table>
+  </div>
+  <div class="grid-2">
+    <div><h3>USB</h3>
+      <ul class="plain">{% for u in f.usb or [] %}{% if not u.product.startswith("xHCI") and u.id not in ("1d6b:0002", "1d6b:0003") %}<li><code>{{ u.id }}</code> {{ u.product }}</li>{% endif %}{% else %}<li class="hint">None read</li>{% endfor %}</ul></div>
+    <div><h3>Displays</h3>
+      <ul class="plain">{% for x in f.displays or [] %}{% if "Writeback" not in x.connector %}<li>{{ x.connector }}: {{ x.status }}</li>{% endif %}{% else %}<li class="hint">None read</li>{% endfor %}</ul></div>
+  </div>
+</section>

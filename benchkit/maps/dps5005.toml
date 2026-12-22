@@ -1,0 +1,125 @@
+# DPS5005 programmable supply module (communication version), Modbus RTU.
+#
+# NOT VERIFIED ON HARDWARE. From the maker's (RDTech, later Riden) "DPS5005
+# communication protocol" sheet as circulated by the community, and the
+# open-source opendps and dps-modbus projects, which use the same registers.
+
+format = "ddt-register-map/1"
+id = "dps5005"
+title = "DPS5005 supply module"
+manufacturer = "RDTech"
+model = "DPS5005"
+kind = "supply"
+transport = "rtu"
+verified_on_hardware = false
+sources = [
+  "RDTech DPS5005 communication protocol sheet (community copy)",
+  "Community dps-modbus Python library (same holding registers)",
+]
+notes = """
+Only the communication version (with its USB or Bluetooth board) speaks Modbus.
+Factory line settings 9600 baud 8N1, address 1. The model register reads 5005;
+a DPS5015 or DPS5020 reads its own number and uses different current scales,
+so this map refuses them. The input voltage must be at least 10 percent above
+the output voltage asked for: the module will not regulate otherwise.
+"""
+word_order = "big"
+
+[defaults]
+unit = 1
+baudrate = 9600
+parity = "N"
+bytesize = 8
+stopbits = 1
+
+[registers.voltage_set]
+address = 0x00
+scale = 0.01
+unit = "V"
+measure = "setpoint"
+access = "rw"
+min = 0.0
+max = 50.0
+description = "Output voltage setpoint"
+
+[registers.current_set]
+address = 0x01
+scale = 0.001
+unit = "A"
+measure = "setpoint"
+access = "rw"
+min = 0.0
+max = 5.0
+description = "Current limit setpoint"
+
+[registers.voltage]
+address = 0x02
+scale = 0.01
+unit = "V"
+measure = "voltage"
+
+[registers.current]
+address = 0x03
+scale = 0.001
+unit = "A"
+measure = "current"
+
+[registers.power]
+address = 0x04
+scale = 0.01
+unit = "W"
+measure = "power"
+
+[registers.input_voltage]
+address = 0x05
+scale = 0.01
+unit = "V"
+measure = "voltage"
+
+[registers.key_lock]
+address = 0x06
+measure = "state"
+enum = { 0 = "Unlocked", 1 = "Locked" }
+
+[registers.protection]
+address = 0x07
+measure = "state"
+enum = { 0 = "None", 1 = "Over-voltage", 2 = "Over-current", 3 = "Over-power" }
+faults = { 1 = "Over-voltage protection tripped", 2 = "Over-current protection tripped", 3 = "Over-power protection tripped" }
+
+[registers.regulation]
+address = 0x08
+measure = "state"
+enum = { 0 = "Constant voltage", 1 = "Constant current" }
+
+[registers.output_enable]
+address = 0x09
+measure = "state"
+access = "rw"
+min = 0
+max = 1
+enum = { 0 = "Off", 1 = "On" }
+
+[registers.model_id]
+address = 0x0B
+measure = "other"
+
+[registers.firmware]
+address = 0x0C
+measure = "other"
+
+[identify]
+register = "model_id"
+min = 5005
+max = 5005
+note = "Other DPS models use other current scales."
+
+[supply]
+voltage_set = "voltage_set"
+current_set = "current_set"
+output_enable = "output_enable"
+output_on = 1
+output_off = 0
+voltage_out = "voltage"
+current_out = "current"
+power_out = "power"

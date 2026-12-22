@@ -1,0 +1,43 @@
+title = "ESP32-S3-DevKitC-1"
+group = "Boards"
+words = "esp32 s3 esp32s3 devkit devkitc 44 pin espressif"
+says = "3.3 V logic. Boot pins are 0, 3, 45 and 46; USB is on 19 and 20."
+view = "From above, with the antenna at the top and USB at the bottom"
+flip = "From underneath the board"
+shape = "board"
+usb = "bottom"
+antenna = "top"
+columns = ["3V3a 3V3b RST 4 5 6 7 15 16 17 18 8 3 46 9 10 11 12 13 14 5V GND1", "GND2 TX RX 1 2 42 41 40 39 38 37 36 35 0 45 48 47 21 20 19 GND3 GND4"]
+notes = [
+  "GPIO35, 36 and 37 are taken by the memory on boards with octal flash or PSRAM (the R8 and WROOM-2 modules).",
+  "The colour LED is on GPIO48 on version 1.0 of the board and GPIO38 on version 1.1.",
+  "GPIO0 low at reset starts the download mode.",
+]
+pins = [
+  ["3V3a", "3.3 V", "v3", "Supply"], ["3V3b", "3.3 V", "v3", "Supply"], ["RST", "RST", "ctl", "Low resets the chip"], ["4", "GPIO4", "io", "ADC1, touch"], ["5", "GPIO5", "io", "ADC1, touch"], ["6", "GPIO6", "io", "ADC1, touch"], ["7", "GPIO7", "io", "ADC1, touch"], ["15", "GPIO15", "io", "ADC2, U0RTS"], ["16", "GPIO16", "io", "ADC2, U0CTS"], ["17", "GPIO17", "io", "ADC2, U1TXD"], ["18", "GPIO18", "io", "ADC2, U1RXD"],
+  ["8", "GPIO8", "io", "ADC1, touch"], ["3", "GPIO3", "care", "Boot pin: picks where JTAG comes from. ADC1"], ["46", "GPIO46", "care", "Boot pin: must be low to download"], ["9", "GPIO9", "io", "ADC1, touch"], ["10", "GPIO10", "io", "ADC1, touch, SPI2 CS"], ["11", "GPIO11", "io", "ADC2, touch, SPI2 MOSI"], ["12", "GPIO12", "io", "ADC2, touch, SPI2 CLK"], ["13", "GPIO13", "io", "ADC2, touch, SPI2 MISO"], ["14", "GPIO14", "io", "ADC2, touch"],
+  ["5V", "5 V", "power", "Supply"], ["GND1", "GND", "gnd", ""],
+  ["GND2", "GND", "gnd", ""], ["TX", "GPIO43", "bus", "U0TXD, to the USB chip"], ["RX", "GPIO44", "bus", "U0RXD, from the USB chip"], ["1", "GPIO1", "io", "ADC1, touch"], ["2", "GPIO2", "io", "ADC1, touch"], ["42", "GPIO42", "io", "JTAG MTMS"], ["41", "GPIO41", "io", "JTAG MTDI"], ["40", "GPIO40", "io", "JTAG MTDO"], ["39", "GPIO39", "io", "JTAG MTCK"], ["38", "GPIO38", "io", "Colour LED on board version 1.1"],
+  ["37", "GPIO37", "care", "Taken by octal memory"], ["36", "GPIO36", "care", "Taken by octal memory"], ["35", "GPIO35", "care", "Taken by octal memory"], ["0", "GPIO0", "care", "Boot button: low at reset starts the download mode"], ["45", "GPIO45", "care", "Boot pin: sets the flash voltage. Leave it low"], ["48", "GPIO48", "io", "Colour LED on board version 1.0"], ["47", "GPIO47", "io", ""], ["21", "GPIO21", "io", ""],
+  ["20", "GPIO20", "bus", "USB D+"], ["19", "GPIO19", "bus", "USB D\u2212"], ["GND3", "GND", "gnd", ""], ["GND4", "GND", "gnd", ""],
+]
+
+[[sources]]
+name = "Espressif, ESP32-S3-DevKitC-1 v1.1 user guide"
+url = "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+face = "Board from above with the antenna at the top, header tables J1 (left) and J3 (right)"
+
+[[sources]]
+name = "Espressif, ESP32-S3-DevKitC-1 v1.0 user guide"
+url = "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html"
+face = "The older board, the same header tables, colour LED on GPIO48"
+
+[[sources]]
+name = "Espressif KiCad library, ESP32-S3-DevKitC footprint"
+url = "https://github.com/espressif/kicad-libraries/blob/main/footprints/Espressif.pretty/ESP32-S3-DevKitC.kicad_mod"
+face = "Pads from above with the antenna at the top, each one named"
+
+[[sources]]
+name = "Espressif, ESP32-S3 datasheet"
+url = "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+face = "Boot pin tables"

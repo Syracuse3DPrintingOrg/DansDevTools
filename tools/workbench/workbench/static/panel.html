@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Bench</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/static/favicon.ico" sizes="32x32">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/uibroker/uibroker.css?v=__V__">
+<link rel="stylesheet" href="/static/uibroker/base.css?v=__V__">
+<link rel="stylesheet" href="/static/panel.css?v=__V__">
+<script src="/static/uibroker/theme-switcher.js?v=__V__"></script>
+<style>
+  /* The screen is the page: nothing scrolls, nothing zooms. */
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--background); }
+  #bench { position: fixed; inset: 0; }
+</style>
+</head>
+<body data-view="panel">
+<div id="bench"></div>
+<div class="bp-screen" id="screen" hidden>
+  <div class="bp-screen-bar">
+    <button class="bp-btn" id="screen-back" type="button">Bench</button>
+    <strong id="screen-title"></strong>
+  </div>
+  <iframe id="screen-frame" title="Tool"></iframe>
+</div>
+<script src="/static/panel.js?v=__V__"></script>
+<script src="/static/demo.js?v=__V__"></script>
+<script src="/static/app.js?v=__V__"></script>
+</body>
+</html>

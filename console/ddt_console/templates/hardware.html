@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% import "_ui.html" as ui %}
+{% set nav = "hardware" %}
+{% block title %}Hardware{% endblock %}
+{% block body %}
+<div class="page-header">
+  <div><h1>Hardware</h1><p class="hint">Which adapter to use for each protocol on each kind of tester. Stocked comes from the add-on library: an add-on counts when its kind of adapter is set.</p></div>
+  <div class="actions"><a class="btn" href="/ddt/addons/new">Add Add-on</a></div>
+</div>
+<div class="stack">
+{% for group, rows in groups.items() %}
+<section>
+<h2>{{ group }}</h2>
+<div class="table-wrap">
+<table class="table matrix">
+<thead><tr><th>Protocol</th>{% for tid, tester in matrix.testers.items() %}<th>{{ tester.title }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for row in rows %}
+<tr>
+  <td><strong>{{ row.title }}</strong>{% if row.tool %}<div class="hint">{{ row.tool }}</div>{% endif %}{% if row.notes %}<div class="hint">{{ row.notes }}</div>{% endif %}
+  {% if row.devices %}<div class="hint">Reads: {% for x in row.devices %}{{ x.title }}{% if x.stocked %} (stocked){% endif %}{% if not loop.last %}; {% endif %}{% endfor %}</div>{% endif %}</td>
+  {% for tid in matrix.testers %}
+  <td>{% for a in row.cells[tid] %}<div>{% if a.onboard %}<span class="badge badge-info">Onboard</span>{% elif a.stocked %}<span class="badge badge-success">{{ a.quantity }}</span>{% else %}<span class="badge">0</span>{% endif %} {{ a.title }}</div>{% else %}<span class="hint">None</span>{% endfor %}</td>
+  {% endfor %}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+{% endfor %}
+<section>
+<h2>Not Stocked</h2>
+<p class="hint">Adapters and devices DDT knows about with none in the add-on library.</p>
+<div class="table-wrap">
+<table class="table">
+<thead><tr><th>Adapter</th><th>USB ID</th><th>Notes</th><th></th></tr></thead>
+<tbody>{% for a in matrix.missing %}<tr><td>{{ a.title }}{% if a.popular %} <span class="badge">Popular</span>{% endif %}{% if a.device %} <span class="badge">Device</span>{% endif %}</td><td>{% if a.usb %}<code>{{ a.usb }}</code>{% endif %}</td><td class="hint">{{ a.notes }}</td><td><a class="btn btn-sm" href="/ddt/addons/new?adapter={{ a.id }}">Add</a></td></tr>{% else %}<tr><td colspan="4" class="hint">Everything is stocked.</td></tr>{% endfor %}</tbody>
+</table>
+</div>
+</section>
+</div>
+{% endblock %}

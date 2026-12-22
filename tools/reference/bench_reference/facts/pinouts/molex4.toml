@@ -1,0 +1,26 @@
+title = "Molex 4 Pin Drive Power"
+group = "Power"
+words = "molex 4 pin peripheral drive power 8981 amp mate-n-lok hdd"
+says = "Yellow is 12 V, red is 5 V, the two in the middle are ground."
+view = "Looking into the supply's plug (female contacts), with the cut corners at the top"
+flip = "Looking at the drive's pins, with the cut corners at the top"
+shape = "molex4"
+rows = ["1 2 3 4"]
+notes = ["The cut corners let it fit one way only. Do not force it: the other way round, 12 V would meet the 5 V pin."]
+pins = [["1", "12 V", "power", "", "yellow"], ["2", "GND", "gnd", "", "black"], ["3", "GND", "gnd", "", "black"], ["4", "5 V", "power", "", "red"]]
+colours = ["Wire"]
+
+[[sources]]
+name = "Intel, ATX12V Power Supply Design Guide 2.2"
+url = "https://xdevs.com/doc/xDevs.com/Neutron/pdf/ATX12V_PSDG_2_2_public_br2.pdf"
+face = "Figure 11: supply plug, contact side, cut corners at the right. Section 4.5.3: pins and colours"
+
+[[sources]]
+name = "Molex, catalogue page F-103, 8981 disk drive power"
+url = "https://storage.sea.com.ua/tech_info/molex/mx8981a.pdf"
+face = "Supply plug, contact side, cut corners at the top, circuit 1 at the left"
+
+[[sources]]
+name = "PinoutGuide, 4 pin peripheral power"
+url = "https://pinoutguide.com/Power/BigPower_pinout.shtml"
+face = "Pin table with colours, and the connector from the front"

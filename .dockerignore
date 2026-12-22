@@ -1,0 +1,9 @@
+.git
+.claude
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/tests
+data
+secrets
+deploy/target.local.env

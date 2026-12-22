@@ -1,0 +1,35 @@
+format = "bus-monitor-frame/1"
+id = "sync-length-crc16"
+title = "Sync, length, payload, CRC-16 (example)"
+notes = """
+A pattern many small devices use: two sync bytes AA 55, a length byte that
+counts the payload, the payload, then a CRC-16/MODBUS over the length byte and
+payload, low byte first. Copy this file and change the offsets and fields to
+match a device's manual.
+"""
+
+[framing]
+start = "AA 55"
+length_offset = 2
+length_size = 1
+length_adjust = 5
+max_length = 260
+
+[checksum]
+type = "crc16-modbus"
+from = 2
+to = -2
+at = -2
+order = "little"
+
+[[fields]]
+name = "command"
+offset = 3
+type = "u8"
+
+[[fields]]
+name = "status"
+offset = 4
+type = "u8"
+enum = { 0 = "OK" }
+faults = { 1 = "Busy", 2 = "Error" }

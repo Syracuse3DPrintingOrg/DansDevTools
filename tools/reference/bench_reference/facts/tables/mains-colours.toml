@@ -1,0 +1,46 @@
+title = "Mains Wire Colours"
+group = "Power"
+words = "mains wire colors colours live hot neutral earth ground phase uk us eu line safety old red black"
+says = "Colours are a hint, not proof. Switch off, lock it off, and test every wire with a tester you have just tried on a live one."
+columns = ["Where", "Live", "Second and third phase", "Neutral", "Earth"]
+swatches = [1, 2, 3, 4]
+notes = [
+  "Black is neutral in old UK wiring and a phase in the new. Both are found in one building.",
+  "Australia and New Zealand have both schemes too: black is neutral in one and a phase in the other.",
+  "Red and blue are phases in the US. Blue is neutral in Europe.",
+  "A US switch leg can be a white wire that is live.",
+]
+rows = [
+  ["US and Canada, 120/240 and 208 V", "black", "red, blue", "white or grey", "green, green/yellow or bare"],
+  ["US, 480 V, by custom", "brown", "orange, yellow", "grey", "green, green/yellow or bare"],
+  ["Europe and UK now (IEC 60445)", "brown", "black, grey", "blue", "green/yellow"],
+  ["UK, fixed wiring before 2006", "red", "yellow, blue", "black", "green/yellow, once green or bare"],
+  ["Australia and New Zealand, red and black scheme", "red", "white, blue, once yellow", "black", "green/yellow, once green or bare"],
+  ["Australia and New Zealand, brown and blue scheme", "brown", "black, grey", "blue", "green/yellow"],
+  ["Cords, nearly everywhere", "brown", "", "blue", "green/yellow"],
+  ["Cords, US", "black", "", "white", "green"],
+]
+
+[[sources]]
+name = "Wikipedia, Three-phase electric power: color codes"
+url = "https://en.wikipedia.org/wiki/Three-phase_electric_power#Color_codes"
+
+[[sources]]
+name = "Wikipedia, Electrical wiring in the United Kingdom (BS 7671)"
+url = "https://en.wikipedia.org/wiki/Electrical_wiring_in_the_United_Kingdom"
+
+[[sources]]
+name = "EC&M, The Art and Science of Color Coding (NEC)"
+url = "https://www.ecmweb.com/content/article/20890695/the-art-and-science-of-color-coding"
+
+[[sources]]
+name = "RS Australia, Wiring Colours Guide"
+url = "https://au.rs-online.com/web/content/discovery/ideas-and-advice/wiring-colours-guide"
+
+[[sources]]
+name = "Mako Electrical, NZ Electrical Wiring Colours Guide"
+url = "https://makoelectrical.co.nz/blogs/nz-electrical-wiring-colours-guide"
+
+[[sources]]
+name = "Interpower, Conductor Color Code Chart (cords)"
+url = "https://blog.interpower.com/hubfs/Interpower_March2018/Docs/ConductorColCodChart.pdf"

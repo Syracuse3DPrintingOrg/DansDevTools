@@ -1,0 +1,31 @@
+[Unit]
+Description=Thermal Camera (DDT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ddt-thermal
+# The I2C bus and USB cameras belong to these groups on Raspberry Pi OS.
+SupplementaryGroups=i2c video
+WorkingDirectory=/opt/ddt/thermal
+Environment=THERMAL_STATE_DIR=/var/lib/thermal
+# numpy starts a thread for each core and keeps memory for them. The pictures here are far too small to need that.
+Environment=OPENBLAS_NUM_THREADS=1
+EnvironmentFile=-/etc/ddt/thermal.env
+ExecStart=/opt/ddt/thermal/.venv/bin/python -m thermal_camera --host 0.0.0.0 --port 8940
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# No PrivateDevices: it opens /dev/i2c-1 and /dev/videoN, which a private /dev would hide, and a camera is plugged in
+# while it runs. The groups above are the limit.
+StateDirectory=thermal
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

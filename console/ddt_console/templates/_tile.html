@@ -1,0 +1,27 @@
+{# One installed tool on a device's Home. Needs d, i, has_launcher, can_change. The line and the mark are filled in by home.js. #}
+{% set t = i.tool %}{% set up = i.state in ("running", "partial") %}{% set bad = up and i.health and not i.health.ok %}
+<div class="face app-tile{% if not up %} is-off{% endif %}" data-tool="{{ t.name }}" data-find="{{ (t.title ~ ' ' ~ t.description)|lower }}">
+  <a class="app-link" href="{% if up %}/ddt/view/{{ d.slug }}/{{ t.name }}{% else %}/ddt/tools/{{ t.name }}{% endif %}">
+    {{ ui.logo(t) }}
+    <span class="face-text"><b>{{ t.title }}{% if i.writes %} <span class="badge badge-warning">Writes on</span>{% endif %}</b><small data-line>{{ "Stopped" if not up else ("Not answering" if bad else t.description|first_words) }}</small></span>
+  </a>
+  <i class="mark{% if bad %} mark-bad{% endif %}" data-mark></i>
+  <details class="menu tile-menu">
+    <summary aria-label="{{ t.title }} actions">{{ ui.icon("more") }}</summary>
+    <div class="menu-box">
+      {% macro job(action, label, cls="") -%}
+      <form method="post" action="/ddt/devices/{{ d.slug }}/jobs"><input type="hidden" name="tool" value="{{ t.name }}"><input type="hidden" name="action" value="{{ action }}"><button class="menu-item {{ cls }}">{{ label }}</button></form>
+      {%- endmacro %}
+      {% if up %}
+      <a class="menu-item" href="/ddt/view/{{ d.slug }}/{{ t.name }}">Open</a>
+      {% if has_launcher and not d.production %}<form method="post" action="/ddt/devices/{{ d.slug }}/show"><input type="hidden" name="tool" value="{{ t.name }}"><button class="menu-item">Show on Device Screen</button></form>{% endif %}
+      {% endif %}
+      {% if can_change %}
+        {% if up %}{{ job("restart", "Restart") }}{{ job("stop", "Stop") }}{% else %}{{ job("start", "Start") }}{% endif %}
+        {% if i.newer %}{{ job("update", "Update") }}{% endif %}
+        <a class="menu-item" href="/ddt/devices/{{ d.slug }}/log/{{ t.name }}">Log</a>
+      {% endif %}
+      <a class="menu-item" href="/ddt/tools/{{ t.name }}">Details</a>
+    </div>
+  </details>
+</div>

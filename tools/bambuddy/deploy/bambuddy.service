@@ -1,0 +1,23 @@
+[Unit]
+Description=Bambuddy on this device's screen (DDT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ddt-bambuddy
+WorkingDirectory=/opt/ddt/bambuddy
+ExecStart=/opt/ddt/bambuddy/.venv/bin/python -m sitepanel --tool bambuddy --title "Bambuddy" --port 8793
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target

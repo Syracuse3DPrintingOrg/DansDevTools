@@ -1,0 +1,17 @@
+# Runs `ddt sync` on the dev machine: reports each tool's repository head to
+# the console and publishes the tools someone asked for there.
+# Install as a user unit: copy this file and ddt-sync.timer to
+# ~/.config/systemd/user/, write ~/.config/ddt/sync.env from
+# ddt-sync.env.example, then `systemctl --user enable --now ddt-sync.timer`.
+[Unit]
+Description=DDT: follow tool repositories and publish requested updates
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/ddt/sync.env
+# DDT_PUBLISH_KEY is not in the env file: SYNC_WRAPPER is a command from your
+# secret store that runs the rest with the key in its environment.
+ExecStart=/bin/sh -c 'exec $SYNC_WRAPPER "$DDT_HOME/ddt" --catalog "$DDT_CATALOG" sync'
+TimeoutStartSec=30min
+MemoryMax=2G
+Nice=10

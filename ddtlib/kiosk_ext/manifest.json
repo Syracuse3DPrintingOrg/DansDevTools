@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "DDT screen",
+  "version": "1.0",
+  "description": "The on-screen keyboard and edge gestures of a DDT device's own screen, on every page it shows.",
+  "content_scripts": [
+    {
+      "matches": ["http://127.0.0.1/*", "http://localhost/*"],
+      "js": ["keyboard.js", "edge.js"],
+      "all_frames": true,
+      "run_at": "document_start"
+    }
+  ]
+}

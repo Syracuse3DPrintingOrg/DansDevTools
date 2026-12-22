@@ -1,0 +1,1342 @@
+[
+ {
+  "name": "aioesphomeapi",
+  "version": "46.12.0",
+  "license": "MIT",
+  "url": "https://esphome.io/",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "aiohappyeyeballs",
+  "version": "2.7.1",
+  "license": "PSF-2.0",
+  "url": "https://github.com/aio-libs/aiohappyeyeballs",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "ajsonrpc",
+  "version": "1.2.0",
+  "license": "MIT",
+  "url": "https://github.com/pavlov99/ajsonrpc",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "annotated-doc",
+  "version": "0.0.7",
+  "license": "MIT",
+  "url": "https://github.com/fastapi/annotated-doc",
+  "used_by": [
+   "antenna",
+   "bus-monitor",
+   "camera",
+   "console",
+   "devices",
+   "header",
+   "launcher",
+   "map",
+   "media",
+   "network",
+   "nfc",
+   "power-monitor",
+   "programmer",
+   "reference",
+   "remote",
+   "scope",
+   "stream-deck",
+   "thermal",
+   "usb",
+   "vehicle",
+   "workbench"
+  ]
+ },
+ {
+  "name": "annotated-types",
+  "version": "0.8.0",
+  "license": "MIT",
+  "url": "https://github.com/annotated-types/annotated-types",
+  "used_by": [
+   "antenna",
+   "bus-monitor",
+   "camera",
+   "console",
+   "devices",
+   "header",
+   "launcher",
+   "map",
+   "media",
+   "network",
+   "nfc",
+   "power-monitor",
+   "programmer",
+   "reference",
+   "remote",
+   "scope",
+   "stream-deck",
+   "thermal",
+   "usb",
+   "vehicle",
+   "workbench"
+  ]
+ },
+ {
+  "name": "anyio",
+  "version": "4.16.0",
+  "license": "MIT",
+  "url": "https://github.com/agronholm/anyio",
+  "used_by": [
+   "antenna",
+   "bambuddy",
+   "bus-monitor",
+   "camera",
+   "console",
+   "devices",
+   "header",
+   "home-assistant",
+   "launcher",
+   "map",
+   "media",
+   "network",
+   "nfc",
+   "power-monitor",
+   "printcorral",
+   "programmer",
+   "reference",
+   "remote",
+   "scope",
+   "stream-deck",
+   "thermal",
+   "usb",
+   "vehicle",
+   "workbench"
+  ]
+ },
+ {
+  "name": "argcomplete",
+  "version": "3.9.1",
+  "license": "Apache Software License",
+  "url": "https://github.com/kislyuk/argcomplete",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "async-interrupt",
+  "version": "1.2.2",
+  "license": "Apache-2.0",
+  "url": "https://github.com/bluetooth-devices/async_interrupt",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "bitstring",
+  "version": "5.0.0",
+  "license": "MIT",
+  "url": "https://github.com/scott-griffiths/bitstring",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "bleak",
+  "version": "3.0.2",
+  "license": "MIT",
+  "url": "https://github.com/hbldh/bleak",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "bottle",
+  "version": "0.13.5",
+  "license": "MIT",
+  "url": "https://github.com/bottlepy/bottle",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "brotli",
+  "version": "1.2.1",
+  "license": "MIT",
+  "url": "https://github.com/google/brotli",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "cbor2",
+  "version": "6.3.0",
+  "license": "MIT",
+  "url": "https://github.com/agronholm/cbor2",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "certifi",
+  "version": "2026.11.20",
+  "license": "MPL-2.0",
+  "url": "https://github.com/certifi/python-certifi",
+  "used_by": [
+   "bambuddy",
+   "console",
+   "home-assistant",
+   "map",
+   "media",
+   "printcorral"
+  ]
+ },
+ {
+  "name": "cffi",
+  "version": "2.1.1",
+  "license": "MIT-0",
+  "url": "https://github.com/python-cffi/cffi",
+  "used_by": [
+   "console",
+   "network"
+  ]
+ },
+ {
+  "name": "chacha20poly1305-reuseable",
+  "version": "0.13.2",
+  "license": "Apache-2.0 OR BSD-3-Clause",
+  "url": "https://github.com/bdraco/chacha20poly1305-reuseable",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "charset-normalizer",
+  "version": "3.5.3",
+  "license": "MIT",
+  "url": "https://github.com/jawah/charset_normalizer/blob/master/CHANGELOG.md",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "click",
+  "version": "8.5.0",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/pallets/click/",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "click",
+  "version": "8.5.1",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/pallets/click/",
+  "used_by": [
+   "antenna",
+   "bambuddy",
+   "bus-monitor",
+   "camera",
+   "devices",
+   "header",
+   "home-assistant",
+   "launcher",
+   "map",
+   "media",
+   "network",
+   "nfc",
+   "power-monitor",
+   "printcorral",
+   "programmer",
+   "reference",
+   "remote",
+   "scope",
+   "stream-deck",
+   "thermal",
+   "usb",
+   "vehicle",
+   "workbench"
+  ]
+ },
+ {
+  "name": "colorama",
+  "version": "0.4.6",
+  "license": "BSD License",
+  "url": "https://github.com/tartley/colorama",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "crcmod",
+  "version": "1.7",
+  "license": "MIT",
+  "url": "http://crcmod.sourceforge.net/",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "cryptography",
+  "version": "50.0.2",
+  "license": "Apache-2.0 OR BSD-3-Clause",
+  "url": "https://github.com/pyca/cryptography/",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "cryptography",
+  "version": "51.0.1",
+  "license": "Apache-2.0 OR BSD-3-Clause",
+  "url": "https://github.com/pyca/cryptography/",
+  "used_by": [
+   "network"
+  ]
+ },
+ {
+  "name": "dbus-fast",
+  "version": "5.2.0",
+  "license": "MIT",
+  "url": "https://github.com/bluetooth-devices/dbus-fast",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "esp-pylib",
+  "version": "1.2.1",
+  "license": "Apache-2.0",
+  "url": "https://github.com/espressif/esp-pylib/",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "esphome",
+  "version": "2026.10.2",
+  "license": "MIT",
+  "url": "https://github.com/esphome/esphome",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "esphome-glyphsets",
+  "version": "0.2.0",
+  "license": "Apache Software License 2.0",
+  "url": "https://github.com/esphome/esphome-glyphsets",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "esptool",
+  "version": "5.4.0",
+  "license": "GPLv2+",
+  "url": "https://github.com/espressif/esptool/",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "fastapi",
+  "version": "0.168.0",
+  "license": "MIT",
+  "url": "https://github.com/fastapi/fastapi",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "fastapi",
+  "version": "0.168.3",
+  "license": "MIT",
+  "url": "https://github.com/fastapi/fastapi",
+  "used_by": [
+   "bus-monitor",
+   "launcher",
+   "power-monitor",
+   "stream-deck",
+   "workbench"
+  ]
+ },
+ {
+  "name": "fastapi",
+  "version": "0.168.4",
+  "license": "MIT",
+  "url": "https://github.com/fastapi/fastapi",
+  "used_by": [
+   "antenna",
+   "camera",
+   "devices",
+   "header",
+   "map",
+   "media",
+   "network",
+   "nfc",
+   "programmer",
+   "reference",
+   "remote",
+   "scope",
+   "thermal",
+   "usb",
+   "vehicle"
+  ]
+ },
+ {
+  "name": "filelock",
+  "version": "4.5.3",
+  "license": "MIT",
+  "url": "https://github.com/tox-dev/filelock",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "freetype-py",
+  "version": "2.5.1",
+  "license": "BSD License",
+  "url": "https://github.com/rougier/freetype-py",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "gpiod",
+  "version": "2.6.0",
+  "license": "LGPL-2.1-or-later",
+  "url": "https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git",
+  "used_by": [
+   "header",
+   "remote"
+  ]
+ },
+ {
+  "name": "h11",
+  "version": "0.16.0",
+  "license": "MIT",
+  "url": "https://github.com/python-hyper/h11",
+  "used_by": [
+   "antenna",
+   "bambuddy",
+   "bus-monitor",
+   "camera",
+   "console",
+   "devices",
+   "header",
+   "home-assistant",
+   "launcher",
+   "map",
+   "media",
+   "network",
+   "nfc",
+   "power-monitor",
+   "printcorral",
+   "programmer",
+   "reference",
+   "remote",
+   "scope",
+   "stream-deck",
+   "thermal",
+   "usb",
+   "vehicle",
+   "workbench"
+  ]
+ },
+ {
+  "name": "httpcore",
+  "version": "1.0.9",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/encode/httpcore",
+  "used_by": [
+   "bambuddy",
+   "console",
+   "home-assistant",
+   "map",
+   "media",
+   "printcorral"
+  ]
+ },
+ {
+  "name": "httptools",
+  "version": "0.9.0",
+  "license": "MIT",
+  "url": "https://github.com/MagicStack/httptools",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "httpx",
+  "version": "0.29.0",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/encode/httpx",
+  "used_by": [
+   "bambuddy",
+   "console",
+   "home-assistant",
+   "map",
+   "media",
+   "printcorral"
+  ]
+ },
+ {
+  "name": "idna",
+  "version": "3.22",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/kjd/idna",
+  "used_by": [
+   "antenna",
+   "bambuddy",
+   "bus-monitor",
+   "camera",
+   "console",
+   "devices",
+   "header",
+   "home-assistant",
+   "launcher",
+   "map",
+   "media",
+   "network",
+   "nfc",
+   "power-monitor",
+   "printcorral",
+   "programmer",
+   "reference",
+   "remote",
+   "scope",
+   "stream-deck",
+   "thermal",
+   "usb",
+   "vehicle",
+   "workbench"
+  ]
+ },
+ {
+  "name": "ifaddr",
+  "version": "0.2.0",
+  "license": "MIT",
+  "url": "https://github.com/pydron/ifaddr",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "inflate64",
+  "version": "1.0.4",
+  "license": "LGPL-2.1-or-later",
+  "url": "https://github.com/miurahr/inflate64",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "intelhex",
+  "version": "2.3.0",
+  "license": "BSD",
+  "url": "https://github.com/python-intelhex/intelhex",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "jinja2",
+  "version": "3.1.6",
+  "license": "BSD License",
+  "url": "https://github.com/pallets/jinja/",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "markdown-it-py",
+  "version": "4.3.0",
+  "license": "MIT License",
+  "url": "https://github.com/executablebooks/markdown-it-py",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "markupsafe",
+  "version": "3.0.4",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/pallets/markupsafe/",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "marshmallow",
+  "version": "4.4.0",
+  "license": "MIT",
+  "url": "https://github.com/marshmallow-code/marshmallow",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "mdurl",
+  "version": "0.1.2",
+  "license": "MIT License",
+  "url": "https://github.com/executablebooks/mdurl",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "multivolumefile",
+  "version": "0.2.3",
+  "license": "LGPL-2.1+",
+  "url": "https://github.com/miurahr/multivolume",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "ninja",
+  "version": "1.13.2",
+  "license": "Apache-2.0",
+  "url": "https://github.com/scikit-build/ninja-python-distributions",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "noiseprotocol",
+  "version": "0.3.1",
+  "license": "MIT",
+  "url": "https://github.com/plizonczyk/noiseprotocol",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "numpy",
+  "version": "2.5.5",
+  "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+  "url": "https://github.com/numpy/numpy",
+  "used_by": [
+   "scope",
+   "thermal"
+  ]
+ },
+ {
+  "name": "opentelemetry-api",
+  "version": "1.46.1",
+  "license": "Apache-2.0",
+  "url": "https://github.com/open-telemetry/opentelemetry-python",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "opentelemetry-api",
+  "version": "1.46.2",
+  "license": "Apache-2.0",
+  "url": "https://github.com/open-telemetry/opentelemetry-python",
+  "used_by": [
+   "antenna",
+   "bus-monitor",
+   "camera",
+   "devices",
+   "header",
+   "launcher",
+   "map",
+   "media",
+   "network",
+   "nfc",
+   "power-monitor",
+   "programmer",
+   "reference",
+   "remote",
+   "scope",
+   "stream-deck",
+   "thermal",
+   "usb",
+   "vehicle",
+   "workbench"
+  ]
+ },
+ {
+  "name": "packaging",
+  "version": "26.4",
+  "license": "Apache-2.0 OR BSD-2-Clause",
+  "url": "https://github.com/pypa/packaging",
+  "used_by": [
+   "bus-monitor"
+  ]
+ },
+ {
+  "name": "paho-mqtt",
+  "version": "1.6.1",
+  "license": "EPL-2.0 OR BSD-3-Clause",
+  "url": "https://github.com/eclipse-paho/paho.mqtt.python",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "paho-mqtt",
+  "version": "2.2.0",
+  "license": "EPL-2.0 OR BSD-3-Clause",
+  "url": "https://github.com/eclipse-paho/paho.mqtt.python",
+  "used_by": [
+   "bus-monitor",
+   "devices",
+   "power-monitor"
+  ]
+ },
+ {
+  "name": "pillow",
+  "version": "13.0.0",
+  "license": "MIT-CMU",
+  "url": "https://github.com/python-pillow/Pillow",
+  "used_by": [
+   "camera",
+   "console",
+   "launcher",
+   "stream-deck"
+  ]
+ },
+ {
+  "name": "pip",
+  "version": "26.3.1",
+  "license": "MIT",
+  "url": "https://github.com/pypa/pip",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "platformdirs",
+  "version": "4.12.3",
+  "license": "MIT",
+  "url": "https://github.com/tox-dev/platformdirs",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "platformio",
+  "version": "6.2.0",
+  "license": "Apache Software License",
+  "url": "https://platformio.org",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "protobuf",
+  "version": "7.37.0",
+  "license": "BSD-3-Clause",
+  "url": "https://developers.google.com/protocol-buffers/",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "psutil",
+  "version": "7.2.2",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/giampaolo/psutil",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "puremagic",
+  "version": "2.2.0",
+  "license": "MIT",
+  "url": "https://github.com/cdgriffith/puremagic",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "py7zr",
+  "version": "1.1.3",
+  "license": "LGPL-2.1-or-later",
+  "url": "https://github.com/miurahr/py7zr",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "pybcj",
+  "version": "1.0.8",
+  "license": "LGPL-2.1-or-later",
+  "url": "https://github.com/miurahr/pybcj",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "pycparser",
+  "version": "3.12",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/eliben/pycparser",
+  "used_by": [
+   "console",
+   "network"
+  ]
+ },
+ {
+  "name": "pycryptodomex",
+  "version": "3.24.2",
+  "license": "BSD, Public Domain",
+  "url": "https://github.com/Legrandin/pycryptodome/",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "pydantic",
+  "version": "2.14.4",
+  "license": "MIT",
+  "url": "https://github.com/pydantic/pydantic",
+  "used_by": [
+   "antenna",
+   "bus-monitor",
+   "camera",
+   "console",
+   "devices",
+   "header",
+   "launcher",
+   "map",
+   "media",
+   "network",
+   "nfc",
+   "power-monitor",
+   "programmer",
+   "reference",
+   "remote",
+   "scope",
+   "stream-deck",
+   "thermal",
+   "usb",
+   "vehicle",
+   "workbench"
+  ]
+ },
+ {
+  "name": "pydantic-core",
+  "version": "2.50.5",
+  "license": "MIT",
+  "url": "https://github.com/pydantic/pydantic/tree/main/pydantic-core",
+  "used_by": [
+   "antenna",
+   "bus-monitor",
+   "camera",
+   "console",
+   "devices",
+   "header",
+   "launcher",
+   "map",
+   "media",
+   "network",
+   "nfc",
+   "power-monitor",
+   "programmer",
+   "reference",
+   "remote",
+   "scope",
+   "stream-deck",
+   "thermal",
+   "usb",
+   "vehicle",
+   "workbench"
+  ]
+ },
+ {
+  "name": "pyelftools",
+  "version": "0.33",
+  "license": "Public domain",
+  "url": "https://github.com/eliben/pyelftools.git",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "pygments",
+  "version": "2.21.0",
+  "license": "BSD-2-Clause",
+  "url": "https://github.com/pygments/pygments",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "pymodbus",
+  "version": "3.16.3",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/pymodbus-dev/pymodbus",
+  "used_by": [
+   "bus-monitor",
+   "power-monitor"
+  ]
+ },
+ {
+  "name": "pyparsing",
+  "version": "3.3.3",
+  "license": "MIT",
+  "url": "https://github.com/pyparsing/pyparsing.git",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "pyppmd",
+  "version": "1.3.3",
+  "license": "LGPL-2.1-or-later",
+  "url": "https://github.com/miurahr/pyppmd",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "pyserial",
+  "version": "3.5",
+  "license": "BSD",
+  "url": "https://github.com/pyserial/pyserial",
+  "used_by": [
+   "bus-monitor",
+   "console",
+   "nfc",
+   "power-monitor",
+   "vehicle"
+  ]
+ },
+ {
+  "name": "python-can",
+  "version": "4.6.1",
+  "license": "LGPL-3.0-only",
+  "url": "https://github.com/hardbyte/python-can",
+  "used_by": [
+   "bus-monitor"
+  ]
+ },
+ {
+  "name": "python-dotenv",
+  "version": "1.2.4",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/theskumar/python-dotenv",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "python-multipart",
+  "version": "0.0.34",
+  "license": "Apache-2.0",
+  "url": "https://github.com/Kludex/python-multipart",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "pyyaml",
+  "version": "6.0.3",
+  "license": "MIT",
+  "url": "https://github.com/yaml/pyyaml",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "reedsolo",
+  "version": "1.7.0",
+  "license": "Public Domain",
+  "url": "https://github.com/tomerfiliba/reedsolomon",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "requests",
+  "version": "2.34.2",
+  "license": "Apache-2.0",
+  "url": "https://github.com/psf/requests",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "resvg-py",
+  "version": "0.5.0",
+  "license": "MIT",
+  "url": "https://github.com/baseplate-admin/resvg-py",
+  "used_by": [
+   "console",
+   "stream-deck"
+  ]
+ },
+ {
+  "name": "rich",
+  "version": "15.0.0",
+  "license": "MIT",
+  "url": "https://github.com/Textualize/rich",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "rich-click",
+  "version": "1.9.9",
+  "license": "MIT",
+  "url": "https://github.com/ewels/rich-click",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "ruamel-yaml",
+  "version": "0.19.1",
+  "license": "MIT",
+  "url": "https://sourceforge.net/p/ruamel-yaml/code/ci/default/tree/",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "ruamel-yaml-clib",
+  "version": "0.2.15",
+  "license": "MIT",
+  "url": "https://sourceforge.net/p/ruamel-yaml-clib/code/ci/default/tree/",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "semantic-version",
+  "version": "2.10.0",
+  "license": "BSD",
+  "url": "https://github.com/rbarrois/python-semanticversion",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "sgp4",
+  "version": "2.27",
+  "license": "MIT",
+  "url": "https://github.com/brandon-rhodes/python-sgp4",
+  "used_by": [
+   "map"
+  ]
+ },
+ {
+  "name": "smbus2",
+  "version": "0.6.1",
+  "license": "MIT",
+  "url": "https://github.com/kplindegaard/smbus2",
+  "used_by": [
+   "bus-monitor",
+   "power-monitor"
+  ]
+ },
+ {
+  "name": "smp",
+  "version": "4.2.0",
+  "license": "Apache-2.0",
+  "url": "https://github.com/JPHutchins/smp",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "smpclient",
+  "version": "7.3.0",
+  "license": "Apache-2.0",
+  "url": "https://github.com/intercreate/smpclient.git",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "starlette",
+  "version": "1.10.0",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/Kludex/starlette",
+  "used_by": [
+   "bus-monitor",
+   "console",
+   "power-monitor"
+  ]
+ },
+ {
+  "name": "starlette",
+  "version": "1.11.2",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/Kludex/starlette",
+  "used_by": [
+   "antenna",
+   "bambuddy",
+   "camera",
+   "devices",
+   "header",
+   "home-assistant",
+   "launcher",
+   "map",
+   "media",
+   "network",
+   "nfc",
+   "printcorral",
+   "programmer",
+   "reference",
+   "remote",
+   "scope",
+   "stream-deck",
+   "thermal",
+   "usb",
+   "vehicle",
+   "workbench"
+  ]
+ },
+ {
+  "name": "streamdeck",
+  "version": "0.10.0",
+  "license": "MIT",
+  "url": "https://github.com/abcminiuser/python-elgato-streamdeck",
+  "used_by": [
+   "stream-deck"
+  ]
+ },
+ {
+  "name": "tabulate",
+  "version": "0.10.0",
+  "license": "MIT",
+  "url": "https://github.com/astanin/python-tabulate",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "texttable",
+  "version": "1.7.5",
+  "license": "MIT",
+  "url": "https://github.com/foutaise/texttable/",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "tibs",
+  "version": "2.0.2",
+  "license": "MIT License",
+  "url": "https://github.com/scott-griffiths/tibs",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "typing-extensions",
+  "version": "4.16.0",
+  "license": "PSF-2.0",
+  "url": "https://github.com/python/typing_extensions",
+  "used_by": [
+   "antenna",
+   "bambuddy",
+   "bus-monitor",
+   "camera",
+   "console",
+   "devices",
+   "header",
+   "home-assistant",
+   "launcher",
+   "map",
+   "media",
+   "network",
+   "nfc",
+   "power-monitor",
+   "printcorral",
+   "programmer",
+   "reference",
+   "remote",
+   "scope",
+   "stream-deck",
+   "thermal",
+   "usb",
+   "vehicle",
+   "workbench"
+  ]
+ },
+ {
+  "name": "typing-inspection",
+  "version": "0.4.5",
+  "license": "MIT",
+  "url": "https://github.com/pydantic/typing-inspection",
+  "used_by": [
+   "antenna",
+   "bus-monitor",
+   "camera",
+   "console",
+   "devices",
+   "header",
+   "launcher",
+   "map",
+   "media",
+   "network",
+   "nfc",
+   "power-monitor",
+   "programmer",
+   "reference",
+   "remote",
+   "scope",
+   "stream-deck",
+   "thermal",
+   "usb",
+   "vehicle",
+   "workbench"
+  ]
+ },
+ {
+  "name": "tzdata",
+  "version": "2026.6",
+  "license": "Apache-2.0",
+  "url": "https://github.com/python/tzdata",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "tzlocal",
+  "version": "5.4.4",
+  "license": "MIT",
+  "url": "https://github.com/regebro/tzlocal",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "urllib3",
+  "version": "2.8.0",
+  "license": "MIT",
+  "url": "https://github.com/urllib3/urllib3/blob/main/CHANGES.rst",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "uvicorn",
+  "version": "0.57.0",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/Kludex/uvicorn",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "uvicorn",
+  "version": "0.58.0",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/Kludex/uvicorn",
+  "used_by": [
+   "antenna",
+   "bambuddy",
+   "bus-monitor",
+   "camera",
+   "devices",
+   "header",
+   "home-assistant",
+   "launcher",
+   "map",
+   "media",
+   "network",
+   "nfc",
+   "power-monitor",
+   "printcorral",
+   "programmer",
+   "reference",
+   "remote",
+   "scope",
+   "stream-deck",
+   "thermal",
+   "usb",
+   "vehicle",
+   "workbench"
+  ]
+ },
+ {
+  "name": "uvloop",
+  "version": "0.24.0",
+  "license": "MIT License",
+  "url": "https://github.com/MagicStack/uvloop",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "voluptuous",
+  "version": "0.16.0",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/alecthomas/voluptuous",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "watchfiles",
+  "version": "1.3.0",
+  "license": "MIT",
+  "url": "https://github.com/samuelcolvin/watchfiles",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "websockets",
+  "version": "17.4",
+  "license": "BSD-3-Clause",
+  "url": "https://github.com/python-websockets/websockets",
+  "used_by": [
+   "bambuddy",
+   "camera",
+   "console",
+   "home-assistant",
+   "media",
+   "printcorral",
+   "workbench"
+  ]
+ },
+ {
+  "name": "wrapt",
+  "version": "1.17.3",
+  "license": "BSD",
+  "url": "https://github.com/GrahamDumpleton/wrapt",
+  "used_by": [
+   "bus-monitor"
+  ]
+ },
+ {
+  "name": "wsproto",
+  "version": "1.3.2",
+  "license": "MIT",
+  "url": "https://github.com/python-hyper/wsproto/",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "zeroconf",
+  "version": "0.151.5",
+  "license": "LGPL-2.1-or-later",
+  "url": "https://github.com/python-zeroconf/python-zeroconf",
+  "used_by": [
+   "console"
+  ]
+ },
+ {
+  "name": "zxing-cpp",
+  "version": "3.2.2",
+  "license": "Apache-2.0",
+  "url": "https://github.com/zxing-cpp/zxing-cpp.git",
+  "used_by": [
+   "camera"
+  ]
+ }
+]

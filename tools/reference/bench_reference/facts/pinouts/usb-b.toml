@@ -1,0 +1,25 @@
+title = "USB-B Socket"
+group = "USB"
+words = "usb b type-b printer device square"
+says = "1 is 5 V, 4 is ground, 2 and 3 are data."
+view = "Looking into the socket, with the cut corners at the top"
+flip = "Looking at the plug's end, with the cut corners at the top"
+shape = "usb-b"
+rows = ["2 1", "3 4"]
+notes = ["USB 2.0. A USB 3 type B socket has five more contacts in a raised part above."]
+pins = [["1", "VBUS", "power", "5 V", "red"], ["2", "D\u2212", "bus", "", "white"], ["3", "D+", "bus", "", "green"], ["4", "GND", "gnd", "", "black"]]
+
+[[sources]]
+name = "USB-IF, USB 2.0 specification"
+url = "https://www.usb.org/sites/default/files/usb_20_20240927.zip"
+face = "Figure 6-8, into the socket with the cut corners at the top: 2 1 over 3 4. Figure 6-10, plug end: 1 2 over 4 3"
+
+[[sources]]
+name = "USB-IF, USB 3.1 Legacy Cable and Connector, revision 1.0"
+url = "https://www.usb.org/sites/default/files/USB%203.1%20Legacy%20Cable%20and%20Connector%20Revision%201.0.zip"
+face = "Figure 5-9, into a USB 3 type B socket, the five extra contacts above"
+
+[[sources]]
+name = "KiCad, USB_B_Lumberg_2411_02 footprint"
+url = "https://gitlab.com/kicad/libraries/kicad-footprints/-/blob/master/Connector_USB.pretty/USB_B_Lumberg_2411_02_Horizontal.kicad_mod"
+face = "Pads from above with the opening at the right"

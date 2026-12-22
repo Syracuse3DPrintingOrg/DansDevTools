@@ -1,0 +1,29 @@
+/* Power monitor layout only; colours come from UIBroker tokens. */
+/* One screen, no sidebar: the header and main take the full width. */
+.app.pm-app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "main"; }
+.card-header { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.pm-jump { margin-bottom: 1rem; overflow-x: auto; }
+.pm-jump a { white-space: nowrap; }
+section.card { scroll-margin-top: 4rem; }
+.pm-vals { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
+.pm-val { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pm-alarm { color: var(--destructive); font-weight: 600; }
+.pm-alarm-row td { background: color-mix(in oklab, var(--destructive) 10%, var(--card)); }
+.pm-fault { color: var(--destructive); font-size: .8125rem; margin-top: .25rem; }
+.pm-picker { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: .5rem 0 1rem; }
+.pm-chart { border: 1px solid var(--border); border-radius: var(--radius); padding: .5rem .75rem; background: var(--card); }
+.pm-chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-bottom: .25rem; }
+.pm-chart canvas { display: block; width: 100%; height: 180px; }
+.pm-stats { font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.pm-num { max-width: 8rem; }
+.pm-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem; }
+.pm-controls label { font-size: .8125rem; }
+.pm-gap { margin: .75rem 0 1rem; }
+.pm-note { white-space: pre-line; max-width: var(--measure); }
+#confirm-box { margin-top: 1rem; }
+/* On a phone the header keeps the title and the theme controls on one line. */
+@media (max-width: 640px) {
+  #tester, #version, #finish { display: none; }
+  .app-header #theme { width: 7rem; }
+  .pm-num { max-width: 100%; }
+}

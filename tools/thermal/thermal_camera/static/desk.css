@@ -1,0 +1,56 @@
+/* Thermal Camera's web page: layout only. Colours, controls and tables come from UIBroker; the picture, the scale and the
+   chart are the ones of the device's screen, and take what they need of the touch kit from here. */
+.desk {
+  --dt-tone: var(--primary); --dt-gap: 0.5rem; --dt-edge: var(--border); --dt-raise: var(--card); --dt-panel-face: var(--card);
+  --dt-btn-face: var(--secondary); --dt-btn-shade: none; --dt-line: 1px; --dt-hit: 2.25rem;
+}
+.desk svg.icon, .nav-link svg { width: 1rem; height: 1rem; flex: none; }
+.desk [hidden] { display: none !important; }
+.desk .app-brand img { width: 1.5rem; height: 1.5rem; }
+.dk-live { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1rem; align-items: start; }
+.dk-live > * { min-width: 0; }
+.dk-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-bottom: 0.75rem; }
+.dk-tools .hint { margin: 0; }
+.dk-tools select { width: auto; }
+.desk .tm-stage { height: clamp(18rem, calc(100dvh - 17rem), 60rem); }
+.desk .tm-view canvas { cursor: crosshair; }
+.desk .tm-scale { width: 4rem; }
+.desk .tm-scale .dt-btn { min-height: 2.25rem; }
+.dk-reads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.dk-reads > div { min-width: 0; }
+.dk-reads .readout { white-space: nowrap; font-size: 1.125rem; }
+.dk-reads .readout small { font-size: 0.8125rem; margin-left: 0.125rem; }
+.dk-says { font-weight: 600; margin: 0; }
+.dk-says.is-bad { color: var(--destructive); }
+.dk-side label { display: grid; gap: 0.25rem; }
+.dk-side form { display: grid; gap: 0.75rem; }
+.page-header select { width: auto; }
+.desk label.dk-check { display: flex; justify-content: flex-start; justify-items: start; align-items: center; gap: 0.5rem; }
+.desk .table td { vertical-align: middle; }
+.dk-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.desk td input[type="number"] { width: 6rem; }
+.desk td input[type="text"] { width: 100%; min-width: 9rem; }
+.desk tr.is-alarm td { background: color-mix(in oklab, var(--destructive) 12%, var(--card)); }
+.desk .table tbody tr.is-link { cursor: pointer; }
+.dk-swatch { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 50%; vertical-align: -0.0625rem; margin-right: 0.5rem; }
+.desk .tm-thumb { width: 5rem; height: 3.75rem; display: block; border-radius: var(--radius-ctl); }
+.dk-chart { height: 22rem; display: flex; }
+.dk-chart.is-low { height: 11rem; }
+.dk-chart .dt-chart, .dk-chart > * { flex: 1 1 auto; min-width: 0; }
+.dk-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.dk-three .tm-stage { height: 20rem; }
+.dk-player { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
+.dk-player input[type="range"] { flex: 1 1 auto; min-width: 0; }
+.dk-steps { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.5rem; }
+.dk-steps b { display: block; }
+.dk-notes { width: 100%; }
+.dk-progress { height: 0.375rem; border-radius: var(--radius-chip); background: var(--muted); overflow: hidden; }
+.dk-progress i { display: block; height: 100%; background: var(--primary); }
+.dk-pick { max-height: 24rem; overflow: auto; }
+dialog.dk-wide { width: min(80rem, calc(100vw - 2rem)); max-width: none; height: min(48rem, calc(100dvh - 2rem)); }
+dialog.dk-wide[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 0.75rem; }
+.dk-wide > div:last-child { display: grid; gap: 0.75rem; min-height: 0; }
+.dk-wide .tm-half > .tm-view { height: 100%; }
+@media (max-width: 1100px) { .dk-live { grid-template-columns: minmax(0, 1fr); } .desk .tm-stage { height: min(75vw, 34rem); } .dk-three { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { #nav { display: contents; } }
+@media (max-width: 640px) { .app-header [data-ui-finish] { display: none; } }

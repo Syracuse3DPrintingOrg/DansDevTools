@@ -1,0 +1,46 @@
+title = "3D Printing Materials"
+group = "Workshop"
+words = "filament pla petg abs asa tpu nylon pc nozzle bed temperature 3d print resin density softening"
+says = "Start in the middle of the range, then print a temperature tower."
+columns = ["Material", "Nozzle", "Bed", "Density", "Softens near", "Good for"]
+notes = ["The spool's own label comes first.", "Fibre filled filament needs a hardened nozzle."]
+rows = [
+  ["PLA", "190 to 220 \u00b0C", "50 to 60 \u00b0C", "1.24 g/cm\u00b3", "60 \u00b0C", "Models, jigs indoors"], ["PETG", "230 to 250 \u00b0C", "70 to 85 \u00b0C", "1.27 g/cm\u00b3", "70 to 80 \u00b0C", "Brackets, cases, outdoors in shade"], ["ABS", "230 to 260 \u00b0C", "90 to 110 \u00b0C", "1.04 g/cm\u00b3", "105 \u00b0C", "Hot places. Wants an enclosure and air"], ["ASA", "240 to 260 \u00b0C", "90 to 110 \u00b0C", "1.07 g/cm\u00b3", "100 \u00b0C", "Outdoors in the sun"],
+  ["TPU 95A", "210 to 235 \u00b0C", "30 to 60 \u00b0C", "1.21 g/cm\u00b3", "", "Feet, seals, grips. Print slowly"], ["PC", "260 to 280 \u00b0C", "100 to 120 \u00b0C", "1.20 g/cm\u00b3", "110 to 147 \u00b0C", "Strong and hot. Keep it dry"], ["Nylon (PA6, PA12)", "240 to 280 \u00b0C", "70 to 100 \u00b0C", "1.01 to 1.14 g/cm\u00b3", "", "Gears, hinges. Must be dry"], ["Resin, standard", "20 to 30 \u00b0C in the vat", "", "1.1 to 1.2 g/cm\u00b3", "", "Fine detail. Gloves"],
+]
+
+[[sources]]
+name = "Prusa Research, Filament Material Guide"
+url = "https://help.prusa3d.com/materials"
+
+[[sources]]
+name = "Bambu Lab, Filament Guide"
+url = "https://wiki.bambulab.com/en/general/filament-guide-material-table"
+
+[[sources]]
+name = "Polymaker, Technical Data at a Glance"
+url = "https://wiki.polymaker.com/polymaker-products/polymaker-filaments/technical-data-at-a-glance"
+
+[[sources]]
+name = "Prusa Polymers, Prusament PLA"
+url = "https://cdn.shopify.com/s/files/1/1745/6181/files/PRUSA_PLA_TechSheet_ENG.pdf"
+
+[[sources]]
+name = "Prusa Polymers, Prusament PETG"
+url = "https://cdn.shopify.com/s/files/1/1745/6181/files/PETG_TechSheet_ENG.pdf"
+
+[[sources]]
+name = "Prusa Research, Prusament ASA"
+url = "https://blog.prusa3d.com/asa-prusament-is-here-learn-everything-about-the-successor-to-abs_30636/"
+
+[[sources]]
+name = "SimplyPrint, Fiberlogy Nylon PA12"
+url = "https://simplyprint.io/filaments/fiberlogy/nylon-pa12"
+
+[[sources]]
+name = "Ensinger, TECAMID 6"
+url = "https://www.ensingerplastics.com/en/shapes/pa6-tecamid-6-natural"
+
+[[sources]]
+name = "SUNLU, Photopolymer Standard Resin"
+url = "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/Photopolymer_Standard_Resin_Data_Sheet.pdf"

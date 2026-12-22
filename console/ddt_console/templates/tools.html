@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% import "_ui.html" as ui %}
+{% set nav = "tools" %}
+{% block title %}Tools{% endblock %}
+{% block body %}
+<div class="page-header">
+  <div><h1>Tools</h1><p class="hint">Every module, its version and where it came from.</p></div>
+  <div class="actions">{% if sections %}<input class="filter" type="search" data-filter="[data-find]" placeholder="Filter" aria-label="Filter tools">{% endif %}<a class="btn btn-primary" href="/ddt/modules/new">Add Module</a></div>
+</div>
+{% if sections %}
+<div class="stack">
+{% for name, rows in sections %}
+<section data-group>
+<h2 class="label">{{ name }}</h2>
+<div class="table-wrap">
+<table class="table tool-table">
+<thead><tr><th>Tool</th><th>Version</th><th>Source</th><th>Last loaded</th></tr></thead>
+<tbody>
+{% for row in rows %}{% set t = row.tool %}
+<tr data-find="{{ (t.title ~ ' ' ~ t.name ~ ' ' ~ t.description)|lower }}">
+  <td><div class="tool-cell">{{ ui.logo(t, "logo small") }}<div><a href="/ddt/tools/{{ t.name }}">{{ t.title }}</a><div class="hint">{{ t.description }}</div></div></div></td>
+  <td>{% if t.version %}<span class="mono">{{ t.version }}</span>{% else %}<span class="hint">Not stated</span>{% endif %}{% if row.build %}<div class="hint">{% if row.build.meta.commit != "unknown" %}Build <span class="mono">{{ row.build.meta.commit }}</span>, {{ row.build.created|ago }}{% else %}Loaded {{ row.build.created|ago }}{% endif %}</div>{% if row.build.meta.dirty %}<span class="badge badge-warning">Uncommitted</span>{% endif %}{% else %}<div class="hint">No build yet</div>{% endif %}</td>
+  <td>{{ ui.origin(t) }}{% if t.author %}<div class="hint">By {{ t.author }}{% if t.license %}, {{ t.license }}{% endif %}</div>{% endif %}{% if row.source.state != "unchecked" %}<div>{{ ui.source(row.source.state) }}{% if row.source.pending %} <span class="hint">Publish requested</span>{% endif %}</div>{% endif %}</td>
+  <td>{% if row.last %}{{ row.last.device_name }}<div class="hint">{{ ACTIONS[row.last.action] }}, {{ row.last.finished|ago }}</div>{% else %}<span class="hint">Not from here</span>{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+{% endfor %}
+</div>
+{% else %}
+<div class="empty">No tools yet. The console loads its own when it starts, which takes a moment.</div>
+{% endif %}
+{% endblock %}

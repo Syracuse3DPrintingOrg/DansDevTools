@@ -1,0 +1,14 @@
+name = "sensor-firmware"
+title = "Sensor board"
+kind = "esp32"
+description = "ESPHome firmware for a sensor test board"
+
+[[accessories]]
+name = "INA238 power monitor"
+
+[firmware]
+builder = "esphome"
+repo = "sensor-project"
+config = "esphome/sensor.yaml"
+node = "sensor-board"
+board = "ESP32-S3 DevKitC"

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% set nav = "overview" %}
+{% block title %}Add Device{% endblock %}
+{% block body %}
+<div class="page-header"><div><h1>Add Device</h1><p class="hint">What do you want to set up?</p></div>
+<div class="actions"><a class="btn btn-ghost" href="/ddt/">Not Now</a></div></div>
+<div class="device-grid">
+{% for href, icon, name, text in (
+  ("/ddt/setup/computer?kind=pi", "pi", "Raspberry Pi", "Runs the tools, with or without a screen. Pi 4, Pi 5, CM5 or Zero 2 W."),
+  ("/ddt/setup/computer?kind=server", "server", "Server or PC", "Runs the tools on a 64-bit Debian or Ubuntu machine, a virtual one too."),
+  ("/ddt/setup/esp", "chip", "ESP32 board", "Takes ESPHome firmware over USB the first time, then over Wi-Fi.")) %}
+<article class="face device-card"><a class="device-card-head" href="{{ href }}"><span class="logo own" aria-hidden="true">{{ ui.icon(icon) }}</span><span class="face-text"><b>{{ name }}</b><small>{{ text }}</small></span></a></article>
+{% endfor %}
+</div>
+<p class="hint">For a device that is only watched, or with settings of its own, use the <a href="/ddt/devices/new">full form</a>.</p>
+{% endblock %}

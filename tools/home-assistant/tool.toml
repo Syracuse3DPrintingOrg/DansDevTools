@@ -1,0 +1,15 @@
+name = "home-assistant"
+version = "0.1.0"
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/tools/home-assistant"
+title = "Home Assistant"
+description = "Home Assistant's own dashboards on the device's screen, from a server elsewhere on the network"
+port = 8792
+health = "/ddt/healthz"
+health_says = "ok"
+claims = ["screen"]
+needs = ["screen"]
+kiosk = "/ddt/start"
+secrets = ["url", "ha-token"]
+notes = "Give it the server's address with ddt secret home-assistant <device> url. Without a token the screen shows Home Assistant's sign-in page the first time, and stays signed in after that; type into it with a keyboard, or with Drive on the device's Screen tab. ha-token (optional) keeps the screen signed in: use a long-lived token of a user that is not an administrator, because anyone at the screen can do what that user can. It listens on the device itself only."

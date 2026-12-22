@@ -1,0 +1,36 @@
+[Unit]
+Description=Network Tester's root helper: sets USB network adapters aside as test ports (DDT)
+PartOf=ddt-network.service
+
+[Service]
+# -I: only the system's own modules, never one from the folder it starts in.
+ExecStart=/usr/bin/python3 -I /opt/ddt/network/network_tester/root/helper.py
+RuntimeDirectory=ddt-network
+RuntimeDirectoryMode=0755
+Restart=on-failure
+RestartSec=2
+# When it stops, so does every program on a test port, and the adapters come back to the device.
+KillMode=control-group
+TimeoutStopSec=10
+NoNewPrivileges=yes
+# SYS_ADMIN makes the test port's own network and shows it its own /sys, NET_ADMIN moves the adapter there, SETUID,
+# SETGID and SETPCAP start the program inside as the tool's user with NET_ADMIN and NET_RAW over that network only,
+# CHOWN gives the socket to that user, and KILL ends it.
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_NET_ADMIN CAP_NET_RAW CAP_SETUID CAP_SETGID CAP_SETPCAP CAP_CHOWN CAP_KILL
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK AF_PACKET
+ProtectSystem=strict
+# Captures of a test port are kept with the others.
+ReadWritePaths=/run/ddt-network /var/lib/network
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+# Not ProtectKernelTunables: who may ping is a setting of each network, under /proc/sys.
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

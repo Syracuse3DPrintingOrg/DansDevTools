@@ -1,0 +1,164 @@
+/* Workbench layout only; colours come from UIBroker tokens. */
+/* One screen, no sidebar. */
+.app.wb-app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "main"; }
+.wb-bar { gap: .75rem; flex-wrap: nowrap; overflow-x: auto; }
+.wb-bar > :not(.spacer) { flex-shrink: 0; }
+.wb-title { white-space: nowrap; }
+.wb-meter { display: flex; gap: 1rem; padding: .25rem .75rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wb-meter:empty { display: none; }
+.wb-read b { font-size: 1.125rem; font-weight: 600; }
+.wb-read small { color: var(--muted-foreground); }
+.wb-spark { width: 120px; height: 28px; flex: none; }
+.wb-clock { font-variant-numeric: tabular-nums; color: var(--muted-foreground); white-space: nowrap; }
+.wb-kill { white-space: nowrap; font-weight: 600; }
+.wb-main { padding-top: 1rem; }
+.wb-main > .alert { margin-bottom: 1rem; }
+
+/* One grid of tile slots for the whole page. ui.js counts the slots that fit and gives each
+   section as many as it has tiles, so tiles line up across sections. The inner gap matches
+   the column gap for the same reason. */
+.wb-columns { display: grid; grid-template-columns: repeat(var(--wb-tracks, 4), minmax(0, 1fr)); gap: 1.25rem .625rem; grid-auto-flow: row dense; align-items: start; }
+.wb-section { display: grid; gap: .5rem; min-width: 0; align-content: start; }
+.wb-section-title { display: flex; align-items: center; min-height: 1.5rem; font-size: .8125rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-foreground); margin: 0; }
+/* Folded sections wait in a strip above the grid, one small button each. */
+.wb-tray { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.wb-tray[hidden], .wb-tray-spot:empty { display: none; }
+.wb-section.wb-folded { display: none; }
+/* A folding section's title is a button. */
+.wb-fold { gap: .5rem; padding: 0; width: 100%; background: none; border: 0; border-radius: var(--radius-ctl); font-family: inherit; text-align: left; cursor: pointer; }
+.wb-tray .wb-fold { width: auto; gap: .625rem; padding: .375rem .75rem; min-height: 2.5rem; border: 1px solid var(--border); border-radius: var(--radius-ctl); background: var(--card); }
+.wb-tray .wb-fold-mark { transform: rotate(-90deg); }
+.wb-fold-name { flex: 1; }
+.wb-tray .wb-fold-name { flex: none; }
+.wb-fold:hover { background: var(--accent); color: var(--accent-foreground); }
+.wb-fold:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.wb-fold-says { font-weight: 500; letter-spacing: 0; text-transform: none; }
+.wb-fold-on .wb-fold-says { color: var(--primary); }
+.wb-fold-mark { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .15s; }
+.wb-section-body { display: grid; gap: .625rem; min-width: 0; }
+.wb-tiles { display: grid; grid-template-columns: repeat(var(--wb-n, 3), minmax(0, 1fr)); gap: .625rem; align-items: stretch; }
+.wb-tiles:not([data-n="1"]) > .wb-tile-wide { grid-column: span 2; }
+.wb-list { display: grid; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+
+/* Surfaces: a card edge in the Web layout; touch-panel.css raises and lights them in Kiosk. */
+.wb-tile, .wb-scene, .wb-supply, .wb-output { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); color: var(--card-foreground); }
+.wb-tile[aria-pressed="true"], .wb-output[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in oklab, var(--primary) 10%, var(--card)); }
+.wb-tile { display: grid; gap: .5rem; padding: .625rem .75rem; min-width: 0; align-content: start; }
+.wb-light { display: grid; gap: .5rem; }
+.wb-tile[aria-busy="true"], .wb-scene[aria-busy="true"], .wb-output[aria-busy="true"] { opacity: .7; }
+.wb-hit { display: flex; align-items: center; gap: .625rem; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 2.75rem; }
+.wb-hit:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; border-radius: var(--radius-ctl); }
+.wb-tile-body { display: grid; min-width: 0; flex: 1; }
+.wb-name { font-weight: 600; overflow-wrap: break-word; }
+.wb-state { font-size: .8125rem; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.wb-on { color: var(--success); font-weight: 600; }
+.wb-tile-top { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+.wb-watts { justify-self: start; gap: .375rem; font-variant-numeric: tabular-nums; color: var(--muted-foreground); white-space: nowrap; }
+.wb-watts svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wb-watts:hover { color: var(--primary); }
+.wb-read { display: grid; background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; line-height: 1.15; cursor: pointer; }
+.wb-read-label { font-size: .6875rem; text-transform: uppercase; letter-spacing: .04em; }
+.wb-read:hover b { color: var(--primary); }
+.wb-history { width: min(60rem, 94vw); padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); color: var(--card-foreground); }
+.wb-history::backdrop { background: color-mix(in oklab, black 55%, transparent); }
+.wb-history-head { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.wb-history-head .spacer { flex: 1; }
+.wb-history-now { font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
+.wb-history-chart { display: block; width: 100%; height: clamp(12rem, 40vh, 22rem); }
+.wb-history-says { margin: .5rem 0 0; }
+.wb-note { margin: 0; }
+.wb-gauge { height: .375rem; }
+.wb-timer { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.wb-timer-text { color: var(--muted-foreground); }
+.wb-range { width: 100%; }
+.wb-swatches { display: flex; flex-wrap: wrap; gap: .375rem; align-items: center; }
+.wb-swatch:hover { outline: 2px solid var(--ring); outline-offset: 1px; }
+.wb-swatch { width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 1px solid var(--border); background: var(--swatch); cursor: pointer; padding: 0; }
+.wb-missing { opacity: .55; }
+
+.wb-scene { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .875rem; min-height: 2.75rem; min-width: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.wb-tiles > .wb-scene { width: 100%; }
+.wb-scene svg, .wb-row-icon svg, .wb-tile .tp-well svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:root:not(.touch-panel) .tp-well { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; flex: none; border: 1px solid var(--border); border-radius: var(--radius-ctl); color: var(--muted-foreground); }
+:root:not(.touch-panel) .tp-well.tp-lit { color: var(--primary); border-color: var(--primary); }
+:root:not(.touch-panel) .tp-chip { display: inline-flex; align-items: center; padding: .125rem .5rem; border: 1px solid var(--border); border-radius: var(--radius-chip); font-size: .75rem; font-weight: 600; }
+:root:not(.touch-panel) .tp-chip.tp-lit { color: var(--primary); border-color: var(--primary); }
+
+.wb-row { display: flex; align-items: center; gap: .75rem; padding: .5rem .75rem; border-top: 1px solid var(--border); }
+.wb-row:first-child { border-top: 0; }
+.wb-row-body { display: grid; flex: 1; min-width: 0; }
+.wb-row-tile, .wb-row-tile:first-child { display: grid; grid-template-columns: auto 1fr; align-items: center; align-content: start; gap: .5rem; padding: .625rem .75rem; border-top: 1px solid var(--border); }
+.wb-row-tile > .wb-switch { grid-column: 2; grid-row: 1; justify-self: end; }
+.wb-row-tile > .wb-row-body { grid-column: 1 / -1; grid-row: 2; }
+/* An automation's on and off: a switch, the trade's control for enabled. */
+.wb-switch { position: relative; flex: none; width: 2.75rem; height: 1.5rem; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--muted); cursor: pointer; }
+.wb-switch-knob { position: absolute; top: 2px; left: 2px; width: calc(1.5rem - 6px); height: calc(1.5rem - 6px); border-radius: var(--radius-ctl); background: var(--muted-foreground); transition: transform .15s; }
+.wb-switch[aria-checked="true"] { background: var(--primary); border-color: var(--primary); }
+.wb-switch[aria-checked="true"] .wb-switch-knob { transform: translateX(1.25rem); background: var(--primary-foreground); }
+.wb-switch:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.wb-switch:disabled { opacity: .5; cursor: not-allowed; }
+.wb-switch[aria-busy="true"] { opacity: .7; }
+.wb-sub { margin: 0; }
+
+.wb-supply { display: grid; gap: .75rem; padding: .75rem; }
+.wb-supply-head { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.wb-output { padding: .375rem .875rem; min-height: 2.75rem; font: inherit; font-weight: 600; cursor: pointer; }
+.wb-supply-reads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.wb-supply-read .readout-sm { font-size: 1.75rem; }
+.wb-supply-read .hint { margin: 0; }
+.wb-setpoints { display: flex; flex-wrap: wrap; gap: 1rem; }
+.wb-set { display: grid; gap: .25rem; }
+.wb-pending { color: var(--warning); }
+.wb-presets { display: flex; flex-wrap: wrap; gap: .5rem; }
+.wb-apply { margin-left: auto; }
+.wb-supply-foot { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0; font-variant-numeric: tabular-nums; }
+.wb-trip { color: var(--destructive); border-color: var(--destructive); }
+
+.wb-confirm { border: 1px solid var(--border); border-radius: var(--radius); background: var(--popover); color: var(--popover-foreground); padding: 1.25rem; max-width: 28rem; box-shadow: var(--shadow-lg); }
+.wb-confirm h2 { margin-top: 0; }
+.wb-confirm::backdrop { background: color-mix(in oklab, var(--background) 60%, transparent); }
+
+/* Read only, or Home Assistant away: the controls stay visible and say so on a press. */
+.wb-readonly .wb-hit, .wb-readonly .wb-scene, .wb-readonly .wb-switch { cursor: not-allowed; }
+.wb-offline .wb-columns { opacity: .6; }
+
+/* Kiosk: bigger targets for a finger at arm's length. */
+[data-layout="kiosk"] .wb-main { padding: .75rem 1rem; }
+[data-layout="kiosk"] .wb-tile { padding: .875rem 1rem; }
+[data-layout="kiosk"] .wb-hit { min-height: 3.5rem; }
+[data-layout="kiosk"] .wb-name { font-size: 1.0625rem; }
+[data-layout="kiosk"] .wb-scene, [data-layout="kiosk"] .wb-output { min-height: 3.5rem; }
+[data-layout="kiosk"] .wb-extend { min-height: 2.75rem; padding: 0 1rem; }
+[data-layout="kiosk"] .wb-swatch { width: 2.375rem; height: 2.375rem; }
+[data-layout="kiosk"] .wb-tray .wb-fold { min-height: 3rem; padding: 0 1rem; }
+[data-layout="kiosk"] .wb-presets .btn { min-height: 3rem; min-width: 4rem; }
+[data-layout="kiosk"] .wb-kill { min-height: 2.75rem; padding: 0 1.25rem; }
+[data-layout="kiosk"] .wb-switch { width: 3.5rem; height: 2rem; }
+[data-layout="kiosk"] .wb-switch-knob { width: calc(2rem - 6px); height: calc(2rem - 6px); }
+[data-layout="kiosk"] .wb-switch[aria-checked="true"] .wb-switch-knob { transform: translateX(1.5rem); }
+/* The kit's kiosk stepper is sized for a panel with one setpoint; the supply has two side by side. */
+[data-layout="kiosk"] .wb-supply .stepper .btn { width: 3.5rem; height: 3.5rem; font-size: 1.75rem; }
+[data-layout="kiosk"] .wb-supply .stepper-value { min-width: 6rem; font-size: 1.5rem; }
+[data-layout="kiosk"] .wb-supply-read .readout-sm { font-size: 2.25rem; }
+
+@media (max-width: 700px) {
+  .wb-spark, .wb-clock, #finish, #writes-badge { display: none; }
+  .wb-meter { gap: .5rem; padding: .25rem .5rem; }
+  /* Two rows on a phone, so Bench Kill always shows. */
+  .app.wb-app { grid-template-rows: auto minmax(0, 1fr); }
+  .wb-bar { flex-wrap: wrap; overflow-x: visible; padding-block: .5rem; row-gap: .5rem; }
+}
+
+/* Configuration: the layout editor. */
+.wb-editor { width: 100%; font-family: var(--font-mono); font-size: .8125rem; }
+
+/* Screens: another tool on this device, full screen over the workbench. */
+.wb-screens { width: min(32rem, 94vw); padding: 1.25rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); color: var(--card-foreground); }
+.wb-screens h2 { margin: 0 0 .25rem; font-size: 1.125rem; }
+.wb-screens-list { display: grid; gap: .5rem; margin: 1rem 0; }
+.wb-screens-item { display: flex; justify-content: space-between; align-items: center; min-height: 3.5rem; text-align: left; }
+.wb-screen { position: fixed; inset: 0; z-index: 50; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--background); }
+.wb-screen[hidden] { display: none; }
+.wb-screen-bar { display: flex; align-items: center; gap: 1rem; padding: .5rem 1rem; border-bottom: 1px solid var(--border); }
+[data-layout="kiosk"] .wb-screen-bar .btn { min-height: 3rem; padding: 0 1.25rem; }
+.wb-screen iframe { width: 100%; height: 100%; border: 0; }

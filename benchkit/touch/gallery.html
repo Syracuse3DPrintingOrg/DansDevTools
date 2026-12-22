@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="ink" data-mode="dark" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDT touch gallery</title>
+<link rel="icon" href="data:,">
+<!-- Every part of the kit on one screen. Serve the repository and open
+     /benchkit/touch/gallery.html: it reads UIBroker from the workbench's copy. -->
+<link rel="stylesheet" href="../../tools/workbench/workbench/static/uibroker/uibroker.css">
+<link rel="stylesheet" href="../../tools/workbench/workbench/static/uibroker/base.css">
+<link rel="stylesheet" href="../../tools/workbench/workbench/static/uibroker/finishes.css">
+<link rel="stylesheet" href="touch.css">
+<script src="../../tools/workbench/workbench/static/uibroker/theme-switcher.js"></script>
+</head>
+<body>
+<div id="screen"></div>
+<script src="touch.js"></script>
+<script>
+  var T = window.DDTTouch, el = T.el, taps = window.taps = [];
+  var f = window.f = T.frame(document.getElementById('screen'), {
+    title: 'Gallery', version: '1.0',
+    tools: [{ icon: 'refresh', label: 'Refresh', run: function () { f.toast('Refreshed'); } },
+      { icon: 'more', label: 'More', menu: [{ label: 'Export', icon: 'download', note: 'As CSV', run: function () { T.save('demo.csv', 'a,b\n1,2\n', 'text/csv'); } }, { line: true }, { label: 'Clear', icon: 'trash', danger: true, run: function () { f.ask('Clear', 'Clear everything?', 'Clear', true); } }] }],
+    status: [{ icon: 'link', text: 'Connected' }, { icon: 'lock', text: 'Read only' }],
+    help: { intro: 'Every part of the touch kit, to try and to test.', items: [{ icon: 'list', title: 'Lists', text: 'Scroll with a finger. Hold a row for its menu.' }, { icon: 'chart', title: 'Charts', text: 'Pinch to zoom, drag to move, double tap for everything.' }] }
+  });
+  var rows = Array.from({ length: 200 }, function (_, i) { return { id: i, name: 'Item ' + (i + 1), v: 0 }; });
+  var list, chart;
+  var pages = window.pages = f.pages([
+    { id: 'list', label: 'List', icon: 'list', build: function (box) {
+      list = window.list = T.list(box, rows, function (r) {
+        return T.item({ icon: 'chip', title: r.name, text: 'A line under it that says more', value: r.v, run: function () {
+          taps.push(r.id);
+          f.open(r.name, function (body) { body.appendChild(el('p', 'dt-lead', 'The detail of ' + r.name)); });
+        }, hold: function (at) { T.menu(at.target, [{ head: r.name }, { label: 'Rename', icon: 'pen' }, { label: 'Remove', icon: 'trash', danger: true }], at); } });
+      }, 'Nothing here.', { key: function (r) { return r.id; } });
+      setInterval(function () { rows[1] = { id: 1, name: 'Item 2', v: rows[1].v + 1 }; list.set(rows); }, 500);
+    } },
+    { id: 'chart', label: 'Chart', icon: 'chart', build: function (box) {
+      var p = el('section', 'dt-panel', '<div class="dt-panel-head"><span class="dt-label">Bench supply</span></div><div class="dt-panel-body"></div>');
+      box.appendChild(p);
+      chart = window.chart = T.chart(p.lastChild, { series: [{ label: 'Volts', unit: 'V', tone: 'info', digits: 2 }, { label: 'Amps', unit: 'A', tone: 'warning', digits: 3 }], onView: function (a, b) { window.seen = [a, b]; } });
+      var t0 = 1766380000, xs = [], v = [], a = [];
+      for (var i = 0; i < 3000; i++) { xs.push(t0 + i); v.push(12 + Math.sin(i / 90) * 0.4 + (i % 700 < 30 ? 1.5 : 0)); a.push(1.2 + ((i % 300) / 300) * 0.4); }
+      chart.set([xs, v, a]);
+    } },
+    { id: 'form', label: 'Form', icon: 'sliders', build: function (box) {
+      box.classList.add('dt-scroll');
+      var g = window.form = T.form(box, [
+        { id: 'name', label: 'Name', required: true, placeholder: 'RS-485 meter', help: 'What it is called on every screen.' },
+        { id: 'kind', label: 'Kind', type: 'select', value: 'serial', options: [{ value: 'serial', label: 'Serial', note: 'USB adapter or the header' }, { value: 'tcp', label: 'TCP' }] },
+        { id: 'host', label: 'Address', when: function (v) { return v.kind === 'tcp'; }, required: true, pattern: /^[0-9.]+$/, says: 'An address such as 192.0.2.10.' },
+        { id: 'baud', label: 'Baud Rate', type: 'number', value: 9600, min: 300, max: 4000000, when: function (v) { return v.kind === 'serial'; } },
+        { id: 'parity', label: 'Parity', type: 'segment', value: 'N', options: [{ value: 'N', label: 'None' }, { value: 'E', label: 'Even' }, { value: 'O', label: 'Odd' }] },
+        { id: 'level', label: 'Level', type: 'slider', value: 40, format: function (v) { return v + ' %'; } },
+        { id: 'on', label: 'Read It Now', type: 'switch', value: true },
+        { id: 'notes', label: 'Notes', type: 'area' }
+      ], f);
+      box.appendChild(T.button('Save', { primary: true, run: function () { if (g.check()) f.toast('Saved ' + g.values().name); } }));
+    } },
+    { id: 'empty', label: 'Empty', icon: 'info', build: function (box) {
+      f.empty(box, { icon: 'usb', title: 'No adapter plugged in', text: 'Plug a USB serial adapter into the device. It shows here within a few seconds.', actions: [{ label: 'Add by Hand', icon: 'plus', run: function () { f.prompt('Add Source', { label: 'Name' }).then(function (v) { window.answer = v; }); } }] });
+    } }
+  ]);
+</script>
+</body>
+</html>

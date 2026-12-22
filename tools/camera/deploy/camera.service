@@ -1,0 +1,32 @@
+[Unit]
+Description=Inspection Camera (DDT)
+After=network.target
+
+[Service]
+User=ddt-camera
+# Cameras belong to the group video.
+SupplementaryGroups=video
+WorkingDirectory=/opt/ddt/camera
+Environment=CAMERA_STATE_DIR=/var/lib/camera
+EnvironmentFile=-/etc/ddt/camera.env
+ExecStart=/opt/ddt/camera/.venv/bin/python -m inspection_camera --host 0.0.0.0 --port 8890
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# No PrivateDevices: cameras come and go as /dev/video*, which a private /dev would hide. Of all devices only those
+# may be opened. 81 is the kernel's fixed number for them: by its name, video4linux, systemd would look it up once,
+# when the service starts, and until the first camera is plugged in the kernel may not have it.
+DevicePolicy=closed
+DeviceAllow=char-81 rw
+StateDirectory=camera
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+# A picture of 40 million pixels is 120 MB while it is open, and the text reader is a program of its own beside it.
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

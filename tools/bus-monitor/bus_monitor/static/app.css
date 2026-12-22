@@ -1,0 +1,34 @@
+/* Bus monitor layout only; colours come from UIBroker tokens. */
+.bm-form { display: flex; flex-direction: column; gap: 0.75rem; max-width: 40rem; }
+.bm-fields { display: flex; flex-direction: column; gap: 0.75rem; }
+.bm-fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+.bm-fieldset:disabled { opacity: 0.6; }
+.bm-inline { flex-direction: row; flex-wrap: wrap; align-items: flex-end; max-width: none; }
+.bm-inline label { width: 9rem; }
+.bm-check-hint { margin-top: -0.5rem; }
+.bm-filters { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; }
+.bm-filters label:not(.check) { min-width: 10rem; flex: 1 1 10rem; max-width: 18rem; }
+.bm-filters label.check { padding-bottom: 0.5rem; }
+
+/* A row with a fault: a tint of the danger colour, the same in every theme. */
+.table tr.bm-fault > td { background: color-mix(in oklab, var(--destructive) 10%, var(--card)); }
+.table tr.bm-fault > td:first-child { box-shadow: inset 3px 0 0 var(--destructive); }
+
+.bm-live { max-height: 65vh; overflow: auto; }
+.bm-live td { vertical-align: top; }
+.bm-time { white-space: nowrap; }
+.bm-bytes { max-width: 22rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.bm-fields-detail > summary { cursor: pointer; }
+.bm-fields-detail > div { margin-top: 0.25rem; font-size: 12px; overflow-wrap: anywhere; }
+.bm-pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 60vh; overflow: auto; margin: 0;
+  padding: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--muted); }
+#confirm p { margin: 0 0 0.5rem; }
+#confirm .mono { overflow-wrap: anywhere; }
+.nav-link .badge { margin-left: auto; }
+
+@media (max-width: 640px) {
+  .bm-hide-sm, #finish { display: none; }
+  .app-header #theme { width: 7rem; }
+  .bm-bytes { max-width: 8rem; }
+  .bm-filters label:not(.check) { max-width: none; }
+}

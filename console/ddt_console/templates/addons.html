@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% set nav = "addons" %}
+{% block title %}Add-ons{% endblock %}
+{% block body %}
+<div class="page-header">
+  <div><h1>Add-ons</h1><p class="hint">Hardware the tools plug into: capture cards, serial adapters, screens, sensors.</p></div>
+  <div class="actions"><a class="btn btn-primary" href="/ddt/addons/new">Add Add-on</a></div>
+</div>
+{% if addons %}
+<div class="table-wrap">
+<table class="table">
+<thead><tr><th>Add-on</th><th>Category</th><th>USB ID</th><th class="num">Qty</th><th>Location</th><th>Attached to</th></tr></thead>
+<tbody>
+{% for a in addons %}
+<tr>
+  <td><a href="/ddt/addons/{{ a.id }}">{{ a.name }}</a>{% if a.notes %}<div class="hint">{{ a.notes }}</div>{% endif %}</td>
+  <td>{{ kinds.get(a.category, a.category) }}</td>
+  <td>{% if a.usb %}<code>{{ a.usb }}</code>{% endif %}</td>
+  <td class="num">{{ a.quantity }}</td>
+  <td>{{ a.location }}</td>
+  <td>{% if a.device_slug %}<a href="/ddt/devices/{{ a.device_slug }}">{{ a.device_name }}</a>{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<div class="empty">No add-ons yet.<br><a class="btn btn-primary" href="/ddt/addons/new">Add Add-on</a></div>
+{% endif %}
+{% endblock %}

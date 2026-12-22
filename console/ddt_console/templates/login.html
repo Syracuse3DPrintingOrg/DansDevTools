@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Sign In{% endblock %}
+{% block body %}
+<section class="card gate">
+  <h1>Sign In</h1>
+  {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+  {% if ready %}
+  <form method="post" action="/ddt/login" class="form">
+    <input type="hidden" name="next" value="{{ next }}">
+    <label>Password <input type="password" name="password" required autofocus autocomplete="current-password" maxlength="200"></label>
+    <div class="form-actions"><button class="btn btn-primary">Sign In</button></div>
+  </form>
+  <p class="hint">Forgotten it? Set a new one on the computer the console runs on, with <code>sudo ddt-console password</code>.</p>
+  {% else %}
+  <p>No password is set yet. Set one on the computer the console runs on, then load this page again.</p>
+  <p>Installed with <code>install.sh</code>:</p>
+  <pre class="log">sudo ddt-console password</pre>
+  <p>Docker:</p>
+  <pre class="log">docker compose exec ddt python -m ddt_console password</pre>
+  {% endif %}
+</section>
+{% endblock %}

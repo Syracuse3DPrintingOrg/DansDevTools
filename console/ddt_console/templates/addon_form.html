@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% set nav = "addons" %}
+{% block title %}{{ "Add Add-on" if new else addon.name }}{% endblock %}
+{% block body %}
+<div class="page-header"><div><h1>{{ "Add Add-on" if new else addon.name }}</h1><p class="hint">A piece of hardware a tool plugs into, and where it is kept.</p></div></div>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="post" class="form">
+<fieldset>
+<legend>Add-on</legend>
+<label>Name <input name="name" value="{{ addon.name }}" required maxlength="120"></label>
+<label>Category
+  <select name="category">{% for k, v in kinds.items() %}<option value="{{ k }}"{% if addon.category == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+</label>
+<label>Kind of adapter
+  <select name="adapter"><option value="">Not one of DDT's listed adapters</option>{% for k, title in adapters %}<option value="{{ k }}"{% if addon.adapter == k %} selected{% endif %}>{{ title }}</option>{% endfor %}</select>
+  <span class="hint">Links this add-on to the Hardware page, where it then counts as stocked.</span></label>
+<label>USB ID <input name="usb" value="{{ addon.usb }}" maxlength="9" placeholder="0403:6001"> <span class="hint">Vendor and product, as lsusb shows them. With it, a device page can tell whether the add-on is plugged in.</span></label>
+<label>Quantity <input name="quantity" value="{{ addon.quantity }}" inputmode="numeric" maxlength="4"></label>
+<label>Location <input name="location" value="{{ addon.location }}" maxlength="200"> <span class="hint">Where it is kept when it is not in use.</span></label>
+<label>Attached to
+  <select name="device"><option value="">Not attached</option>{% for d in devices %}<option value="{{ d.slug }}"{% if addon.device_slug == d.slug %} selected{% endif %}>{{ d.name }}</option>{% endfor %}</select>
+</label>
+<label>Source <input name="source" value="{{ addon.source }}" maxlength="200"> <span class="hint">Where the record came from, for example an inventory entry or an order.</span></label>
+<label>Notes <textarea name="notes" rows="3">{{ addon.notes }}</textarea></label>
+</fieldset>
+<div class="form-actions"><button class="btn btn-primary">{{ "Add Add-on" if new else "Save" }}</button> <a class="btn btn-ghost" href="/ddt/addons">Cancel</a></div>
+</form>
+{% if not new %}
+<section class="card danger-zone">
+  <div class="card-header"><h2>Delete Add-on</h2></div>
+  <details class="confirm"><summary class="btn">Delete Add-on</summary><form method="post" class="inline"><input type="hidden" name="delete" value="1"><button class="btn btn-danger">Delete {{ addon.name }}</button></form></details>
+</section>
+{% endif %}
+{% endblock %}

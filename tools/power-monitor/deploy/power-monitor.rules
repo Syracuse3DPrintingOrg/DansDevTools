@@ -1,0 +1,17 @@
+# USB power testers, multimeter cables and battery testers that are HID devices,
+# for DDT's power-monitor tool: its own group may open them on hidraw, and
+# nobody else gets anything new. Exactly the ids in power_monitor/hid.py.
+
+# FNIRSI FNB58; FNB48S and FNB48P; FNB48; C1 and FNAC-28
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2e3c", ATTRS{idProduct}=="5558", GROUP="ddt-power-monitor", MODE="0660"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2e3c", ATTRS{idProduct}=="0049", GROUP="ddt-power-monitor", MODE="0660"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="003a", GROUP="ddt-power-monitor", MODE="0660"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="003b", GROUP="ddt-power-monitor", MODE="0660"
+# ChargerLAB POWER-Z KM003C
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="5fc9", ATTRS{idProduct}=="0063", GROUP="ddt-power-monitor", MODE="0660"
+# UNI-T UT61E+ and family: the CP2110 and CH9329 cables
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea80", GROUP="ddt-power-monitor", MODE="0660"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="e429", GROUP="ddt-power-monitor", MODE="0660"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="e729", GROUP="ddt-power-monitor", MODE="0660"
+# Atorch DL24 and DL24P, the kind without a serial port
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5750", GROUP="ddt-power-monitor", MODE="0660"

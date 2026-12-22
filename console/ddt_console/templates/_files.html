@@ -1,0 +1,15 @@
+{% if files_problem %}<div class="alert alert-danger"><strong>Files could not be read.</strong> {{ files_problem }}</div>
+{% elif files.files %}
+<div class="page-header"><p class="hint">Pictures of the screen and what tools saved on {{ d.name }}{% if files.free %}, {{ (files.free / 1024)|kib }} free{% endif %}. Delete them on the device's own screen, in Files.</p>
+<input class="filter" type="search" data-filter="[data-find]" placeholder="Filter" aria-label="Filter files"></div>
+<div class="table-wrap">
+<table class="table">
+<thead><tr><th>File</th><th class="num">Size</th><th>Saved</th><th></th></tr></thead>
+<tbody>{% for x in files.files %}{% set at = "/ddt/devices/" ~ d.slug ~ "/files/" ~ (x.name|urlencode) %}
+<tr data-find="{{ x.name|lower }}"><td><div class="tool-cell">{% if x.picture %}<img class="thumb" src="{{ at }}" alt="" loading="lazy">{% else %}<span class="thumb">{{ ui.icon("file") }}</span>{% endif %}
+  <a href="{{ at }}"{% if x.picture %} target="_blank" rel="noopener"{% endif %}>{{ x.name }}</a></div></td>
+<td class="num">{{ (x.size / 1024)|kib }}</td><td>{{ x.time|moment }}</td><td class="actions-cell"><a class="btn btn-sm" href="{{ at }}?download=1">Download</a></td></tr>
+{% endfor %}</tbody>
+</table>
+</div>
+{% else %}<div class="empty">No files on {{ d.name }}. Pictures of its screen and what tools save appear here.</div>{% endif %}

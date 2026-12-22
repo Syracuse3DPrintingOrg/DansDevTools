@@ -1,0 +1,31 @@
+[Unit]
+Description=NFC Tags (DDT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ddt-nfc
+# The header's I2C bus belongs to i2c, USB serial adapters to dialout.
+SupplementaryGroups=i2c dialout
+WorkingDirectory=/opt/ddt/nfc
+Environment=NFC_STATE_DIR=/var/lib/nfc
+EnvironmentFile=-/etc/ddt/nfc.env
+ExecStart=/opt/ddt/nfc/.venv/bin/python -m nfc_tags --host 0.0.0.0 --port 8900
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# No PrivateDevices: the tool opens /dev/i2c-N and /dev/ttyUSB*, and an adapter comes and goes, which a private /dev
+# would hide. The two groups above are the limit.
+StateDirectory=nfc
+# The list of tags can hold what people put on them.
+StateDirectoryMode=0700
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target

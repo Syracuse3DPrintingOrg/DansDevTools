@@ -1,0 +1,27 @@
+[project]
+name = "antenna"
+version = "0.1.1"
+description = "A NanoVNA and a tinySA on a touch screen: antennas, cables, filters, parts and spectrum in plain words"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.168",
+    "uvicorn>=0.57",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2",
+    "httpx2>=2.18",
+    "scikit-rf>=1.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["antenna_analyzer", "benchkit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

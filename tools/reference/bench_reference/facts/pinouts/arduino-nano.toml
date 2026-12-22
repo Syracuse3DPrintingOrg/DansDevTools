@@ -1,0 +1,42 @@
+title = "Arduino Nano"
+group = "Boards"
+words = "arduino nano atmega328 avr ch340"
+says = "5 V logic. A6 and A7 are analog inputs only."
+view = "From above, with the USB socket at the top"
+flip = "From underneath the board"
+shape = "board"
+usb = "top"
+columns = ["D13 3V3 AREF A0 A1 A2 A3 A4 A5 A6 A7 5V RST1 GND1 VIN", "D12 D11 D10 D9 D8 D7 D6 D5 D4 D3 D2 GND2 RST2 RX0 TX1"]
+notes = ["PWM is on D3, D5, D6, D9, D10 and D11.", "The classic Nano, with an ATmega328. The Nano Every, Nano 33 and Nano ESP32 have the same outline and some different pins. The Nano 33 and Nano ESP32 are 3.3 V boards: 5 V on a pin damages them.", "The manual for the old version 2.3 shows A0 to A7 the other way round, with A0 next to 5V. Go by the printing on the board."]
+pins = [
+  ["D13", "D13", "bus", "SPI SCK and the LED"], ["3V3", "3.3 V", "v3", "Supply out, 50 mA"], ["AREF", "AREF", "adc", "Reference for the analog inputs"],
+  ["A0", "A0", "adc", ""], ["A1", "A1", "adc", ""], ["A2", "A2", "adc", ""], ["A3", "A3", "adc", ""], ["A4", "A4", "adc", "I2C SDA"], ["A5", "A5", "adc", "I2C SCL"], ["A6", "A6", "adc", "Analog input only"], ["A7", "A7", "adc", "Analog input only"],
+  ["5V", "5 V", "power", "Supply out, or 5 V in"], ["RST1", "RESET", "ctl", "Low restarts the board"], ["GND1", "GND", "gnd", ""], ["VIN", "VIN", "power", "7 to 12 V in"],
+  ["D12", "D12", "bus", "SPI MISO"], ["D11", "D11 ~", "bus", "PWM, SPI MOSI"], ["D10", "D10 ~", "bus", "PWM, SPI SS"], ["D9", "D9 ~", "io", "PWM"], ["D8", "D8", "io", ""], ["D7", "D7", "io", ""], ["D6", "D6 ~", "io", "PWM"], ["D5", "D5 ~", "io", "PWM"],
+  ["D4", "D4", "io", ""], ["D3", "D3 ~", "io", "PWM, interrupt 1"], ["D2", "D2", "io", "Interrupt 0"], ["GND2", "GND", "gnd", ""], ["RST2", "RESET", "ctl", ""], ["RX0", "D0", "bus", "RX: the board listens here"], ["TX1", "D1", "bus", "TX: the board sends here"],
+]
+
+[[sources]]
+name = "Arduino, Nano full pinout"
+url = "https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf"
+face = "Board from above with the USB socket at the top, every pin labelled"
+
+[[sources]]
+name = "KiCad, Arduino_Nano footprint"
+url = "https://gitlab.com/kicad/libraries/kicad-footprints/-/blob/master/Module.pretty/Arduino_Nano.kicad_mod"
+face = "Pads from above with the USB socket at the bottom, pin 1 is TX"
+
+[[sources]]
+name = "Arduino, Nano manual, version 2.3"
+url = "https://www.arduino.cc/en/uploads/Main/ArduinoNanoManual23.pdf"
+face = "Pin table of the old board, analog pins in the opposite order"
+
+[[sources]]
+name = "Arduino, Nano 33 IoT datasheet"
+url = "https://docs.arduino.cc/resources/datasheets/ABX00027-datasheet.pdf"
+face = "Text on 3.3 V pins"
+
+[[sources]]
+name = "Arduino, Nano ESP32 datasheet"
+url = "https://docs.arduino.cc/resources/datasheets/ABX00083-datasheet.pdf"
+face = "Text on 3.3 V pins"

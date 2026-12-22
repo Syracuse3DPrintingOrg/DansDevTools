@@ -1,0 +1,111 @@
+{% set f = d.facts or {} %}
+{% set ifaces = f.interfaces or {} %}
+{% set marked = {} %}{% for b in f.built_in or [] %}{% set _ = marked.update({b.id: b}) %}{% endfor %}
+{% set spare = (f.ports or [])|rejectattr("built_in")|list %}
+{% set here = (f.ports or [])|selectattr("built_in")|map(attribute="built_in")|list %}
+{% set away = (f.built_in or [])|rejectattr("id", "in", here)|list %}
+{% if f.reboot %}<div class="alert alert-warning"><strong>Restart pending.</strong> An interface change finishes when the device restarts.</div>{% endif %}
+<div class="grid-2">
+{% if d.kind == "pi" %}<section class="card">
+  <div class="card-header"><h2>Interfaces</h2><span class="hint">Read {{ d.facts_at|ago if d.facts_at else "never" }}</span></div>
+  <form method="post" action="/ddt/devices/{{ d.slug }}/jobs">
+    <input type="hidden" name="action" value="interfaces">
+    <table class="table">
+      <thead><tr><th>Interface</th><th>State</th><th>On</th></tr></thead>
+      <tbody>
+      {% for k in switchable %}
+      <tr><td>{{ interface_labels[k] }}</td>
+        <td>{% if k in ifaces %}{% if ifaces[k] %}<span class="badge badge-success">On</span>{% else %}<span class="badge">Off</span>{% endif %}{% else %}<span class="hint">Not read</span>{% endif %}</td>
+        <td><input type="checkbox" name="{{ k }}" aria-label="{{ interface_labels[k] }} on"{% if ifaces.get(k) %} checked{% endif %}{% if not can_change %} disabled{% endif %}></td></tr>
+      {% endfor %}
+      <tr><td>CAN</td><td>{% if ifaces.get("can") %}<span class="badge badge-success">Overlay set</span>{% else %}<span class="badge">No overlay</span>{% endif %}</td><td><span class="hint">Set by hand</span></td></tr>
+      </tbody>
+    </table>
+    <p class="hint">CAN depends on the HAT: add its dtoverlay line to config.txt on the device.</p>
+    {% if can_change %}<button class="btn btn-primary">Apply</button>{% endif %}
+  </form>
+</section>{% endif %}
+
+<section class="card">
+  <div class="card-header"><h2>Screen</h2></div>
+  <form method="post" action="/ddt/devices/{{ d.slug }}/jobs" class="row-form">
+    <input type="hidden" name="action" value="screen">
+    <label for="rotate">Rotation</label>
+    <select id="rotate" name="rotate"{% if not can_change %} disabled{% endif %}>
+      {% for r in rotations %}<option value="{{ r }}"{% if (f.rotate or 0) == r %} selected{% endif %}>{{ r }}°</option>{% endfor %}
+    </select>
+    {% if can_change %}<button class="btn">Apply</button>{% endif %}
+  </form>
+  <p class="hint">Turns the picture and the touch input together. A screen mounted upside down is 180°.</p>
+  <h3>Displays</h3>
+  <ul class="plain">{% for x in f.displays or [] %}<li>{{ x.connector }}: {{ x.status }}</li>{% else %}<li class="hint">None read</li>{% endfor %}</ul>
+</section>
+</div>
+
+<section class="card">
+  <div class="card-header"><h2>Flashing Station</h2>
+    {% if f.station %}<span class="badge badge-success">Set up{% if f.station < station_version %}, update available{% endif %}</span>{% else %}<span class="badge badge-warning">Not set up</span>{% endif %}
+    {% if can_change %}<form method="post" action="/ddt/devices/{{ d.slug }}/jobs" class="inline"><input type="hidden" name="action" value="setup"><button class="btn btn-sm">{{ "Update" if f.station else "Set Up" }}</button></form>{% endif %}
+  </div>
+  <p class="hint">esptool, mpremote, avrdude, dfu-util, openocd, stm32flash, picotool and flashrom, serial and USB probe access for the login user, and ModemManager kept off the serial ports.</p>
+  <div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Serial port</th><th>Device</th><th>Use</th><th></th></tr></thead>
+    <tbody>{% for p in f.ports or [] %}{% set own = marked.get(p.built_in) if p.built_in else none %}
+    <tr><td class="mono">{{ p.name }}</td><td class="mono">{{ p.tty }}</td>
+      <td>{% if own %}<span class="badge badge-info">Built in</span> {{ own.name }}{% if own.title %}, for {{ own.title }}{% endif %}{% else %}<span class="hint">Any board</span>{% endif %}</td>
+      <td>{% if can_change and own %}<details class="confirm"><summary class="btn btn-sm btn-ghost">Take Mark Off</summary>
+        <form method="post" action="/ddt/devices/{{ d.slug }}/jobs" class="inline"><input type="hidden" name="action" value="not-built-in"><input type="hidden" name="id" value="{{ own.id }}"><button class="btn btn-sm btn-danger">Allow Writing to It</button></form></details>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="4" class="hint">No board plugged in. Plug one into a USB port and press Refresh.</td></tr>{% endfor %}</tbody>
+  </table>
+  </div>
+  {% if f.built_in_error %}<div class="alert alert-warning">{{ f.built_in_error }}</div>{% endif %}
+  {% for b in away %}<div class="hint">{{ b.name }} is marked as built in and is not plugged in.
+    {% if can_change %}<form method="post" action="/ddt/devices/{{ d.slug }}/jobs" class="inline"><input type="hidden" name="action" value="not-built-in"><input type="hidden" name="id" value="{{ b.id }}"><button class="btn btn-sm btn-ghost">Forget</button></form>{% endif %}</div>{% endfor %}
+  {% if can_change and spare %}
+  <h3>Built-in Boards</h3>
+  <form method="post" action="/ddt/devices/{{ d.slug }}/jobs" class="row-form">
+    <input type="hidden" name="action" value="built-in">
+    <label for="bi-port">Port</label>
+    <select id="bi-port" name="port">{% for p in spare %}<option value="{{ p.path }}">{{ p.name }}</option>{% endfor %}</select>
+    <label for="bi-name">Name</label>
+    <input id="bi-name" name="name" maxlength="60" placeholder="Radio receiver">
+    <label for="bi-for">Used by</label>
+    <select id="bi-for" name="for"><option value="">No tool</option>{% for name, r in (f.installed or {})|dictsort %}{% if not r.home %}<option value="{{ name }}">{{ r.title or name }}</option>{% endif %}{% endfor %}</select>
+    <button class="btn">Mark as Built In</button>
+  </form>
+  <p class="hint">For a board inside the tester's case. Flash over USB and the Board Programmer refuse to write to it. The tool it is used by may still update its firmware.</p>
+  {% endif %}
+  {% if can_change and spare and firmware %}
+  <h3>Flash over USB</h3>
+  <form method="post" action="/ddt/devices/{{ d.slug }}/jobs" class="row-form">
+    <input type="hidden" name="action" value="flash-usb">
+    <label for="fw">Firmware</label>
+    <select id="fw" name="tool">{% for t in firmware %}<option value="{{ t.name }}">{{ t.title }} (build {{ builds[t.name].id }})</option>{% endfor %}</select>
+    <label for="port">Port</label>
+    <select id="port" name="port">{% for p in spare %}<option value="{{ p.path }}">{{ p.name }}</option>{% endfor %}</select>
+    <label for="baud">Speed</label>
+    <select id="baud" name="baud">{% for b in (115200, 230400, 460800, 921600) %}<option{% if b == 460800 %} selected{% endif %}>{{ b }}</option>{% endfor %}</select>
+    <button class="btn btn-primary">Flash</button>
+  </form>
+  <p class="hint">A factory image (firmware.factory.bin) goes on a blank board. An app image (firmware.ota.bin) goes after the bootloader of a board that runs ESPHome already.</p>
+  {% elif can_change and spare %}
+  <p class="hint">No ESP32 firmware has been published yet.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <div class="card-header"><h2>USB</h2></div>
+  <ul class="plain">{% for u in f.usb or [] %}{% if not u.product.startswith("xHCI") and u.id not in ("1d6b:0002", "1d6b:0003") %}<li><code>{{ u.id }}</code> {{ u.product }}</li>{% endif %}{% else %}<li class="hint">None read</li>{% endfor %}</ul>
+</section>
+
+{% if can_change %}
+<section class="card">
+  <div class="card-header"><h2>Power</h2></div>
+  <details class="confirm"><summary class="btn">Restart Device</summary>
+    <span class="hint">Its tools stop until it is back.</span>
+    <form method="post" action="/ddt/devices/{{ d.slug }}/jobs" class="inline">
+      <input type="hidden" name="action" value="reboot"><button class="btn btn-danger">Restart {{ d.name }}</button>
+    </form></details>
+</section>
+{% endif %}

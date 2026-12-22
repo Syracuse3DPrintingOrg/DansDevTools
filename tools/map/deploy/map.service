@@ -1,0 +1,27 @@
+[Unit]
+Description=Map (DDT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ddt-map
+WorkingDirectory=/opt/ddt/map
+Environment=MAP_STATE_DIR=/var/lib/map
+EnvironmentFile=-/etc/ddt/map.env
+ExecStart=/opt/ddt/map/.venv/bin/python -m ddt_map --host 0.0.0.0 --port 8840
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+StateDirectory=map
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+# Building the tower list from the FCC's file is the most it needs.
+MemoryMax=300M
+
+[Install]
+WantedBy=multi-user.target

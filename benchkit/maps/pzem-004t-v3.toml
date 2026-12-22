@@ -1,0 +1,101 @@
+# Peacefair PZEM-004T v3.0 AC energy meter (with its CT), Modbus RTU.
+#
+# NOT VERIFIED ON HARDWARE. Taken from Peacefair's v3.0 user manual and
+# checked against the register tables in the community PZEM-004T v3 libraries
+# (the Arduino PZEM004Tv30 library and ESPHome's pzemac component), which
+# agree with it.
+
+format = "ddt-register-map/1"
+id = "pzem-004t-v3"
+title = "PZEM-004T v3 AC meter"
+manufacturer = "Peacefair"
+model = "PZEM-004T v3.0"
+kind = "meter"
+transport = "rtu"
+verified_on_hardware = false
+sources = [
+  "Peacefair PZEM-004T V3.0 user manual (register table, section 2.3)",
+  "Arduino PZEM004Tv30 library and ESPHome pzemac component (same addresses and scales)",
+]
+notes = """
+32-bit values are sent low word first (register n is the low half, n+1 the high half).
+The meter answers on its own address (1 from the factory) and on 0xF8, the
+general address, which only works with one meter on the line. Resetting the
+energy count is a special function (0x42) that this tool does not send.
+The alarm register reads 0xFFFF while the power is above the alarm threshold.
+The mains side of the meter is live: keep it in a closed box.
+"""
+word_order = "little"
+
+[defaults]
+unit = 1
+baudrate = 9600
+parity = "N"
+bytesize = 8
+stopbits = 1
+
+[registers.voltage]
+address = 0
+table = "input"
+scale = 0.1
+unit = "V"
+measure = "voltage"
+alarm_below = 100
+alarm_above = 255
+
+[registers.current]
+address = 1
+table = "input"
+type = "u32"
+scale = 0.001
+unit = "A"
+measure = "current"
+
+[registers.power]
+address = 3
+table = "input"
+type = "u32"
+scale = 0.1
+unit = "W"
+measure = "power"
+
+[registers.energy]
+address = 5
+table = "input"
+type = "u32"
+scale = 1
+unit = "Wh"
+measure = "energy"
+
+[registers.frequency]
+address = 7
+table = "input"
+scale = 0.1
+unit = "Hz"
+measure = "frequency"
+
+[registers.power_factor]
+address = 8
+table = "input"
+scale = 0.01
+measure = "power-factor"
+
+[registers.alarm]
+address = 9
+table = "input"
+measure = "state"
+enum = { 0 = "No alarm", 65535 = "Power alarm" }
+faults = { 65535 = "Power above the alarm threshold" }
+
+[registers.power_alarm_threshold]
+address = 1
+table = "holding"
+unit = "W"
+measure = "setpoint"
+description = "Power alarm threshold, 1 W per count. Read only here."
+
+[registers.modbus_address]
+address = 2
+table = "holding"
+measure = "other"
+description = "The meter's Modbus address (1 to 247). Read only here."

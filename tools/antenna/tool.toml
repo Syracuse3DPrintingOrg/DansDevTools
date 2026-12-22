@@ -1,0 +1,31 @@
+name = "antenna"
+version = "0.1.1"
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/tools/antenna"
+title = "Antenna Analyzer"
+description = "Is this antenna any good? A NanoVNA or LiteVNA on USB answers in plain words: antennas, cables and where they are broken, filters, coils, capacitors and crystals, and cutting an antenna to length. A tinySA adds a spectrum"
+port = 8920
+health = "/healthz"
+health_says = "ok"
+kiosk = "/panel"
+summary = "/api/summary"
+category = "Radio"
+groups = ["dialout"]
+writes = "With writes on, turns on the signal generator of a tinySA, at the frequency and level confirmed on the screen, while its page is open; and saves a calibration into a NanoVNA as well as on this device. Measuring needs no writes: a NanoVNA sends about a tenth of a milliwatt into what is on its plug while it does."
+notes = "Plug the analyzer into USB and it is found by itself. One with the original 2019 firmware does not say its name over USB, and is asked who it is when somebody taps Ask It. Calibrations and saved traces are kept in /var/lib/antenna. /panel?demo=1 shows everything on made-up analyzers."
+
+[[accessories]]
+name = "NanoVNA-H, NanoVNA-H4 or tinySA"
+usb = "0483:5740"
+note = "The id of every STM32 board with a serial port, so other boards show as seen too. $50 to $145 in December 2026."
+
+[[accessories]]
+name = "NanoVNA V2, V2 Plus4 or LiteVNA64"
+usb = "04b4:0008"
+note = "For antennas above 1.5 GHz: Wi-Fi, Zigbee, GPS. $130 to $270 in December 2026."
+
+[[accessories]]
+name = "tinySA Ultra"
+usb = "1781:0a44"
+note = "With firmware 1.4-273 or later. Before that it has the id of the first entry. For the Spectrum page. $140 to $320 in December 2026."

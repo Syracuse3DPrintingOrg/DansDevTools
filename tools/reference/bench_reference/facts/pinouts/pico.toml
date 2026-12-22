@@ -1,0 +1,41 @@
+title = "Raspberry Pi Pico"
+group = "Boards"
+words = "pico rp2040 rp2350 pico 2 w raspberry"
+says = "3.3 V logic: put no 5 V on a GPIO. Any GPIO does PWM."
+view = "From above, with the USB socket at the top"
+flip = "From underneath the board"
+shape = "board"
+usb = "top"
+columns = ["1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20", "40 39 38 37 36 35 34 33 32 31 30 29 28 27 26 25 24 23 22 21"]
+notes = [
+  "The Pico, Pico W and Pico 2 share this header.",
+  "The LED is on GPIO25 on the Pico and Pico 2; on the W boards the radio chip holds it.",
+  "GPIO23, 24 and 29 work on the board itself and are not on the header.",
+  "The debug pins read SWCLK, GND, SWDIO from the left. They are at the far end on the Pico and Pico 2, and in the middle of the W boards.",
+]
+pins = [
+  ["1", "GP0", "bus", "UART0 TX, I2C0 SDA, SPI0 RX"], ["2", "GP1", "bus", "UART0 RX, I2C0 SCL, SPI0 CSn"], ["3", "GND", "gnd", ""], ["4", "GP2", "io", "I2C1 SDA, SPI0 SCK"], ["5", "GP3", "io", "I2C1 SCL, SPI0 TX"], ["6", "GP4", "io", "UART1 TX, I2C0 SDA, SPI0 RX"], ["7", "GP5", "io", "UART1 RX, I2C0 SCL, SPI0 CSn"], ["8", "GND", "gnd", ""],
+  ["9", "GP6", "io", "I2C1 SDA, SPI0 SCK"], ["10", "GP7", "io", "I2C1 SCL, SPI0 TX"], ["11", "GP8", "io", "UART1 TX, I2C0 SDA, SPI1 RX"], ["12", "GP9", "io", "UART1 RX, I2C0 SCL, SPI1 CSn"], ["13", "GND", "gnd", ""], ["14", "GP10", "io", "I2C1 SDA, SPI1 SCK"], ["15", "GP11", "io", "I2C1 SCL, SPI1 TX"], ["16", "GP12", "io", "UART0 TX, I2C0 SDA, SPI1 RX"], ["17", "GP13", "io", "UART0 RX, I2C0 SCL, SPI1 CSn"], ["18", "GND", "gnd", ""], ["19", "GP14", "io", "I2C1 SDA, SPI1 SCK"], ["20", "GP15", "io", "I2C1 SCL, SPI1 TX"],
+  ["40", "VBUS", "power", "5 V from USB"], ["39", "VSYS", "power", "1.8 to 5.5 V in"], ["38", "GND", "gnd", ""], ["37", "3V3_EN", "ctl", "Low turns the 3.3 V supply off"], ["36", "3.3 V", "v3", "Supply out, up to 300 mA"], ["35", "ADC_VREF", "adc", "Reference for the analog inputs"], ["34", "GP28", "adc", "ADC2"], ["33", "AGND", "gnd", "Ground for the analog inputs"], ["32", "GP27", "adc", "ADC1, I2C1 SCL"], ["31", "GP26", "adc", "ADC0, I2C1 SDA"], ["30", "RUN", "ctl", "Low resets the chip"],
+  ["29", "GP22", "io", ""], ["28", "GND", "gnd", ""], ["27", "GP21", "io", "I2C0 SCL"], ["26", "GP20", "io", "I2C0 SDA"], ["25", "GP19", "io", "SPI0 TX, I2C1 SCL"], ["24", "GP18", "io", "SPI0 SCK, I2C1 SDA"], ["23", "GND", "gnd", ""], ["22", "GP17", "io", "SPI0 CSn, UART0 RX, I2C0 SCL"], ["21", "GP16", "io", "SPI0 RX, UART0 TX, I2C0 SDA"],
+]
+
+[[sources]]
+name = "Raspberry Pi, Pico pinout"
+url = "https://datasheets.raspberrypi.com/pico/Pico-R3-A4-Pinout.pdf"
+face = "Board from above with the USB socket at the top, every pin labelled"
+
+[[sources]]
+name = "Raspberry Pi, Pico W pinout"
+url = "https://datasheets.raspberrypi.com/picow/PicoW-A4-Pinout.pdf"
+face = "Board from above with the USB socket at the top, debug pins in the middle"
+
+[[sources]]
+name = "Raspberry Pi, Pico 2 datasheet"
+url = "https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf"
+face = "Board from above with the USB socket at the top, figure 2"
+
+[[sources]]
+name = "KiCad, RaspberryPi_Pico footprint"
+url = "https://gitlab.com/kicad/libraries/kicad-footprints/-/blob/master/Module.pretty/RaspberryPi_Pico_Common_THT.kicad_mod"
+face = "Pads from above with the USB socket at the top"

@@ -1,0 +1,38 @@
+{% import "_ui.html" as ui %}
+<!doctype html>
+<html lang="en" {{ uibroker_attrs | safe }}>
+<head>
+{% include "_head.html" %}
+<link rel="icon" href="/ddt/static/favicon.ico" sizes="32x32">
+<link rel="icon" href="/ddt/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ddt/static/apple-touch-icon.png">
+<title>{{ t.title }} on {{ d.name }} · DDT</title>
+</head>
+<body class="viewer">
+<header class="app-header view-bar">
+  <a class="btn btn-sm" href="/ddt/devices/{{ d.slug }}">{{ ui.icon("back") }}{{ d.name }}</a>
+  {{ ui.logo(t, "logo tiny") }}<strong>{{ t.title }}</strong>
+  {% if two %}<nav class="seg-links" aria-label="Page">
+    <a href="/ddt/view/{{ d.slug }}/{{ t.name }}?page=web"{% if path != panel %} aria-current="page"{% endif %}>Web Page</a>
+    <a href="/ddt/view/{{ d.slug }}/{{ t.name }}?page=panel"{% if path == panel %} aria-current="page"{% endif %}>Touch Panel</a>
+  </nav>{% endif %}
+  <span class="spacer"></span>
+  {% if has_launcher and not d.production %}<button class="btn btn-sm" id="show" type="button" data-to="/ddt/devices/{{ d.slug }}/show" data-tool="{{ t.name }}">Show on Device Screen</button>{% endif %}
+  {% if not info.local %}<a class="btn btn-sm" href="{{ direct }}" target="_blank" rel="noopener">Open Directly</a>
+  <button class="btn btn-sm" id="fs" type="button">Full Screen</button>{% endif %}
+  {% include "_theme.html" %}
+</header>
+{% if info.local %}
+<main class="view-note"><div class="empty">{{ t.title }} answers on {{ d.name }} itself only, so its page is seen on the device's own screen.<br>
+{% if has_launcher and not d.production %}<form method="post" action="/ddt/devices/{{ d.slug }}/show" class="inline"><input type="hidden" name="tool" value="{{ t.name }}"><button class="btn btn-primary">Show It and View the Screen</button></form>
+{% else %}<a class="btn" href="/ddt/devices/{{ d.slug }}?tab=screen">View the Screen</a>{% endif %}</div></main>
+{% elif info.state == "stopped" %}
+<main class="view-note"><div class="empty">{{ t.title }} is stopped on {{ d.name }}.<br>
+{% if not d.production %}<form method="post" action="/ddt/devices/{{ d.slug }}/jobs" class="inline"><input type="hidden" name="tool" value="{{ t.name }}"><input type="hidden" name="action" value="start"><button class="btn btn-primary">Start</button></form>{% endif %}</div></main>
+{% else %}
+<iframe id="tool" src="/open/{{ d.slug }}/{{ t.name }}{{ path }}" title="{{ t.title }}" allow="fullscreen; clipboard-write"></iframe>
+{% endif %}
+<script src="/ddt/static/console.js?v={{ asset_version }}" defer></script>
+<script src="/ddt/static/view.js?v={{ asset_version }}" defer></script>
+</body>
+</html>

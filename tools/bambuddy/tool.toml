@@ -1,0 +1,16 @@
+name = "bambuddy"
+version = "0.1.0"
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/tools/bambuddy"
+title = "Bambuddy"
+description = "A Bambuddy server's print panel on this device's screen: what each 3D printer is doing, its filament, and what prints next"
+port = 8793
+category = "Machines"
+health = "/ddt/healthz"
+health_says = "ok"
+claims = ["screen"]
+needs = ["screen"]
+kiosk = "/ddt/start"
+secrets = ["url", "bambuddy-key", "page"]
+notes = "Shows a Bambuddy that runs on another machine; it installs no print server here and never talks to a printer itself. Give it the server's address with ddt secret bambuddy <device> url. bambuddy-key (optional) signs the screen in with a Bambuddy API key: anyone at the screen can do what that key can. page (optional) is the page it opens on, such as /spoolbuddy. It listens on the device itself only, so watch it from a computer on the device's Screen tab."

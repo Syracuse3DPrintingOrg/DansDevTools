@@ -1,0 +1,45 @@
+name = "scope"
+version = "0.1.1"
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/tools/scope"
+title = "Oscilloscope"
+description = "An oscilloscope: one button that finds the signal and says what it is, two channels with triggers, cursors and measurements, a spectrum, guided tests for supplies, clocks, serial lines, PWM, hum and probes, decoding, masks, and bench scopes on the network"
+port = 8930
+health = "/healthz"
+health_says = "ok"
+kiosk = "/panel"
+summary = "/api/summary"
+category = "Measure"
+# The firmware the scope runs is a GPL program of its own and comes from this package. The tool reads the file and sends it
+# to the scope; sigrok itself is not used.
+apt = ["sigrok-firmware-fx2lafw"]
+groups = ["plugdev"]
+udev = true
+writes = "With writes on, presses Run, Stop, Single and Auto on a Rigol or Siglent oscilloscope on the network. The USB scope needs no writes: all it is given is its own program and its settings, which are gone when it is unplugged."
+notes = "Works with the Hantek 6022BE and 6022BL, the Voltcraft DSO-2020 and the SainSmart DDS120 as soon as they are plugged in. The probe's clip is joined to this device's ground through USB: it goes on the circuit's ground only, and never on the mains. Kept captures are in /var/lib/scope, 500 MB at most. /panel?demo=1 shows it on a pretend scope. `python -m oscilloscope --check` measures what a USB port carries."
+
+[[accessories]]
+name = "USB oscilloscope (Hantek 6022BE)"
+usb = "04b4:6022"
+note = "2 channels, 20 MHz, 48 MS/s, 5 V either way at x1 and 50 V at x10. It comes with two probes."
+
+[[accessories]]
+name = "USB oscilloscope and logic analyzer (Hantek 6022BL)"
+usb = "04b4:602a"
+note = "The same scope with a button for a 16-channel logic analyzer. Press the button marked H/P in before plugging it in."
+
+[[accessories]]
+name = "USB oscilloscope (Voltcraft DSO-2020)"
+usb = "04b4:2020"
+note = "A Hantek 6022BE under another name."
+
+[[accessories]]
+name = "USB oscilloscope (SainSmart DDS120)"
+usb = "8102:8102"
+note = "2 channels, 20 MHz, and the only one of them with AC coupling."
+
+[[accessories]]
+name = "USB oscilloscope of the 6022 kind, with its firmware loaded"
+usb = "1d50:608e"
+note = "What all of these become once they run."

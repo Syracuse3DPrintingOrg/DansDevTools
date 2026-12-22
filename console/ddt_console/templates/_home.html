@@ -1,0 +1,62 @@
+{# A device's Home: the launcher's sections of tiles, with what the device says of itself beside them. #}
+{% set c = d.config %}
+{% if d.kind == "esp32" %}
+<section class="card">
+  <div class="card-header"><h2>In Use</h2>{% if in_use.kind == "last" %}<span class="hint">Last loaded {{ in_use.job.finished|ago }}</span>{% endif %}</div>
+  <dl class="facts">
+    {% for i in in_use.tools %}<dt>Firmware</dt><dd><a href="/ddt/tools/{{ i.tool.name }}">{{ i.tool.title }}</a></dd>
+    {% if i.tool.port %}<dt>Its page</dt><dd><a class="mono" href="http://{{ d.address }}{% if i.tool.port != 80 %}:{{ i.tool.port }}{% endif %}/" target="_blank" rel="noopener">http://{{ d.address }}{% if i.tool.port != 80 %}:{{ i.tool.port }}{% endif %}/</a></dd>{% endif %}{% endfor %}
+    {% if c.purpose %}<dt>In use for</dt><dd>{{ c.purpose }}</dd>{% endif %}
+    {% if c.web_url %}<dt>Web page</dt><dd><a class="mono" href="{{ c.web_url }}" target="_blank" rel="noopener">{{ c.web_url }}</a></dd>{% endif %}
+  </dl>
+  {% if not in_use.tools and not c.purpose %}<p class="hint">Nothing flashed from here yet. See <a href="/ddt/devices/{{ d.slug }}?tab=tools">Firmware</a>.</p>{% endif %}
+</section>
+{% elif c.purpose or c.web_url %}
+<p class="in-use"><b>In Use</b>{{ c.purpose }}{% if c.web_url %} <a class="mono" href="{{ c.web_url }}" target="_blank" rel="noopener">{{ c.web_url }}</a>{% endif %}</p>
+{% endif %}
+{% if runs_tools(d) %}
+{% if not d.facts %}
+<div class="empty">Not read yet.{% if not d.ssh_user %} Set an SSH user in <a href="/ddt/devices/{{ d.slug }}/edit">Configuration</a>.{% elif can_change %} Press Refresh to read it now.{% endif %}</div>
+{% elif not sections %}
+<div class="empty">No tools installed.<br><a class="btn" href="/ddt/devices/{{ d.slug }}?tab=tools">Install a Tool</a></div>
+{% else %}
+<div class="home" id="home" data-device="{{ d.slug }}" data-online="{{ 1 if d.online else 0 }}">
+  <div class="home-main">
+    <div class="chips">
+      {% for name, tiles in sections %}<a class="btn chip" href="#s-{{ name|lower }}">{{ name }}</a>{% endfor %}
+      <input class="filter" type="search" data-filter=".app-tile" placeholder="Filter" aria-label="Filter tools">
+    </div>
+    <div class="alert alert-warning" id="live-problem" hidden></div>
+    <div class="home-sections">
+    {% for name, tiles in sections %}
+    <section class="home-section" id="s-{{ name|lower }}" data-group data-n="{{ [tiles|length, 8]|min }}">
+      <h2 class="label">{{ name }}</h2>
+      <div class="tiles">{% for i in tiles %}{% include "_tile.html" %}{% endfor %}</div>
+    </section>
+    {% endfor %}
+    </div>
+  </div>
+  <aside class="home-side">
+    {% if has_launcher %}
+    <section class="card">
+      <div class="card-header"><h2>Screen</h2><a class="btn btn-sm" href="/ddt/devices/{{ d.slug }}?tab=screen">View</a></div>
+      <p>Showing <strong id="on-screen">--</strong></p>
+      {% if not d.production %}<form method="post" action="/ddt/devices/{{ d.slug }}/show"><input type="hidden" name="tool" value=""><button class="btn btn-sm" id="show-home" disabled>Show Home Screen</button></form>{% endif %}
+    </section>
+    <section class="card">
+      <div class="card-header"><h2>Notifications</h2><span class="badge" id="notice-count" hidden></span></div>
+      <div class="side-list" id="notices"><span class="hint">None</span></div>
+    </section>
+    {% endif %}
+    <section class="card">
+      <div class="card-header"><h2>Plugged In</h2></div>
+      <div class="side-list" id="gear">
+        {% for u in d.facts.usb or [] %}{% if not u.product.startswith("xHCI") and u.id not in ("1d6b:0002", "1d6b:0003") %}<div class="side-row"><b>{{ u.product or u.id }}</b></div>{% endif %}{% else %}<span class="hint">Nothing on USB</span>{% endfor %}
+      </div>
+    </section>
+  </aside>
+</div>
+{% endif %}
+{% elif d.kind == "server" and not d.config.purpose and not d.config.web_url %}
+<div class="empty">The console checks that this server answers. Say what it is used for in <a href="/ddt/devices/{{ d.slug }}/edit">Configuration</a>.</div>
+{% endif %}

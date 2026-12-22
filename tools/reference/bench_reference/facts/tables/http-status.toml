@@ -1,0 +1,25 @@
+title = "HTTP Status Codes"
+group = "Network"
+words = "http status code web 404 500 502 error rest api"
+says = "2xx worked, 3xx look elsewhere, 4xx the request is wrong, 5xx the server is."
+columns = ["Code", "Name", "What it means on a bench"]
+rows = [
+  ["100", "Continue", "Send the rest of the request"], ["101", "Switching Protocols", "Now a WebSocket"], ["200", "OK", "It worked"], ["201", "Created", "It made something new"], ["202", "Accepted", "It will do it later"], ["204", "No Content", "It worked, with nothing to say"], ["206", "Partial Content", "Part of a file, as asked"],
+  ["301", "Moved Permanently", "Use the new address from now on"], ["302", "Found", "Go there this time; often a sign-in page"], ["303", "See Other", "Read the answer over there"], ["304", "Not Modified", "Your copy is still good"], ["307", "Temporary Redirect", "Send the same request there"], ["308", "Permanent Redirect", "Always send the same request there"],
+  ["400", "Bad Request", "The server cannot read what was sent"], ["401", "Unauthorized", "Sign in: no key, or a wrong one"], ["403", "Forbidden", "It knows you, and says no"], ["404", "Not Found", "Nothing at this path"], ["405", "Method Not Allowed", "GET where it wants POST, or the other way"], ["406", "Not Acceptable", "It has no answer in the format asked for"], ["408", "Request Timeout", "The request came too slowly"], ["409", "Conflict", "Somebody changed it first"], ["410", "Gone", "It was here, and will not be back"],
+  ["411", "Length Required", "Content-Length is missing"], ["412", "Precondition Failed", "It changed since you read it"], ["413", "Content Too Large", "The file or request is too big"], ["414", "URI Too Long", "The address is too long"], ["415", "Unsupported Media Type", "Wrong Content-Type"], ["416", "Range Not Satisfiable", "That part of the file does not exist"], ["418", "I'm a Teapot", "A joke from 1998"], ["421", "Misdirected Request", "The wrong server for this name"], ["422", "Unprocessable Content", "Well formed, and still wrong: a field is bad"],
+  ["425", "Too Early", "Send it again"], ["426", "Upgrade Required", "It wants another protocol"], ["428", "Precondition Required", "Say which version you are changing"], ["429", "Too Many Requests", "Slow down; Retry-After says how long"], ["431", "Request Header Fields Too Large", "Usually too many cookies"], ["451", "Unavailable For Legal Reasons", "Blocked by law"],
+  ["500", "Internal Server Error", "The program behind it fell over"], ["501", "Not Implemented", "It does not know this method"], ["502", "Bad Gateway", "The proxy is up, the program behind it is not"], ["503", "Service Unavailable", "Overloaded, or starting"], ["504", "Gateway Timeout", "The program behind the proxy is too slow"], ["505", "HTTP Version Not Supported", ""], ["507", "Insufficient Storage", "The server's disk is full"], ["508", "Loop Detected", ""], ["511", "Network Authentication Required", "A Wi-Fi sign-in page"],
+]
+
+[[sources]]
+name = "IANA, HTTP Status Code Registry"
+url = "https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml"
+
+[[sources]]
+name = "IETF, RFC 9110: HTTP Semantics"
+url = "https://www.rfc-editor.org/rfc/rfc9110"
+
+[[sources]]
+name = "IETF, RFC 2324 (418 I'm a Teapot)"
+url = "https://www.rfc-editor.org/rfc/rfc2324"

@@ -1,0 +1,75 @@
+title = "I2C Addresses"
+group = "Buses"
+words = "i2c address sensor scan 7 bit hex stemma qwiic"
+says = "Seven bit addresses, as a scan shows them. 0x00 to 0x07 and 0x78 to 0x7F are reserved."
+columns = ["Address", "Often there", "Can also be at"]
+notes = ["A data sheet that gives a write and a read address has shifted this one left by a bit: 0x3C is written 0x78.", "A multiplexer keeps two channels apart. It does not hide what is on the main bus."]
+rows = [
+  ["0x10", "VEML7700 light", ""],
+  ["0x18", "LIS3DH accelerometer, MCP9808 temperature", "0x19; MCP9808 to 0x1F"],
+  ["0x1C", "LIS3MDL magnetometer", "0x1E"],
+  ["0x1E", "HMC5883L compass", ""],
+  ["0x20", "MCP23017, PCF8574, TCA9555 port expanders", "0x21 to 0x27"],
+  ["0x23", "BH1750 light", "0x5C"],
+  ["0x24", "PN532 NFC", ""],
+  ["0x27", "Character LCD on a PCF8574", "0x20 to 0x26, or 0x38 to 0x3F"],
+  ["0x28", "BNO055 orientation", "0x29"],
+  ["0x29", "VL53L0X distance, TCS34725 colour, TSL2591 light", ""],
+  ["0x36", "MAX17048 fuel gauge, AS5600 angle, seesaw encoder", "Encoder to 0x3D"],
+  ["0x38", "AHT20 humidity, FT6206 touch, PCF8574A", "PCF8574A to 0x3F"],
+  ["0x39", "APDS9960 gesture, TSL2561 light", "TSL2561: 0x29, 0x49"],
+  ["0x3C", "SSD1306 and SH1106 OLED", "0x3D"],
+  ["0x40", "INA219, INA226, INA238 current; Si7021, HTU21D humidity; PCA9685 servo", "INA to 0x4F, PCA9685 to 0x7F"],
+  ["0x44", "SHT31, SHT40 humidity", "0x45"],
+  ["0x48", "ADS1115 ADC, TMP102, LM75 temperature", "ADS1115 and TMP102 to 0x4B, LM75 to 0x4F"],
+  ["0x50", "24Cxx EEPROM, a monitor's EDID", "0x51 to 0x57"],
+  ["0x51", "PCF8563 clock", ""],
+  ["0x53", "ADXL345 accelerometer", "0x1D"],
+  ["0x57", "EEPROM on DS3231 boards, MAX30102 pulse", ""],
+  ["0x58", "SGP30 air quality", ""],
+  ["0x59", "SGP40 air quality", ""],
+  ["0x5A", "MLX90614 infrared, MPR121 touch, DRV2605 haptic", "MPR121 to 0x5D"],
+  ["0x5C", "AM2320 humidity", ""],
+  ["0x5D", "GT911 touch", "0x14"],
+  ["0x60", "MCP4725 DAC, Si5351 clock, ATECC608 security", "MCP4725 to 0x67, Si5351 0x61"],
+  ["0x61", "SCD30 CO\u2082", ""],
+  ["0x62", "SCD40, SCD41 CO\u2082", ""],
+  ["0x68", "DS3231 and DS1307 clocks, MPU6050 motion", "MPU6050: 0x69"],
+  ["0x69", "AMG8833 thermal camera", "0x68"],
+  ["0x6A", "LSM6DS3 motion", "0x6B"],
+  ["0x70", "TCA9548A multiplexer, HT16K33 LED driver", "0x71 to 0x77"],
+  ["0x76", "BME280, BMP280, BME680 pressure", "0x77"],
+  ["0x77", "BMP180 pressure", ""],
+]
+
+[[sources]]
+name = "Adafruit, The I2C Address List"
+url = "https://github.com/adafruit/I2C_Addresses"
+
+[[sources]]
+name = "Tasmota, I2C Devices"
+url = "https://github.com/arendst/Tasmota/blob/development/I2CDEVICES.md"
+
+[[sources]]
+name = "NXP, UM10204: I2C-bus specification (reserved addresses)"
+url = "https://www.nxp.com/docs/en/user-guide/UM10204.pdf"
+
+[[sources]]
+name = "Texas Instruments, INA226"
+url = "https://www.ti.com/lit/ds/symlink/ina226.pdf"
+
+[[sources]]
+name = "Texas Instruments, INA238"
+url = "https://www.ti.com/lit/ds/symlink/ina238.pdf"
+
+[[sources]]
+name = "Texas Instruments, TCA9555"
+url = "https://www.ti.com/lit/ds/symlink/tca9555.pdf"
+
+[[sources]]
+name = "ams, AS5600"
+url = "https://files.seeedstudio.com/wiki/Grove-12-bit-Magnetic-Rotary-Position-Sensor-AS5600/res/Magnetic%20Rotary%20Position%20Sensor%20AS5600%20Datasheet.pdf"
+
+[[sources]]
+name = "Linux kernel, Goodix touchscreen binding (GT911)"
+url = "https://github.com/torvalds/linux/blob/master/Documentation/devicetree/bindings/input/touchscreen/goodix.yaml"

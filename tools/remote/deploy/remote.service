@@ -1,0 +1,29 @@
+[Unit]
+Description=Infrared Remotes (DDT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ddt-remote
+# The receiver's pin belongs to gpio, SPI to spi, and the kernel's own infrared devices (/dev/lirc*) to video.
+SupplementaryGroups=gpio spi video
+WorkingDirectory=/opt/ddt/remote
+Environment=REMOTE_STATE_DIR=/var/lib/remote
+EnvironmentFile=-/etc/ddt/remote.env
+ExecStart=/opt/ddt/remote/.venv/bin/python -m ir_remote --host 0.0.0.0 --port 8910
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# No PrivateDevices: the tool opens /dev/gpiochip0, /dev/spidev0.0 and /dev/lirc*, which a private /dev would hide.
+# The three groups above are the limit.
+StateDirectory=remote
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target

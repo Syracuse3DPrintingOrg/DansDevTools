@@ -1,0 +1,24 @@
+name = "remote"
+version = "0.1.1"
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/tools/remote"
+title = "Infrared Remotes"
+description = "Reads any infrared remote, learns it key by key onto the screen, finds its dead keys, runs sequences, and moves remotes to ESPHome, Home Assistant, Tasmota and Flipper Zero"
+port = 8910
+health = "/healthz"
+health_says = "ok"
+kiosk = "/panel"
+summary = "/api/summary"
+category = "Home"
+groups = ["gpio", "spi", "video"]
+writes = "Lets the page send infrared: a key for as long as it is held (15 seconds at most), a sequence, and a test signal that no device knows. Without it the tool listens, learns, tests remotes and converts files."
+notes = "Needs a 38 kHz receiver (TSOP38238 or VS1838B) on pin 18, and an infrared LED with a transistor on pin 19 (GPIO 10, SPI's data pin); supply on pin 17 (3.3 V) and ground on pin 20. Another receiver pin can be picked on the screen. Sending needs SPI on (dtparam=spi=on). No infrared overlay and no restart is needed; where the kernel has a /dev/lirc device it is used instead. The receiver's pin is held only while the page is open. /panel?demo=1 shows it with made-up remotes."
+
+[[accessories]]
+name = "38 kHz infrared receiver (TSOP38238 or VS1838B)"
+note = "$1 to $3, loose or on a small board. Three wires, 3.3 V."
+
+[[accessories]]
+name = "Infrared LED, 940 nm, with a transistor and two resistors"
+note = "$1 to $3 in parts, or $2 to $6 as a transmitter board. Not a KY-005, which has no transistor."

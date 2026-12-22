@@ -1,0 +1,620 @@
+/* DDT touch: the look every built-in tool shares on a device's own screen.
+
+   Laid out like a diagnostic scan tool: a solid app bar on top (the tool's
+   name and its actions), the tool's work area, an optional function bar
+   (the tool's pages, or channels, ranges and modes), and the system bar at the
+   bottom (Back, Home, the device's status and the clock). The bars stay put from
+   1024x600 to 1280x720; what is longer than the screen scrolls under a finger.
+
+   Colours are UIBroker tokens only, so the screen follows the theme and the
+   light or dark mode chosen on the device (the ui_theme and ui_mode
+   cookies), the same in every tool. Load it after UIBroker's uibroker.css
+   and base.css. Every size is in em: touch.js sets the frame's font size
+   from the screen, so the whole screen scales as one. Targets are at least
+   3.14em, which is 44 px at 14 px. */
+
+.dt {
+  --dt-tone: var(--primary);
+  --dt-gap: 0.57em;
+  --dt-hit: 3.14em;
+  --dt-bar: var(--primary);
+  --dt-bar-ink: var(--primary-foreground);
+  --dt-edge: color-mix(in oklab, var(--foreground) 16%, var(--border));
+  --dt-raise: color-mix(in oklab, var(--foreground) 4%, var(--card));
+  /* What a finish changes (see Finishes at the end): the canvas, and the face,
+     edge and shadow of tiles, panels and buttons. */
+  --dt-canvas: var(--background);
+  --dt-face: linear-gradient(to bottom, var(--dt-raise), var(--card));
+  --dt-face-shade: inset 0 1px 0 color-mix(in oklab, var(--foreground) 6%, transparent);
+  --dt-panel-face: var(--card);
+  --dt-panel-shade: none;
+  --dt-btn-face: linear-gradient(to bottom, var(--dt-raise), var(--secondary));
+  --dt-btn-shade: none;
+  --dt-line: 1px;
+  --dt-sheet-face: var(--popover);
+  position: fixed;
+  inset: 0 0 var(--ddt-keyboard, 0px) 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  overflow: hidden;
+  background: var(--dt-canvas);
+  color: var(--foreground);
+  font-size: 14px;
+  line-height: 1.3;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.dt *, .dt *::before, .dt *::after { box-sizing: border-box; }
+.dt button { font: inherit; color: inherit; }
+.dt svg { flex: none; }
+.dt .dt-num, .dt .dt-read { font-family: var(--font-mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; }
+
+/* Tones: what lights while it is on. */
+.dt .dt-heat  { --dt-tone: var(--heat); }
+.dt .dt-power { --dt-tone: var(--info); }
+.dt .dt-ok    { --dt-tone: var(--success); }
+.dt .dt-warn  { --dt-tone: var(--warning); }
+.dt .dt-bad   { --dt-tone: var(--destructive); }
+
+/* App bar: the tool's name and its actions, on the theme's primary. */
+.dt-appbar {
+  display: flex;
+  align-items: center;
+  gap: var(--dt-gap);
+  min-height: 3.71em;
+  padding: 0 0.43em 0 0.86em;
+  background: var(--dt-bar);
+  color: var(--dt-bar-ink);
+}
+.dt-appbar .dt-title { font-weight: 750; font-size: 1.21em; letter-spacing: 0.01em; white-space: nowrap; }
+.dt-appbar .dt-ver { font-size: 0.71em; opacity: 0.75; white-space: nowrap; }
+.dt-appbar .dt-fill { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: center; gap: var(--dt-gap); }
+.dt-appbar .dt-tools { display: flex; align-items: center; gap: 0.14em; }
+.dt-appbar .dt-chip { border-color: color-mix(in oklab, var(--dt-bar-ink) 45%, transparent); color: var(--dt-bar-ink); }
+.dt-appbar .dt-chip.dt-lit { background: var(--dt-bar-ink); color: var(--dt-bar); border-color: var(--dt-bar-ink); }
+/* An alarm in the app bar is red whatever the theme's bar colour. */
+.dt-appbar .dt-chip.dt-lit.dt-bad { background: var(--destructive); color: var(--destructive-foreground, var(--primary-foreground)); border-color: var(--destructive-foreground, var(--primary-foreground)); }
+
+/* Icon buttons: app bar actions and system bar keys. */
+.dt-icon {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.36em;
+  min-width: var(--dt-hit); height: var(--dt-hit); padding: 0 0.43em;
+  border: 1px solid transparent; border-radius: var(--radius-ctl);
+  background: transparent; cursor: pointer;
+}
+.dt-icon svg { width: 1.57em; height: 1.57em; }
+.dt-icon:active { background: color-mix(in oklab, currentColor 16%, transparent); }
+.dt-icon[aria-pressed="true"] { background: color-mix(in oklab, currentColor 18%, transparent); border-color: color-mix(in oklab, currentColor 45%, transparent); }
+.dt-icon[disabled] { opacity: 0.4; }
+.dt-icon .dt-k { font-size: 0.86em; font-weight: 650; }
+
+/* Work area */
+.dt-main { position: relative; min-height: 0; overflow: hidden; padding: var(--dt-gap); display: grid; gap: var(--dt-gap); }
+.dt-col { min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--dt-gap); }
+
+/* Tiles: the home grid's and a tool's own menus. Big icon, label under it. */
+.dt-tiles { display: grid; gap: var(--dt-gap); min-height: 0; }
+.dt-tile {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.57em;
+  min-height: 0; padding: 0.71em;
+  border: var(--dt-line) solid var(--dt-edge); border-radius: var(--radius);
+  background: var(--dt-face);
+  box-shadow: var(--dt-face-shade);
+  color: var(--card-foreground); text-align: center; cursor: pointer; overflow: hidden;
+}
+.dt-tile:active { background: var(--accent); }
+.dt-tile .dt-tile-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 5.14em; height: 5.14em; border-radius: var(--radius);
+  background: color-mix(in oklab, var(--dt-tone) 16%, var(--card));
+  border: 1px solid color-mix(in oklab, var(--dt-tone) 35%, transparent);
+  color: var(--dt-tone);
+}
+.dt-tile .dt-tile-icon svg { width: 2.86em; height: 2.86em; stroke-width: 1.75; }
+.dt-tile .dt-tile-name { font-weight: 700; font-size: 1.14em; }
+.dt-tile .dt-tile-sub { font-size: 0.86em; color: var(--muted-foreground); }
+.dt-tile.dt-hero { flex-direction: row; justify-content: flex-start; text-align: left; gap: 1em; padding: 1em 1.29em; }
+.dt-tile.dt-hero .dt-tile-name { font-size: 1.71em; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; }
+.dt-tile.dt-hero .dt-tile-icon { width: 4.57em; height: 4.57em; background: var(--dt-tone); color: var(--primary-foreground); }
+.dt-tile.dt-hero .dt-tile-icon svg { width: 2.71em; height: 2.71em; }
+.dt-badge {
+  position: absolute; top: 0.43em; right: 0.43em;
+  min-width: 1.57em; height: 1.57em; padding: 0 0.36em;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-chip); font-size: 0.71em; font-weight: 700;
+  background: var(--dt-tone); color: var(--primary-foreground);
+}
+.dt-tile[aria-disabled="true"] { opacity: 0.5; }
+/* Descriptions never run past two lines. A grid marked dt-compact (its rows
+   too short to stack icon, name and description) puts the icon beside the text. */
+.dt-tile .dt-tile-sub {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+.dt-tiles.dt-compact > .dt-tile:not(.dt-hero) {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto;
+  align-content: center; column-gap: 0.86em; row-gap: 0.21em; text-align: left; padding: 0.71em 0.86em;
+}
+.dt-tiles.dt-compact > .dt-tile:not(.dt-hero) .dt-tile-icon { grid-row: 1 / span 2; width: 3.43em; height: 3.43em; }
+.dt-tiles.dt-compact > .dt-tile:not(.dt-hero) .dt-tile-icon svg { width: 2em; height: 2em; }
+.dt-tiles.dt-compact > .dt-tile:not(.dt-hero) .dt-tile-name { align-self: end; }
+.dt-tiles.dt-compact > .dt-tile:not(.dt-hero) .dt-tile-sub { align-self: start; }
+
+/* Panels: a titled block of work, with a header strip. */
+.dt-panel {
+  position: relative; min-height: 0; min-width: 0;
+  display: flex; flex-direction: column;
+  border: var(--dt-line) solid var(--dt-edge); border-radius: var(--radius);
+  background: var(--dt-panel-face); color: var(--card-foreground); overflow: hidden;
+  box-shadow: var(--dt-panel-shade);
+}
+.dt-panel-head {
+  display: flex; align-items: center; gap: var(--dt-gap);
+  min-height: 2.57em; padding: 0 0.57em 0 0.86em;
+  border-bottom: 1px solid var(--dt-edge);
+  background: var(--dt-raise);
+}
+.dt-panel-head .dt-label { flex: 1 1 auto; }
+.dt-panel-body { min-height: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 0.43em; padding: 0.71em 0.86em; overflow: hidden auto; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--foreground) 28%, transparent) transparent; }
+.dt-panel-body > * { flex-shrink: 0; }
+.dt-panel-body > :is(.dt-chart, .dt-pages, .dt-list, .dt-fills) { flex-shrink: 1; }
+.dt-panel.dt-on { border-color: var(--dt-tone); box-shadow: 0 0 0 1px var(--dt-tone), 0 0 1em -0.3em color-mix(in oklab, var(--dt-tone) 60%, transparent); }
+.dt-panel.dt-on > .dt-panel-head { background: color-mix(in oklab, var(--dt-tone) 16%, var(--card)); border-bottom-color: color-mix(in oklab, var(--dt-tone) 45%, var(--border)); }
+.dt-panel.dt-alarm { border-color: var(--destructive); }
+.dt-panel.dt-alarm > .dt-panel-head { background: var(--destructive); color: var(--destructive-foreground, var(--primary-foreground)); }
+.dt-panel.dt-alarm > .dt-panel-head .dt-label { color: inherit; }
+.dt-panel.dt-alarm > .dt-panel-head .dt-btn { color: var(--secondary-foreground); }
+button.dt-panel { text-align: left; cursor: pointer; padding: 0; }
+button.dt-panel:active { background: var(--accent); }
+
+.dt-label { font-size: 0.79em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dt-on > .dt-panel-head .dt-label { color: var(--dt-tone); }
+.dt-name { font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dt-muted { color: var(--muted-foreground); }
+.dt-row { display: flex; align-items: center; gap: var(--dt-gap); min-width: 0; }
+.dt-row > .dt-grow { flex: 1 1 auto; min-width: 0; }
+.dt-spacer { flex: 1 1 auto; }
+
+/* Readings */
+.dt-read { font-size: 2.43em; font-weight: 650; line-height: 1.05; white-space: nowrap; }
+.dt-read small { font-size: 0.42em; margin-left: 0.2em; color: var(--muted-foreground); font-weight: 600; }
+.dt-read.dt-sm { font-size: 1.57em; }
+.dt-read.dt-lg { font-size: 3.43em; }
+.dt-on .dt-read { color: var(--dt-tone); }
+.dt-alarm .dt-read { color: var(--destructive); }
+.dt-reads { display: grid; grid-template-columns: repeat(auto-fit, minmax(7em, 1fr)); gap: var(--dt-gap); }
+
+/* Chips and dots */
+.dt-chip {
+  display: inline-flex; align-items: center; gap: 0.36em;
+  height: 1.86em; padding: 0 0.57em;
+  border: 1px solid var(--dt-edge); border-radius: var(--radius-chip);
+  font-size: 0.79em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--muted-foreground); white-space: nowrap;
+}
+.dt-chip svg { width: 1.14em; height: 1.14em; }
+.dt-chip.dt-lit { color: var(--dt-tone); border-color: var(--dt-tone); background: color-mix(in oklab, var(--dt-tone) 12%, transparent); }
+.dt-dot { width: 0.57em; height: 0.57em; border-radius: 50%; background: var(--muted-foreground); flex: none; }
+.dt-lit .dt-dot, .dt-dot.dt-lit { background: var(--dt-tone); }
+
+/* Buttons */
+.dt-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.43em;
+  min-height: var(--dt-hit); min-width: var(--dt-hit); padding: 0 0.86em;
+  border: var(--dt-line) solid var(--dt-edge); border-radius: var(--radius-ctl);
+  background: var(--dt-btn-face); color: var(--secondary-foreground);
+  box-shadow: var(--dt-btn-shade);
+  font-weight: 650; cursor: pointer; white-space: nowrap;
+}
+.dt-btn svg { width: 1.3em; height: 1.3em; }
+.dt-btn:active { background: var(--accent); }
+.dt-btn[aria-pressed="true"], .dt-btn.dt-lit { border-color: var(--dt-tone); color: var(--dt-tone); background: color-mix(in oklab, var(--dt-tone) 14%, var(--card)); }
+.dt-btn.dt-primary { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.dt-btn.dt-danger { background: var(--destructive); color: var(--destructive-foreground, var(--primary-foreground)); border-color: var(--destructive); }
+.dt-btn[disabled] { opacity: 0.45; cursor: default; }
+.dt-btns { display: flex; gap: var(--dt-gap); flex-wrap: wrap; }
+.dt-btns.dt-even > * { flex: 1 1 0; }
+
+/* Function bar: a scope's channels and ranges, a list's filters. */
+.dt-fnbar {
+  display: flex; align-items: stretch; gap: var(--dt-gap);
+  min-height: 3.71em; padding: 0.29em var(--dt-gap);
+  border-top: 1px solid var(--dt-edge);
+  background: var(--card);
+  overflow: hidden;
+}
+.dt-fnbar:empty { display: none; }
+.dt-fn {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  min-width: 5.14em; min-height: var(--dt-hit); padding: 0.14em 0.57em 0.14em 0.71em;
+  border: 1px solid var(--dt-edge); border-left: 0.36em solid var(--dt-tone);
+  border-radius: var(--radius-ctl);
+  background: var(--dt-raise); cursor: pointer; text-align: left;
+}
+.dt-fn b { font-size: 1em; }
+.dt-fn small { font-size: 0.71em; color: var(--muted-foreground); white-space: nowrap; }
+.dt-fn[aria-pressed="false"] { border-left-color: var(--muted); opacity: 0.65; }
+.dt-fn[aria-pressed="true"] { background: color-mix(in oklab, var(--dt-tone) 14%, var(--card)); }
+.dt-fnbar .dt-sep { width: 1px; background: var(--dt-edge); margin: 0.29em 0; }
+
+/* System bar: Back, Home, the open tool's own keys, status, clock. */
+.dt-sysbar {
+  display: flex; align-items: center; gap: 0.29em;
+  min-height: 3.43em; padding: 0 0.57em;
+  background: color-mix(in oklab, var(--foreground) 88%, var(--background));
+  color: var(--background);
+}
+/* Dark mode: both bars go dark, as on a bench instrument, with the theme's
+   primary as a rule under the app bar instead of a bright slab of it. */
+.dark .dt {
+  --dt-bar: color-mix(in oklab, var(--foreground) 7%, var(--background));
+  --dt-bar-ink: var(--foreground);
+}
+.dark .dt-appbar { box-shadow: inset 0 -2px 0 var(--primary); }
+.dark .dt-appbar .dt-title { color: var(--foreground); }
+.dark .dt-sysbar {
+  background: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  color: var(--foreground);
+  border-top: 1px solid var(--dt-edge);
+}
+.dark .dt-sysbar .dt-stat.dt-bad { color: var(--destructive); }
+.dt-sysbar .dt-keys { display: flex; align-items: center; gap: 0.29em; }
+.dt-sysbar .dt-status { flex: 1 1 auto; display: flex; align-items: center; justify-content: flex-end; gap: 0.86em; font-size: 0.86em; min-width: 0; }
+.dt-sysbar .dt-stat { display: inline-flex; align-items: center; gap: 0.36em; white-space: nowrap; opacity: 0.9; }
+.dt-sysbar .dt-stat svg { width: 1.29em; height: 1.29em; }
+.dt-sysbar .dt-stat.dt-bad { color: color-mix(in oklab, var(--destructive) 70%, var(--background)); opacity: 1; }
+.dt-sysbar .dt-clock { font-size: 1.07em; font-weight: 600; }
+
+/* A list. DDTTouch.list fills one that scrolls. */
+.dt-list { min-height: 0; flex: 1 1 auto; display: flex; flex-direction: column; overflow: hidden auto; }
+.dt-list > * { flex-shrink: 0; }
+.dt-item {
+  display: flex; align-items: center; gap: var(--dt-gap);
+  min-height: var(--dt-hit); padding: 0.29em 0.57em;
+  border-bottom: 1px solid var(--border); min-width: 0;
+}
+.dt-item:last-child { border-bottom: 0; }
+button.dt-item { width: 100%; background: transparent; border-left: 0; border-right: 0; border-top: 0; text-align: left; cursor: pointer; }
+button.dt-item:active { background: var(--accent); }
+.dt-item .dt-num { color: var(--muted-foreground); font-size: 0.86em; flex: none; }
+.dt-item .dt-text { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dt-item.dt-bad { color: var(--destructive); }
+.dt-pages { min-height: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--dt-gap); overflow: hidden; }
+.dt-empty { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 0.57em; text-align: center; color: var(--muted-foreground); max-width: 34em; padding: 1em; line-height: 1.4; }
+.dt-empty b { color: var(--foreground); font-size: 1.21em; }
+.dt-empty .dt-empty-icon { color: var(--dt-tone); opacity: 0.85; }
+.dt-empty .dt-empty-icon svg { width: 3.4em; height: 3.4em; stroke-width: 1.5; }
+.dt-empty .dt-btn { margin-top: 0.57em; min-width: 12em; }
+
+/* A thin bar: a level, a countdown, a share of a limit. */
+.dt-bar { height: 0.43em; border-radius: var(--radius-chip); background: var(--muted); overflow: hidden; }
+.dt-bar > i { display: block; height: 100%; width: var(--v, 0%); background: var(--dt-tone); }
+
+/* Charts are canvases sized by their box. */
+.dt-spark { display: block; width: 100%; height: 2.6em; }
+.dt-chart { display: block; width: 100%; height: 100%; flex: 1 1 auto; min-height: 0; }
+
+/* Sheets: everything that opens over the screen. */
+.dt-sheet-back {
+  position: absolute; inset: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: center;
+  background: color-mix(in oklab, var(--background) 55%, transparent);
+}
+.dt-sheet-back[hidden] { display: none; }
+.dt-sheet {
+  width: min(46em, 94%); max-height: 92%;
+  display: flex; flex-direction: column;
+  border: 1px solid var(--dt-edge); border-radius: var(--radius);
+  background: var(--dt-sheet-face); color: var(--popover-foreground);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.dt-sheet.dt-wide { width: min(70em, 96%); height: 90%; }
+.dt-sheet.dt-auto { width: min(56em, 96%); height: auto; }
+.dt-sheet-head { display: flex; align-items: center; gap: var(--dt-gap); min-height: 3.43em; padding: 0 0.43em 0 1em; background: var(--dt-bar); color: var(--dt-bar-ink); }
+.dt-sheet-head .dt-name { flex: 1 1 auto; font-size: 1.07em; }
+.dt-sheet-body { min-height: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 0.71em; padding: 1em 1.14em; }
+.dt-sheet-body > * { flex-shrink: 0; }
+.dt-sheet-body > .dt-pages { flex-shrink: 1; }
+.dt-help { color: var(--muted-foreground); font-size: 0.93em; }
+.dt-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.6em, 1fr)); gap: var(--dt-gap); }
+.dt-choices.dt-roomy { grid-template-columns: repeat(auto-fill, minmax(12.5em, 1fr)); }
+.dt-swatch { justify-content: flex-start; }
+.dt-swatch .dt-sw { width: 1.43em; height: 1.43em; border-radius: var(--radius-chip); border: 1px solid var(--border); flex: none; }
+
+/* Keypad */
+.dt-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--dt-gap); }
+.dt-keypad .dt-btn { min-height: 3.43em; font-size: 1.14em; }
+.dt-entry { font-size: 2em; text-align: right; padding: 0.2em 0.4em; border: 1px solid var(--dt-edge); border-radius: var(--radius-ctl); background: var(--background); min-height: 1.6em; }
+
+/* Toast */
+.dt-toast {
+  position: absolute; left: 50%; bottom: 4.29em; z-index: 30;
+  transform: translateX(-50%);
+  max-width: 80%; padding: 0.71em 1.14em;
+  border: 1px solid var(--dt-edge); border-left: 0.36em solid var(--primary); border-radius: var(--radius);
+  background: var(--popover); color: var(--popover-foreground);
+  box-shadow: var(--shadow-lg);
+}
+.dt-toast[hidden] { display: none; }
+.dt-toast.dt-bad { border-left-color: var(--destructive); }
+
+/* A hold-to-confirm button fills as it is held. */
+.dt-hold { position: relative; overflow: hidden; }
+.dt-hold > .dt-hold-fill { position: absolute; inset: 0; width: 0; background: color-mix(in oklab, currentColor 25%, transparent); pointer-events: none; }
+.dt-hold > span, .dt-hold > svg { position: relative; }
+
+/* Locked: taps are blocked until the lock is held. */
+.dt-locked { position: absolute; inset: 0; z-index: 15; }
+.dt-locked[hidden] { display: none; }
+
+/* ---------- Scrolling ----------
+   Up and down with a finger, with a thin bar that shows there is more. */
+.dt-scroll {
+  overflow: hidden auto; touch-action: pan-y;
+  scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--foreground) 28%, transparent) transparent;
+}
+.dt-scroll-x { overflow: auto hidden; overscroll-behavior: contain; touch-action: pan-x; scrollbar-width: none; }
+.dt-scroll-x::-webkit-scrollbar { display: none; }
+.dt-main.dt-scroll { align-content: start; grid-auto-rows: max-content; }
+[data-dt-gesture] { touch-action: none; }
+/* While the on-screen keyboard is up, the bars give their room to what is being filled in. */
+[data-ddt-keyboard] .dt :is(.dt-fnbar, .dt-sysbar) { display: none; }
+[data-ddt-keyboard] .dt .dt-layer { bottom: 0; }
+
+/* ---------- Pages ---------- */
+.dt-main.dt-paged { padding: 0; display: block; touch-action: pan-y; }
+.dt-page { position: absolute; inset: 0; padding: var(--dt-gap); display: grid; gap: var(--dt-gap); min-height: 0; }
+.dt-page[hidden] { display: none; }
+.dt-page.dt-scroll { align-content: start; grid-auto-rows: max-content; }
+/* UIBroker keeps pages still. A touch screen is the exception it allows an app: what a
+   finger opens comes in, once, from the side it lies on, so Back and the next swipe
+   are where people expect them. Nothing else moves, and reduced motion stops this too. */
+@media (prefers-reduced-motion: no-preference) {
+  .dt-from-right, .dt-from-left, .dt-layer, .dt-sheet { transition: transform 0.16s ease-out, opacity 0.16s ease-out; }
+  @starting-style {
+    .dt-from-right, .dt-layer { transform: translateX(6%); opacity: 0.3; }
+    .dt-from-left { transform: translateX(-6%); opacity: 0.3; }
+    .dt-sheet { transform: translateY(1.5em); opacity: 0.3; }
+    .dt-still > .dt-sheet { transform: none; opacity: 1; }
+  }
+}
+
+/* The pages as tabs, at the bottom where thumbs are. */
+.dt-fnbar.dt-has-nav { padding: 0; min-height: 4em; }
+.dt-nav { flex: 1 1 auto; display: flex; align-items: stretch; min-width: 0; }
+.dt-tab {
+  position: relative; flex: 1 0 7em; min-height: 4em;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.21em;
+  padding: 0.29em 0.57em; border: 0; border-top: 3px solid transparent; background: transparent;
+  color: var(--muted-foreground); font-weight: 650; font-size: 0.93em; white-space: nowrap; cursor: pointer;
+}
+.dt-tab svg { width: 1.64em; height: 1.64em; }
+.dt-tab:active { background: var(--accent); }
+.dt-tab[aria-selected="true"] { color: var(--foreground); border-top-color: var(--primary); background: color-mix(in oklab, var(--primary) 9%, transparent); }
+.dt-tab[hidden] { display: none; }
+.dt-count {
+  display: inline-flex; align-items: center; justify-content: center; font-style: normal;
+  min-width: 1.6em; height: 1.6em; padding: 0 0.4em; border-radius: var(--radius-chip);
+  background: var(--dt-tone); color: var(--primary-foreground); font-size: 0.79em; font-weight: 700;
+}
+.dt-appbar .dt-count { background: var(--dt-bar-ink); color: var(--dt-bar); }
+.dt-tab .dt-count { position: absolute; top: 0.29em; left: calc(50% + 0.9em); }
+
+/* ---------- Detail pages ---------- */
+.dt-layer { position: absolute; inset: 0 0 3.5em 0; z-index: 10; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--background); }
+[data-finish]:not([data-finish="flat"]) .dt-layer { background: color-mix(in oklab, var(--background) 97%, var(--primary)); }
+.dt-layer > .dt-appbar { padding-left: 0.29em; }
+.dt-layer-body { min-height: 0; padding: var(--dt-gap); display: grid; gap: var(--dt-gap); align-content: start; grid-auto-rows: max-content; }
+.dt-layer-body.dt-fills { align-content: stretch; grid-auto-rows: minmax(0, 1fr); overflow: hidden; }
+
+/* ---------- Rows ---------- */
+.dt-two { min-height: 3.86em; gap: 0.86em; padding: 0.43em 0.71em; }
+.dt-two .dt-text { display: flex; flex-direction: column; gap: 0.07em; white-space: normal; }
+.dt-two .dt-text b { font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dt-two .dt-text small { font-size: 0.86em; color: var(--muted-foreground); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.dt-item-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.57em; height: 2.57em; border-radius: var(--radius-ctl); color: var(--dt-tone); background: color-mix(in oklab, var(--dt-tone) 14%, transparent); }
+.dt-item-icon svg { width: 1.5em; height: 1.5em; }
+.dt-item-value { font-size: 1em !important; color: var(--foreground) !important; }
+.dt-item-go { flex: none; color: var(--muted-foreground); display: inline-flex; }
+.dt-item-go svg { width: 1.3em; height: 1.3em; }
+
+/* ---------- Menus and controls ---------- */
+.dt-menu-back { position: absolute; inset: 0; z-index: 40; }
+.dt-menu {
+  position: absolute; min-width: 14em; max-width: 30em; padding: 0.29em;
+  border: 1px solid var(--dt-edge); border-radius: var(--radius); background: var(--popover); color: var(--popover-foreground); box-shadow: var(--shadow-lg);
+}
+.dt-menu hr { border: 0; border-top: 1px solid var(--border); margin: 0.29em 0; }
+.dt-menu-head { padding: 0.57em 0.71em 0.29em; font-size: 0.79em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-foreground); }
+.dt-menu-item {
+  width: 100%; min-height: var(--dt-hit); display: flex; align-items: center; gap: 0.71em; padding: 0.29em 0.71em;
+  border: 0; border-radius: var(--radius-ctl); background: transparent; text-align: left; cursor: pointer;
+}
+.dt-menu-item:active { background: var(--accent); }
+.dt-menu-item:disabled { opacity: 0.45; }
+.dt-menu-item.dt-bad { color: var(--destructive); }
+.dt-menu-item svg { width: 1.43em; height: 1.43em; }
+.dt-menu-item .dt-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.dt-menu-item .dt-text b { font-weight: 600; }
+.dt-menu-item .dt-text small { color: var(--muted-foreground); font-size: 0.86em; }
+.dt-menu-check { width: 1.43em; flex: none; color: var(--primary); }
+
+.dt-select { justify-content: space-between; min-width: 9em; max-width: 100%; }
+.dt-select .dt-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.dt-seg { display: flex; }
+.dt-seg > .dt-btn { flex: 1 1 0; border-radius: 0; margin-left: -1px; padding: 0 0.71em; }
+.dt-seg > .dt-btn:first-child { margin-left: 0; border-radius: var(--radius-ctl) 0 0 var(--radius-ctl); }
+.dt-seg > .dt-btn:last-child { border-radius: 0 var(--radius-ctl) var(--radius-ctl) 0; }
+.dt-seg > .dt-btn[aria-pressed="true"] { z-index: 1; background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+
+.dt-switch { position: relative; flex: none; width: 4em; height: 2.29em; padding: 0; border: 1px solid var(--dt-edge); border-radius: var(--radius-ctl); background: var(--muted); cursor: pointer; }
+.dt-switch::before { content: ""; position: absolute; inset: -0.5em; }
+.dt-switch > i { position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); border-radius: calc(var(--radius-ctl) - 1px); background: var(--muted-foreground); transition: transform 0.12s; }
+.dt-switch[aria-checked="true"] { background: color-mix(in oklab, var(--success) 45%, var(--card)); border-color: var(--success); }
+.dt-switch[aria-checked="true"] > i { transform: translateX(100%); background: var(--foreground); }
+.dt-switch:disabled { opacity: 0.45; }
+
+.dt-slider {
+  position: relative; display: flex; align-items: center; gap: 0.57em; min-height: 3.43em; padding: 0 0.86em; overflow: hidden;
+  border: 1px solid var(--dt-edge); border-radius: var(--radius-ctl); background: var(--muted); cursor: pointer;
+}
+.dt-slider > i { position: absolute; inset: 0 auto 0 0; background: color-mix(in oklab, var(--primary) 32%, var(--card)); border-right: 3px solid var(--primary); }
+.dt-slider > svg { position: relative; width: 1.5em; height: 1.5em; }
+.dt-slider > .dt-num { position: relative; margin-left: auto; font-weight: 650; }
+
+/* :not(#_) counts as an id: UIBroker's rule for every text box has four attribute tests in it
+   and would otherwise keep boxes at a desk's size. */
+.dt-input:not(#_) {
+  width: 100%; min-height: var(--dt-hit); padding: 0.29em 0.71em; font: inherit; font-size: 1.07em; color: var(--foreground);
+  border: 1px solid var(--dt-edge); border-radius: var(--radius-ctl); background: var(--background); -webkit-user-select: text; user-select: text;
+}
+.dt-input:not(#_):focus { outline: 2px solid var(--ring); outline-offset: -1px; }
+textarea.dt-input:not(#_) { min-height: 7em; line-height: 1.4; resize: none; }
+.dt-search { position: relative; display: block; }
+.dt-search > svg { position: absolute; left: 0.71em; top: 50%; width: 1.3em; height: 1.3em; transform: translateY(-50%); color: var(--muted-foreground); }
+.dt-search > .dt-input:not(#_) { padding-left: 2.7em; }
+
+/* ---------- Forms ---------- */
+.dt-form { display: flex; flex-direction: column; }
+.dt-field { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 0.29em 1.14em; padding: 0.57em 0.29em; border-bottom: 1px solid var(--border); }
+.dt-field:last-child { border-bottom: 0; }
+.dt-field[hidden], .dt-form > [hidden] { display: none; }
+.dt-field-label { display: flex; flex-direction: column; gap: 0.14em; min-width: 0; }
+.dt-field-label b { font-weight: 650; }
+.dt-field-label small { color: var(--muted-foreground); font-size: 0.86em; line-height: 1.35; }
+.dt-field-body { min-width: 0; display: flex; justify-content: flex-end; }
+.dt-field-body > :is(.dt-input, .dt-select, .dt-slider, .dt-seg, .dt-number) { flex: 1 1 auto; }
+.dt-field-area { grid-template-columns: minmax(0, 1fr); }
+.dt-number { justify-content: space-between; }
+.dt-number > svg { width: 1.1em; height: 1.1em; color: var(--muted-foreground); }
+.dt-field-wrong { grid-column: 1 / -1; color: var(--destructive); font-weight: 600; }
+.dt-field-wrong:empty { display: none; }
+.dt-wrong .dt-input:not(#_), .dt-wrong .dt-btn { border-color: var(--destructive); }
+.dt-form-head { margin: 1em 0.29em 0.29em; font-size: 0.79em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+
+/* ---------- Help and notes ---------- */
+.dt-lead { font-size: 1.07em; line-height: 1.45; margin: 0; }
+.dt-help-row { display: flex; gap: 0.86em; align-items: flex-start; }
+.dt-help-row > span:last-child { display: flex; flex-direction: column; gap: 0.14em; }
+.dt-help-row small { color: var(--muted-foreground); font-size: 0.93em; line-height: 1.4; }
+.dt-banner {
+  z-index: 5; display: flex; align-items: center; gap: 0.71em; min-height: 3em; padding: 0.29em 0.86em;
+  background: color-mix(in oklab, var(--dt-tone) 20%, var(--card)); border-bottom: 1px solid var(--dt-tone); color: var(--foreground);
+}
+.dt-banner > svg { width: 1.43em; height: 1.43em; color: var(--dt-tone); }
+.dt-banner > span { flex: 1 1 auto; }
+.dt-with-banner { grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
+.dt-grab { position: absolute; top: 0.29em; left: 50%; width: 3em; height: 0.29em; margin-left: -1.5em; border-radius: var(--radius-chip); background: color-mix(in oklab, currentColor 35%, transparent); }
+.dt-sheet-head { position: relative; touch-action: none; }
+.dt-pad-body { max-width: 30em; width: 100%; margin: 0 auto; }
+.dt-toast { display: flex; align-items: center; gap: 1em; }
+.dt-chart-box { position: relative; min-height: 0; flex: 1 1 auto; }
+.dt-chart-box > .uplot { position: absolute; inset: 0; }
+.dt-chart-tip { position: absolute; bottom: 3em; right: 5em; z-index: 3; display: flex; gap: 0.43em; }
+.dt-chart-key { position: absolute; z-index: 2; top: 0; left: 0.29em; right: 0; display: flex; flex-wrap: wrap; gap: 0 0.57em; }
+.dt-chart-key[hidden] { display: none; }
+.dt-chart-key button { display: inline-flex; align-items: center; gap: 0.43em; min-height: 2.43em; padding: 0 0.57em; border: 0; background: none; font-weight: 600; cursor: pointer; }
+.dt-chart-key button i { width: 1.14em; height: 0.29em; border-radius: 1px; }
+.dt-chart-key button small { color: var(--muted-foreground); }
+.dt-chart-key button[aria-pressed="false"] { opacity: 0.4; }
+.dt-chart-read { position: absolute; z-index: 3; top: 2.6em; left: 4.6em; padding: 0.43em 0.71em; border: 1px solid var(--dt-edge); border-radius: var(--radius-ctl); background: var(--popover); font-size: 0.93em; pointer-events: none; }
+.dt-chart-read div { display: flex; gap: 1em; justify-content: space-between; }
+
+/* uPlot 1.6.32's own rules (MIT), for DDTTouch.chart. */
+.uplot, .uplot *, .uplot *::before, .uplot *::after {box-sizing: border-box;}.uplot {font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";line-height: 1.5;width: min-content;}.u-title {text-align: center;font-size: 18px;font-weight: bold;}.u-wrap {position: relative;user-select: none;}.u-over, .u-under {position: absolute;}.u-under {overflow: hidden;}.uplot canvas {display: block;position: relative;width: 100%;height: 100%;}.u-axis {position: absolute;}.u-legend {font-size: 14px;margin: auto;text-align: center;}.u-inline {display: block;}.u-inline * {display: inline-block;}.u-inline tr {margin-right: 16px;}.u-legend th {font-weight: 600;}.u-legend th > * {vertical-align: middle;display: inline-block;}.u-legend .u-marker {width: 1em;height: 1em;margin-right: 4px;background-clip: padding-box !important;}.u-inline.u-live th::after {content: ":";vertical-align: middle;}.u-inline:not(.u-live) .u-value {display: none;}.u-series > * {padding: 4px;}.u-series th {cursor: pointer;}.u-legend .u-off > * {opacity: 0.3;}.u-select {background: rgba(0,0,0,0.07);position: absolute;pointer-events: none;}.u-cursor-x, .u-cursor-y {position: absolute;left: 0;top: 0;pointer-events: none;will-change: transform;}.u-hz .u-cursor-x, .u-vt .u-cursor-y {height: 100%;border-right: 1px dashed #607D8B;}.u-hz .u-cursor-y, .u-vt .u-cursor-x {width: 100%;border-bottom: 1px dashed #607D8B;}.u-cursor-pt {position: absolute;top: 0;left: 0;border-radius: 50%;border: 0 solid;pointer-events: none;will-change: transform;/*this has to be !important since we set inline "background" shorthand */background-clip: padding-box !important;}.u-axis.u-off, .u-select.u-off, .u-cursor-x.u-off, .u-cursor-y.u-off, .u-cursor-pt.u-off {display: none;}
+
+/* ---------- Finishes ----------
+   UIBroker's finishes (the ui_finish cookie) on this kit's parts. Load
+   UIBroker's finishes.css before this file: the corners, the canvas behind the
+   glass and the glass, soft, material and HUD tokens come from it. The panels
+   are translucent without a backdrop blur, which a Pi's GPU cannot keep up
+   with over a whole screen; the canvas behind is already a soft wash. */
+[data-finish] .dt { --dt-btn-radius: min(var(--radius-ctl), 1.6em); }
+[data-finish] .dt :is(.dt-btn, .dt-icon) { border-radius: var(--dt-btn-radius); }
+[data-finish] .dt .dt-fn { border-radius: min(var(--radius-ctl), 0.71em); }
+[data-finish] .dt-keypad .dt-btn { border-radius: min(var(--radius-ctl), 0.86em); }
+
+[data-finish^="glass"] .dt {
+  --dt-canvas: transparent;
+  --dt-edge: var(--glass-rim);
+  --dt-raise: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --dt-face: linear-gradient(160deg, color-mix(in oklab, oklch(1 0 0) 12%, transparent), transparent 45%), color-mix(in oklab, var(--card) var(--glass-tint), transparent);
+  --dt-face-shade: inset 0 1px 0 var(--glass-edge), inset 0 -1px 0 var(--glass-rim), var(--glass-shadow);
+  --dt-panel-face: color-mix(in oklab, var(--card) var(--glass-tint), transparent);
+  --dt-panel-shade: inset 0 1px 0 var(--glass-edge), var(--glass-shadow);
+  --dt-btn-face: linear-gradient(to bottom, color-mix(in oklab, oklch(1 0 0) 14%, transparent), transparent 60%), color-mix(in oklab, var(--card) 45%, transparent);
+  --dt-btn-shade: inset 0 1px 0 var(--glass-edge), 0 2px 8px -4px oklch(0 0 0 / 0.25);
+  --dt-bar: color-mix(in oklab, var(--card) 45%, transparent);
+  --dt-bar-ink: var(--foreground);
+  --dt-sheet-face: color-mix(in oklab, var(--popover) 94%, transparent);
+}
+[data-finish^="glass"] .dt :is(.dt-sysbar, .dt-fnbar) { background: color-mix(in oklab, var(--card) 45%, transparent); color: var(--foreground); border-top: 1px solid var(--glass-rim); }
+[data-finish^="glass"] .dt .dt-appbar { box-shadow: inset 0 -1px 0 var(--glass-rim); }
+[data-finish^="glass"] .dt .dt-sysbar .dt-stat.dt-bad { color: var(--destructive); }
+[data-finish^="glass"] .dt-sheet-back { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+
+[data-finish="soft"] .dt {
+  --dt-edge: color-mix(in oklab, var(--border) 70%, transparent);
+  --dt-face: linear-gradient(to bottom, var(--soft-lift), var(--card));
+  --dt-face-shade: inset 0 1px 0 color-mix(in oklab, oklch(1 0 0) 8%, transparent), var(--soft-shadow);
+  --dt-panel-face: linear-gradient(to bottom, var(--soft-lift), var(--card));
+  --dt-panel-shade: var(--soft-shadow);
+  --dt-btn-shade: inset 0 1px 0 color-mix(in oklab, oklch(1 0 0) 10%, transparent), 0 1px 2px oklch(0 0 0 / 0.2);
+}
+
+[data-finish="bold"] .dt {
+  --dt-line: 2px;
+  --dt-edge: var(--foreground);
+  --dt-face: var(--card);
+  --dt-face-shade: 3px 3px 0 var(--foreground);
+  --dt-btn-face: var(--card);
+  --dt-btn-shade: 2px 2px 0 var(--foreground);
+}
+[data-finish="bold"] .dt-btn:active { box-shadow: none; }
+
+[data-finish="material"] .dt {
+  --dt-line: 0px;
+  --dt-raise: var(--m-tonal);
+  --dt-face: var(--m-surface);
+  --dt-face-shade: var(--m-elev-1);
+  --dt-panel-face: var(--m-surface);
+  --dt-panel-shade: var(--m-elev-1);
+  --dt-btn-face: var(--m-tonal);
+}
+
+[data-finish="technical"] .dt {
+  --dt-canvas: transparent;
+  --dt-edge: var(--tech-line);
+  --dt-face-shade: inset 0 2px 0 color-mix(in oklab, var(--foreground) 10%, transparent);
+  --dt-panel-shade: inset 0 2px 0 color-mix(in oklab, var(--foreground) 10%, transparent);
+  --dt-btn-shade: inset 0 -2px 0 color-mix(in oklab, var(--foreground) 16%, transparent);
+}
+[data-finish="tactical"] .dt {
+  --dt-canvas: transparent;
+  --dt-edge: var(--hud-rim);
+  --dt-face: linear-gradient(var(--hud-tick), var(--hud-tick)) 0 0 / 10px 2px no-repeat, linear-gradient(var(--hud-tick), var(--hud-tick)) 0 0 / 2px 10px no-repeat, linear-gradient(var(--hud-tick), var(--hud-tick)) 100% 100% / 10px 2px no-repeat, linear-gradient(var(--hud-tick), var(--hud-tick)) 100% 100% / 2px 10px no-repeat, color-mix(in oklab, var(--card) 94%, var(--primary));
+  --dt-face-shade: 0 0 18px -8px var(--hud-glow);
+  --dt-panel-face: var(--dt-face);
+  --dt-panel-shade: 0 0 18px -8px var(--hud-glow);
+  --dt-btn-face: color-mix(in oklab, var(--card) 88%, var(--primary));
+}
+:is([data-finish="technical"], [data-finish="tactical"]) .dt :is(.dt-label, .dt-title, .dt-chip) { font-family: var(--font-mono, ui-monospace, monospace); }
+
+/* A button that is on, primary or dangerous keeps its colour in every finish. */
+[data-finish] .dt-btn.dt-primary { background: var(--primary); border-color: var(--primary); }
+[data-finish] .dt-btn.dt-danger { background: var(--destructive); border-color: var(--destructive); }
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  [data-finish^="glass"] .dt {
+    --dt-canvas: var(--background); --dt-face: var(--card); --dt-panel-face: var(--card);
+    --dt-btn-face: var(--secondary); --dt-bar: var(--card); --dt-sheet-face: var(--popover);
+  }
+  [data-finish^="glass"] .dt :is(.dt-sysbar, .dt-fnbar) { background: var(--card); }
+}
+
+/* On a device's screen a small bar at the top edge shows that something pulls down there. */
+.dt-in-launcher > .dt-appbar { position: relative; }
+.dt-in-launcher > .dt-appbar::after { content: ""; position: absolute; top: 0.21em; left: 50%; width: 3.4em; height: 0.21em; margin-left: -1.7em; border-radius: var(--radius-chip); background: color-mix(in oklab, var(--dt-bar-ink) 32%, transparent); }

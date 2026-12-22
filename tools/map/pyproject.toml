@@ -1,0 +1,28 @@
+[project]
+name = "ddt-map"
+version = "0.1.1"
+description = "A map for a radio and test bench that works offline, with transmitters, satellites and weather"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.168",
+    "uvicorn>=0.57",
+    "httpx>=0.28",
+    "sgp4>=2.25",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2",
+    "httpx2>=2.18",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ddt_map", "benchkit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,34 @@
+[Unit]
+Description=Bus Monitor (DDT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ddt-bus-monitor
+# Serial ports, I2C and SPI buses and the GPIO pins belong to these groups on Raspberry Pi OS.
+SupplementaryGroups=dialout i2c spi gpio
+WorkingDirectory=/opt/ddt/bus-monitor
+Environment=BUS_STATE_DIR=/var/lib/bus-monitor
+# Optional settings: BUS_KEEP_DAYS (default 14), BUS_MAX_PER_SECOND (frames logged per source, default 200).
+EnvironmentFile=-/etc/ddt/bus-monitor.env
+ExecStart=/opt/ddt/bus-monitor/.venv/bin/python -m bus_monitor --host 0.0.0.0 --port 8730
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# No PrivateDevices: the tool opens serial ports, I2C and SPI buses (/dev/tty*, /dev/i2c-*, /dev/spidev*),
+# which a private /dev would hide. Access is limited by the groups above instead.
+StateDirectory=bus-monitor
+# CAP_NET_ADMIN is for one thing: "ip link set can0 up type can bitrate ...", without which a CAN adapter stays
+# switched off. The tool forks a helper that keeps it and only switches CAN interfaces on and off (canlink.py),
+# then gives it up in the process that answers web requests. Take both lines out to manage CAN interfaces by hand.
+CapabilityBoundingSet=CAP_NET_ADMIN
+AmbientCapabilities=CAP_NET_ADMIN
+# AF_CAN: SocketCAN sockets for CAN sources. AF_NETLINK: ip, python-can and the socket layer.
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_CAN AF_NETLINK
+MemoryMax=384M
+
+[Install]
+WantedBy=multi-user.target

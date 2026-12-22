@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% set nav = "tools" %}
+{% block title %}Add Module{% endblock %}
+{% block body %}
+<div class="page-header"><div><h1>Add Module</h1><p class="hint">A tool somebody made, packed with <code>ddt pack</code>. How to make one is in docs/MODULES.md.</p></div></div>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="post" enctype="multipart/form-data" class="form">
+<label>Module <input type="file" name="file" accept=".gz" required> <span class="hint">A .ddt.tar.gz file. A newer version of a module you added replaces it here. Devices keep theirs until you press Update.</span></label>
+<div class="alert alert-warning">A module installs with administrator rights on your devices, and its page runs inside this console. Nobody has reviewed it for you.</div>
+<label class="check"><input type="checkbox" name="trust" value="yes" required> I trust where this module came from, and I accept the risk</label>
+<div class="form-actions"><button class="btn btn-primary">Add Module</button> <a class="btn btn-ghost" href="/ddt/tools">Cancel</a></div>
+</form>
+{% endblock %}

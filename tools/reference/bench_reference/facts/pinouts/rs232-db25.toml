@@ -1,0 +1,35 @@
+title = "RS-232 on DB25"
+group = "Serial"
+words = "rs232 rs-232 db25 serial modem old"
+says = "Here the computer sends on 2 and receives on 3, the other way round from DB9. Ground is 7."
+view = "Looking at the computer's plug, with its pins (male)"
+flip = "Looking into the cable's socket (female), or at the wire side of the male"
+shape = "dsub"
+rows = ["1 2 3 4 5 6 7 8 9 10 11 12 13", "14 15 16 17 18 19 20 21 22 23 24 25"]
+shift = [0, 0.5]
+notes = ["DB9 to DB25: 1 to 8, 2 to 3, 3 to 2, 4 to 20, 5 to 7, 6 to 6, 7 to 4, 8 to 5, 9 to 22.", "A DB25 socket (female) on an old computer is the printer port, not serial."]
+pins = [
+  ["1", "Shield", "gnd", "Protective ground"], ["2", "TXD", "bus", "Out: the computer sends"], ["3", "RXD", "bus", "In: the computer receives"], ["4", "RTS", "ctl", "Out: request to send"], ["5", "CTS", "ctl", "In: clear to send"], ["6", "DSR", "ctl", "In: data set ready"], ["7", "GND", "gnd", "Signal ground"], ["8", "DCD", "ctl", "In: carrier detect"],
+  ["9", "Reserved", "nc", ""], ["10", "Reserved", "nc", ""], ["11", "Not used", "nc", ""], ["12", "SDCD", "nc", "Second channel"], ["13", "SCTS", "nc", "Second channel"], ["14", "STXD", "nc", "Second channel"], ["15", "TXC", "nc", "Transmit clock, synchronous links"], ["16", "SRXD", "nc", "Second channel"], ["17", "RXC", "nc", "Receive clock, synchronous links"], ["18", "LL", "nc", "Local loopback"], ["19", "SRTS", "nc", "Second channel"],
+  ["20", "DTR", "ctl", "Out: terminal ready"], ["21", "RL", "nc", "Remote loopback"], ["22", "RI", "ctl", "In: ring indicator"], ["23", "DRS", "nc", "Data rate selector"], ["24", "TXC", "nc", "Transmit clock out"], ["25", "TM", "nc", "Test mode"],
+]
+
+[[sources]]
+name = "PinoutGuide, RS-232 (EIA-232), 25 pin"
+url = "https://pinoutguide.com/SerialPorts/RS232_pinout.shtml"
+face = "Table of all 25 pins, and the male connector from the front"
+
+[[sources]]
+name = "Wikipedia, RS-232"
+url = "https://en.wikipedia.org/wiki/RS-232"
+face = "Tables of DB25 pins, clocks, loopback and second channel, and the female printer port"
+
+[[sources]]
+name = "KiCad, footprint DSUB-25_Pins_Vertical"
+url = "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Connector_Dsub.pretty/DSUB-25_Pins_Vertical_P2.77x2.84mm.kicad_mod"
+face = "Male connector from the front: 1 to 13 from left to right, 14 to 25 below"
+
+[[sources]]
+name = "Wikipedia, Null modem"
+url = "https://en.wikipedia.org/wiki/Null_modem"
+face = "DB9 and DB25 pin numbers for each signal"

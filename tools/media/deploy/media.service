@@ -1,0 +1,26 @@
+[Unit]
+Description=Media (DDT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ddt-media
+WorkingDirectory=/opt/ddt/media
+Environment=MEDIA_STATE_DIR=/var/lib/media
+EnvironmentFile=-/etc/ddt/media.env
+ExecStart=/opt/ddt/media/.venv/bin/python -m media --host 0.0.0.0 --port 8810
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+StateDirectory=media
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,31 @@
+[Unit]
+Description=Stream Deck (DDT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ddt-stream-deck
+SupplementaryGroups=plugdev
+WorkingDirectory=/opt/ddt/stream-deck
+Environment=STREAM_DECK_STATE_DIR=/var/lib/stream-deck
+ExecStart=/opt/ddt/stream-deck/.venv/bin/python -m stream_deck --host 0.0.0.0 --port 8770
+# A deck that hangs mid-write is caught by the tool's watchdog, which exits 70.
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# The deck's USB node only: no other device.
+DevicePolicy=closed
+DeviceAllow=char-usb_device rw
+DeviceAllow=char-hidraw rw
+StateDirectory=stream-deck
+CapabilityBoundingSet=
+AmbientCapabilities=
+# AF_NETLINK: libusb watches udev for a deck plugged in later.
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+MemoryMax=160M
+
+[Install]
+WantedBy=multi-user.target

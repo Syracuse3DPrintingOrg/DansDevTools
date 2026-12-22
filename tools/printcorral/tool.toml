@@ -1,0 +1,15 @@
+name = "printcorral"
+version = "0.1.0"
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/tools/printcorral"
+title = "PrintCorral"
+description = "The kiosk screen of a PrintCorral server elsewhere on the network: every label printer, its state and its stock"
+port = 8791
+health = "/ddt/healthz"
+health_says = "ok"
+claims = ["screen"]
+needs = ["screen"]
+kiosk = "/kiosk?mode=dark"
+secrets = ["url"]
+notes = "Shows a PrintCorral that runs on another machine; it installs no print server here. Give it the server's address with ddt secret printcorral <device> url. It listens on the device itself only, so the console's Open link does not reach it: watch it on the device's Screen tab."

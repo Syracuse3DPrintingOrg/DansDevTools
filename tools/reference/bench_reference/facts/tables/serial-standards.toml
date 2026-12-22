@@ -1,0 +1,26 @@
+title = "Serial Standards Compared"
+group = "Buses"
+words = "rs232 rs422 rs485 ttl uart levels distance nodes compare"
+says = "RS-485 for many devices on one pair, RS-422 for one to many on two pairs, RS-232 for one to one."
+columns = ["", "RS-232", "RS-422", "RS-485"]
+rows = [
+  ["Wires", "One per signal, and ground", "A pair each way", "One pair shared, or two"],
+  ["Devices", "2", "1 sends, 10 listen", "32 unit loads, 256 at 1/8 load"],
+  ["Usual longest run", "15 m", "1200 m", "1200 m"],
+  ["Sender's level", "\u00b15 to \u00b115 V", "2 V across the pair", "1.5 V across the pair"],
+  ["Receiver needs", "\u00b13 V", "\u00b10.2 V", "\u00b10.2 V"],
+  ["May sit off ground by", "Nothing to spare", "\u00b17 V", "\u22127 to +12 V"],
+  ["Termination", "None", "100 \u03a9 at the far end", "120 \u03a9 at both ends"],
+]
+
+[[sources]]
+name = "Texas Instruments, SLLA070: 422 and 485 Standards Overview"
+url = "https://www.ti.com/lit/an/slla070d/slla070d.pdf"
+
+[[sources]]
+name = "Texas Instruments, SLLA272: The RS-485 Design Guide"
+url = "https://www.ti.com/lit/an/slla272d/slla272d.pdf"
+
+[[sources]]
+name = "Wikipedia, RS-232"
+url = "https://en.wikipedia.org/wiki/RS-232"

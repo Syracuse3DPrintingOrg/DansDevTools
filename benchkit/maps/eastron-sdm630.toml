@@ -1,0 +1,147 @@
+# Eastron SDM630-Modbus three-phase DIN-rail meter.
+#
+# NOT VERIFIED ON HARDWARE. From Eastron's "SDM630 Modbus protocol" document
+# (input registers, IEEE 754 floats, high word first).
+
+format = "ddt-register-map/1"
+id = "eastron-sdm630"
+title = "Eastron SDM630 meter"
+manufacturer = "Eastron"
+model = "SDM630-Modbus"
+kind = "meter"
+transport = "rtu"
+verified_on_hardware = false
+sources = ["Eastron SDM630-Modbus protocol document (input register table)"]
+notes = """
+Factory line settings are 9600 baud 8N1 on recent units (older units 2400), address 1.
+Every value is a 32-bit float, high word first. Energy is in kWh. The total
+power factor's sign shows lead or lag, as Eastron documents it.
+"""
+word_order = "big"
+
+[defaults]
+unit = 1
+baudrate = 9600
+parity = "N"
+bytesize = 8
+stopbits = 1
+
+[registers.l1_voltage]
+address = 0x0000
+table = "input"
+type = "f32"
+unit = "V"
+measure = "voltage"
+
+[registers.l2_voltage]
+address = 0x0002
+table = "input"
+type = "f32"
+unit = "V"
+measure = "voltage"
+
+[registers.l3_voltage]
+address = 0x0004
+table = "input"
+type = "f32"
+unit = "V"
+measure = "voltage"
+
+[registers.l1_current]
+address = 0x0006
+table = "input"
+type = "f32"
+unit = "A"
+measure = "current"
+
+[registers.l2_current]
+address = 0x0008
+table = "input"
+type = "f32"
+unit = "A"
+measure = "current"
+
+[registers.l3_current]
+address = 0x000A
+table = "input"
+type = "f32"
+unit = "A"
+measure = "current"
+
+[registers.l1_power]
+address = 0x000C
+table = "input"
+type = "f32"
+unit = "W"
+measure = "power"
+
+[registers.l2_power]
+address = 0x000E
+table = "input"
+type = "f32"
+unit = "W"
+measure = "power"
+
+[registers.l3_power]
+address = 0x0010
+table = "input"
+type = "f32"
+unit = "W"
+measure = "power"
+
+[registers.power]
+address = 0x0034
+table = "input"
+type = "f32"
+unit = "W"
+measure = "power"
+description = "Total system power"
+
+[registers.apparent_power]
+address = 0x0038
+table = "input"
+type = "f32"
+unit = "VA"
+measure = "apparent-power"
+
+[registers.reactive_power]
+address = 0x003C
+table = "input"
+type = "f32"
+unit = "var"
+measure = "reactive-power"
+
+[registers.power_factor]
+address = 0x003E
+table = "input"
+type = "f32"
+measure = "power-factor"
+
+[registers.frequency]
+address = 0x0046
+table = "input"
+type = "f32"
+unit = "Hz"
+measure = "frequency"
+
+[registers.import_energy]
+address = 0x0048
+table = "input"
+type = "f32"
+unit = "kWh"
+measure = "energy"
+
+[registers.export_energy]
+address = 0x004A
+table = "input"
+type = "f32"
+unit = "kWh"
+measure = "energy"
+
+[registers.energy]
+address = 0x0156
+table = "input"
+type = "f32"
+unit = "kWh"
+measure = "energy"
+description = "Total active energy"

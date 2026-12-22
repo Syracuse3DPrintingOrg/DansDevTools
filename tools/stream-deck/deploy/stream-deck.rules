@@ -1,0 +1,5 @@
+# Elgato Stream Decks and Stream Deck Modules, for DDT's stream-deck tool:
+# the plugdev group may open them, on the usb node (hidapi's libusb backend)
+# and on hidraw.
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0fd9", GROUP="plugdev", MODE="0660"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0fd9", GROUP="plugdev", MODE="0660"

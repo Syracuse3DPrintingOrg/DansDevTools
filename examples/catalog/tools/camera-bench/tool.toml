@@ -1,0 +1,23 @@
+name = "camera-bench"
+title = "Camera bench"
+description = "A depth camera's images on the Pi's screen and in a page"
+port = 8090
+health = "/healthz"
+claims = ["screen", "camera"]
+needs = ["screen"]
+notes = "An example of a tool whose code lives in another repository and has its own installer."
+
+[[accessories]]
+name = "Kinect v2 with its USB 3 adapter"
+usb = "045e:02c4"
+
+[[accessories]]
+name = "Raspberry Pi Touch Display 2"
+
+[source]
+repo = "camera-project"
+install = "./install.sh"
+units = ["camera-stream.service", "camera-kiosk.service"]
+
+[[source.files]]
+from = "bench/pi"

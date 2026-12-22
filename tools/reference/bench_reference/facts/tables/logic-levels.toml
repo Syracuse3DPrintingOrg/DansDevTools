@@ -1,0 +1,50 @@
+title = "Logic Levels"
+group = "Electronics"
+words = "logic level threshold vih vil voh vol ttl cmos 3.3v 5v lvcmos level shifter compatible"
+says = "3.3 V outputs drive 5 V TTL and HCT inputs. They do not reliably drive 5 V CMOS (HC), which wants 3.5 V."
+columns = ["Family", "Low in, at most", "High in, at least", "Low out", "High out"]
+notes = ["Out levels are at the family's rated current. With almost no load, CMOS outputs reach their supply.", "A 5 V output into a 3.3 V input needs a divider or a level shifter, unless the part says its inputs take 5 V."]
+rows = [
+  ["5 V TTL (74LS)", "0.8 V", "2.0 V", "0.5 V", "2.7 V"],
+  ["5 V CMOS with TTL inputs (74HCT)", "0.8 V", "2.0 V", "0.33 V", "3.84 V"],
+  ["CMOS (74HC) at 4.5 V", "1.35 V", "3.15 V", "0.33 V", "3.84 V"],
+  ["3.3 V LVTTL, LVCMOS", "0.8 V", "2.0 V", "0.4 V", "2.4 V"],
+  ["2.5 V LVCMOS", "0.7 V", "1.7 V", "0.4 V", "2.0 V"],
+  ["1.8 V LVCMOS", "0.63 V", "1.17 V", "0.45 V", "1.35 V"],
+  ["ATmega328P (Uno) at 5 V", "1.5 V", "3.0 V", "0.9 V", "4.2 V"],
+  ["ESP32 at 3.3 V", "0.83 V", "2.48 V", "0.33 V", "2.64 V"],
+  ["RP2040 (Pico) at 3.3 V", "0.8 V", "2.0 V", "0.5 V", "2.62 V"],
+  ["I2C", "0.3 of the supply", "0.7 of the supply", "0.4 V at 3 mA", "Pull-up only"],
+]
+
+[[sources]]
+name = "Texas Instruments, SCEA035: Selecting the Right Level-Translation Solution"
+url = "https://www.ti.com/lit/an/scea035a/scea035a.pdf"
+
+[[sources]]
+name = "Texas Instruments, SN74LS04"
+url = "https://www.ti.com/lit/ds/symlink/sn74ls04.pdf"
+
+[[sources]]
+name = "Texas Instruments, SN74HCT04"
+url = "https://www.ti.com/lit/ds/symlink/sn74hct04.pdf"
+
+[[sources]]
+name = "Texas Instruments, SN74HC04"
+url = "https://www.ti.com/lit/ds/symlink/sn74hc04.pdf"
+
+[[sources]]
+name = "Microchip, ATmega328P"
+url = "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf"
+
+[[sources]]
+name = "Espressif, ESP32 data sheet"
+url = "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+
+[[sources]]
+name = "Raspberry Pi, RP2040 data sheet"
+url = "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf"
+
+[[sources]]
+name = "NXP, UM10204: I2C-bus specification"
+url = "https://www.nxp.com/docs/en/user-guide/UM10204.pdf"

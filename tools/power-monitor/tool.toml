@@ -1,0 +1,83 @@
+name = "power-monitor"
+version = "0.5.0"
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/tools/power-monitor"
+title = "Power Monitor"
+description = "Live power from meters, sensors, smart plugs, inverters and bench supplies, with charts, costs, alarms and a supply panel; tests of USB chargers, cables and batteries; and a multimeter to read across the bench"
+category = "Measure"
+port = 8740
+health = "/healthz"
+health_says = "ok"
+kiosk = "/panel"                     # the device screen, made for a 7 inch touch screen
+summary = "/api/summary"             # its line on the home screen, and alarms as notifications
+api = "/api/v1/"                     # machine routes, bearer key from DDT_TOOL_KEY
+groups = ["i2c", "dialout"]
+udev = true                          # deploy/power-monitor.rules: the USB testers, meters and loads that are HID devices
+claims = ["screen"]
+writes = "With writes on, sets the voltage, the current limit and the output of a bench supply (Riden, DPS, Korad, Owon), one confirmed write at a time, and lets a timer switch the output off; switches an electronic load (Atorch DL24) on for a battery test, after a confirmation, and off again at the cut-off voltage or when its screen is left; and sets what an OWON multimeter measures. A load that a battery test switched on is always switched off, also when writes have just been turned off."
+secrets = ["ha-token", "mqtt-password", "plug-password", "iotawatt-password"]
+notes = "Sources are set up on the device screen or on the web page and kept in the state directory. Passwords and tokens are secrets on the device (ddt secret), or are typed on its screen, and each is sent only to the address it was given for. INA2xx and ADS1115 boards need I2C turned on (raspi-config). It can run beside the bus monitor: each serial port belongs to one channel and is opened exclusively. Readings are kept for 30 days. With a screen connected, /panel does everything by touch: what is drawn now, charts, USB chargers and cables, a multimeter, the bench supply, battery tests, finding and adding sources, and alarms. /panel?demo=1 shows all of it on made-up devices. USB testers, UNI-T meter cables and the newer Atorch load have no serial port: a udev rule gives exactly their USB ids to this tool. The kiosk's Chromium needs about 500 MB of memory, so use a board with 2 GB or more for the screen."
+
+[[accessories]]
+name = "INA238 power monitor breakout (Adafruit 6349)"
+note = "On the Pi's I2C pins or STEMMA QT. The measured rail goes on VBUS and VIN+; VIN is the board's 3.3 V logic supply."
+
+[[accessories]]
+name = "ADS1115 ADC with an SCT-013 current clamp"
+note = "Voltage-output clamp (30A/1V or similar), biased to mid-rail. Clamp one conductor, not the whole cable."
+
+[[accessories]]
+name = "USB RS-485 adapter (FTDI)"
+usb = "0403:6001"
+note = "For Modbus meters, supplies and charge controllers. A, B and ground."
+
+[[accessories]]
+name = "FNIRSI FNB58 USB tester"
+usb = "2e3c:5558"
+note = "What a charger gives, whether a cable is any good, and how much a phone took. Its small USB port marked PC or HID goes to this device. $40 to $60 in December 2026."
+
+[[accessories]]
+name = "FNIRSI FNB48P or FNB48S USB tester"
+usb = "2e3c:0049"
+note = "The same readings as the FNB58 in a smaller case. $30 to $50 in December 2026."
+
+[[accessories]]
+name = "FNIRSI FNB48 USB tester"
+usb = "0483:003a"
+note = "The older model. The FNB48P has replaced it."
+
+[[accessories]]
+name = "FNIRSI C1 or FNAC-28 USB tester"
+usb = "0483:003b"
+note = "Both have this id. $15 to $35 in December 2026."
+
+[[accessories]]
+name = "ChargerLAB POWER-Z KM003C"
+usb = "5fc9:0063"
+note = "USB-C, up to 50 V, and tells what a USB-C charger offers. $80 to $110 in December 2026."
+
+[[accessories]]
+name = "OWON XDM1041 or XDM1241 bench multimeter"
+usb = "1a86:7523"
+note = "Shows as a CH340 serial adapter, which many other things are too: it is asked who it is when somebody taps it. $100 to $140 in December 2026, and $20 to $50 more for the XDM1241 with a battery."
+
+[[accessories]]
+name = "UNI-T UT61E+ multimeter with its USB cable (CP2110)"
+usb = "10c4:ea80"
+note = "Also the UT61B+, UT61D+ and UT161 models. Other makers use this cable chip too. $70 to $105 in December 2026."
+
+[[accessories]]
+name = "UNI-T UT61E+ multimeter with its USB cable (CH9329)"
+usb = "1a86:e429"
+note = "The newer cable, UT-D09. The same meters."
+
+[[accessories]]
+name = "UNI-T UT61E+ multimeter with its USB cable (CH9329, fast)"
+usb = "1a86:e729"
+note = "Seen on some meters in place of the one above."
+
+[[accessories]]
+name = "Atorch DL24 or DL24P electronic load"
+usb = "0483:5750"
+note = "For battery tests. The kind sold since about 2025, without a serial port; the older kind shows as a CH340 serial adapter. Both work. $40 to $90 in December 2026."

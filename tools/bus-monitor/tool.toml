@@ -1,0 +1,30 @@
+name = "bus-monitor"
+version = "0.4.0"
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/tools/bus-monitor"
+title = "Bus Monitor"
+description = "What is on the wire, in words: serial, RS-485, Modbus, CAN, I2C, SPI, 1-Wire, TCP, UDP and MQTT, with faults explained and unknown lines identified"
+port = 8730
+health = "/healthz"
+health_says = "ok"
+kiosk = "/panel"                     # the device screen, full screen on a connected touch screen
+summary = "/api/summary"             # the launcher tile's line, and an alert for each new fault
+category = "Buses"
+api = "/api/v1/"                     # machine routes, bearer key from DDT_TOOL_KEY
+apt = []
+groups = ["dialout", "i2c", "spi", "gpio"]
+claims = ["usb-serial"]
+writes = "Lets a person send what they confirm on the Send page: bytes on a serial port or socket, CAN frames and OBD-II requests, Modbus register and coil writes (range-checked against the register map), I2C writes and SPI transfers. Also lets a CAN source acknowledge frames instead of only listening."
+secrets = ["mqtt-password"]
+notes = "Listens, and asks a device for its values when a source is set to; it changes nothing until writes are turned on. Everything is set up on its screen. It switches a CAN interface on at the bitrate a source names, listen-only, through a small helper that holds CAP_NET_ADMIN (the web app itself gives that up when it starts). I2C and SPI need raspi-config's interface options, 1-Wire the w1-gpio overlay. Frames are kept 14 days (BUS_KEEP_DAYS in /etc/ddt/bus-monitor.env). The /api/v1/ routes take a bearer key: put its SHA-256 in /etc/ddt/bus-monitor.keyhash."
+
+[[accessories]]
+name = "USB RS-485 adapter (FTDI)"
+usb = "0403:6001"
+note = "A, B and ground only to listen. Set the FTDI latency timer to 1 ms with the udev rule in the README for tight Modbus timing."
+
+[[accessories]]
+name = "USB CAN adapter (gs_usb: CANable, candleLight)"
+usb = "1d50:606f"
+note = "Shows up as can0 through the kernel's gs_usb driver. The tool switches it on, listen-only, at the bitrate chosen for the source."

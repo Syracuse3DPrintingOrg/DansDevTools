@@ -1,0 +1,32 @@
+[Unit]
+Description=Oscilloscope (DDT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ddt-scope
+# The udev rule beside this file gives USB scopes to this group.
+SupplementaryGroups=plugdev
+WorkingDirectory=/opt/ddt/scope
+Environment=SCOPE_STATE_DIR=/var/lib/scope
+# numpy starts a thread for each core and keeps memory for them. Nothing here is large enough to need that.
+Environment=OPENBLAS_NUM_THREADS=1
+EnvironmentFile=-/etc/ddt/scope.env
+ExecStart=/opt/ddt/scope/.venv/bin/python -m oscilloscope --host 0.0.0.0 --port 8930
+Restart=on-failure
+RestartSec=3
+# The samples come in a stream that cannot wait: 2 KB are all the scope can hold. This lets the reading go first.
+Nice=-5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# No PrivateDevices: it opens the scope under /dev/bus/usb, which comes and goes. The group above is the limit.
+StateDirectory=scope
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

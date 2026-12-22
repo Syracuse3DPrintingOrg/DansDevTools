@@ -1,0 +1,21 @@
+title = "Barrel Plugs"
+group = "Connectors"
+words = "barrel jack plug dc power 5.5 2.1 2.5 eiaj coaxial adapter laptop"
+says = "5.5 \u00d7 2.1 mm is the usual 12 V one, 5.5 \u00d7 2.5 mm looks the same. Centre is plus nearly always, but read the label."
+columns = ["Outside", "Hole or pin", "Usually found on"]
+notes = ["A 2.1 mm plug does not go onto a 2.5 mm pin. A 2.5 mm plug goes onto a 2.1 mm pin and makes poor contact.", "To tell 2.1 from 2.5: a 2.4 mm drill's shank slides into the 2.5 and not into the 2.1."]
+rows = [
+  ["5.5 mm", "2.1 mm", "Routers, LED strip, cameras, Arduino"], ["5.5 mm", "2.5 mm", "Laptops, monitors, some soldering irons"], ["4.0 mm", "1.7 mm", "5 V gear, small laptops (EIAJ-02, 3.15 to 6.3 V)"], ["3.5 mm", "1.35 mm", "Small low voltage gear. Canon camcorder chargers give 8.4 V"], ["2.35 mm", "0.7 mm", "Small players (EIAJ-01, up to 3.15 V)"], ["4.75 mm", "1.7 mm", "Japanese gear (EIAJ-03, 6.3 to 10.5 V)"], ["5.5 mm", "3.3 mm, with a pin", "Japanese gear (EIAJ-04, 10.5 to 13.5 V)"], ["6.5 mm", "4.3 mm, with a pin", "Sony laptops, radio scanners (EIAJ-05, 13.5 to 18 V)"], ["7.4 mm", "5.0 mm, with a pin", "Dell and HP laptops. The pin tells the laptop which adapter it is"], ["4.5 mm", "3.0 mm, with a pin", "Newer Dell and HP laptops. The pin tells the laptop which adapter it is"],
+]
+
+[[sources]]
+name = "Wikipedia, Coaxial power connector"
+url = "https://en.wikipedia.org/wiki/Coaxial_power_connector"
+
+[[sources]]
+name = "GlobTek, EIAJ RC-5320A Connectors"
+url = "https://www.globtek.com/en/cordsets/EIAJ-RC-5320A-Connectors"
+
+[[sources]]
+name = "Hackaday, Hacking Dell Laptop Charger Identification"
+url = "https://hackaday.com/2014/03/03/hacking-dell-laptop-charger-identification/"

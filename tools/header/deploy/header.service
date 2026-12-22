@@ -1,0 +1,34 @@
+[Unit]
+Description=Pins and Buses (DDT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ddt-header
+# The pins, I2C, SPI and serial ports belong to these groups on Raspberry Pi OS, and USB logic analyzers to plugdev
+# (the rules come with sigrok).
+SupplementaryGroups=gpio i2c spi dialout plugdev
+WorkingDirectory=/opt/ddt/header
+Environment=HEADER_STATE_DIR=/var/lib/header
+EnvironmentFile=-/etc/ddt/header.env
+ExecStart=/opt/ddt/header/.venv/bin/python -m header_io --host 0.0.0.0 --port 8830
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# No PrivateDevices: the tool opens /dev/gpiochip0, /dev/gpiomem, /dev/i2c-N, /dev/spidevN.M and USB logic analyzers,
+# which a private /dev would hide. Access is limited by the groups above instead.
+StateDirectory=header
+CapabilityBoundingSet=
+AmbientCapabilities=
+# Lets the two timing helpers (rt.py) go ahead of ordinary programs while they make or watch a signal. No capability
+# is needed for it, and the kernel keeps a share of the processor for everything else.
+LimitRTPRIO=10
+# AF_NETLINK: sigrok's USB library learns through it that an analyzer was plugged in.
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+MemoryMax=384M
+
+[Install]
+WantedBy=multi-user.target

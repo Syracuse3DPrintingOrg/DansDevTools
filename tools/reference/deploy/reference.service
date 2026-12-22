@@ -1,0 +1,25 @@
+[Unit]
+Description=Bench Reference (DDT)
+After=network.target
+
+[Service]
+User=ddt-reference
+WorkingDirectory=/opt/ddt/reference
+Environment=REFERENCE_STATE_DIR=/var/lib/reference
+EnvironmentFile=-/etc/ddt/reference.env
+ExecStart=/opt/ddt/reference/.venv/bin/python -m bench_reference --host 0.0.0.0 --port 8850
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+StateDirectory=reference
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,34 @@
+title = "JTAG 20 Pin (ARM)"
+group = "Debug"
+words = "jtag swd arm 20 pin 2.54 j-link segger st-link"
+says = "SWD on it: 7 is SWDIO, 9 is SWCLK, 1 is the target's supply. The even side is ground, except pin 2."
+view = "Looking down on the board's header"
+flip = "Looking into the cable's plug"
+shape = "shroud"
+rows = ["2 4 6 8 10 12 14 16 18 20", "1 3 5 7 9 11 13 15 17 19"]
+pitch = 2.54
+notes = ["Pin 1 is an input to the probe: it measures the target's voltage and does not supply it.", "Pin 19 differs between probes. A J-Link can put 5 V on it, only when told to. An ST-LINK/V2 has 3.3 V on it."]
+pins = [
+  ["1", "VTref", "v3", "The target's supply, measured"], ["2", "Supply", "v3", "Often joined to pin 1 on the target. Free in a J-Link"], ["3", "nTRST", "ctl", "JTAG reset"], ["4", "GND", "gnd", ""], ["5", "TDI", "io", "JTAG data to the target"], ["6", "GND", "gnd", ""], ["7", "TMS, SWDIO", "bus", ""], ["8", "GND", "gnd", ""], ["9", "TCK, SWCLK", "bus", ""], ["10", "GND", "gnd", ""],
+  ["11", "RTCK", "nc", "Clock back from the target"], ["12", "GND", "gnd", ""], ["13", "TDO, SWO", "io", "Data from the target"], ["14", "GND", "gnd", ""], ["15", "nRESET", "ctl", "Low resets the target"], ["16", "GND", "gnd", ""], ["17", "DBGRQ", "nc", "Not used by most probes"], ["18", "GND", "gnd", ""], ["19", "Probe supply", "care", "5 V or 3.3 V from some probes; DBGACK on old ones"], ["20", "GND", "gnd", ""],
+]
+
+[[sources]]
+name = "Arm, Cortex-M debug connectors"
+url = "https://documentation-service.arm.com/static/5fce6c49e167456a35b36af1"
+face = "Header from above, odd pins in the column with the notch, pin 2 an optional supply"
+
+[[sources]]
+name = "SEGGER, J-Link interface description"
+url = "https://www.segger.com/products/debug-probes/j-link/technology/interface-description/"
+face = "Pin tables for JTAG and SWD"
+
+[[sources]]
+name = "SEGGER forum, J-Link 5V supply"
+url = "https://forum.segger.com/index.php/Thread/3616-SOLVED-J-Link-5V-Supply"
+face = "Text: pin 19 is off until it is turned on"
+
+[[sources]]
+name = "ST, UM1075 ST-LINK/V2 user manual (copy at a distributor)"
+url = "https://www.farnell.com/datasheets/3006339.pdf"
+face = "Table 4: pin 1 target supply, pin 19 3.3 V"

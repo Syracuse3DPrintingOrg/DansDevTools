@@ -1,0 +1,213 @@
+/* Layout of the map's pages. Colours are the theme's tokens; sizes are in em, which the touch kit scales. */
+
+/* The map fills its page and the controls stand on it. */
+.dt-page.mp-map-page { padding: 0; }
+.dt-page.mp-map-page:not([hidden]) { display: block; }
+.mp-map { position: absolute; inset: 0; background: var(--background); }
+.mp-map .maplibregl-canvas:focus { outline: none; }
+.mp-says {
+  position: absolute; z-index: 3; top: 0.57em; left: 0.57em; max-width: calc(100% - 6em); min-height: 2.86em; padding: 0.29em 0.86em;
+  display: flex; align-items: center; gap: 0.57em; font-size: 1.07em; font-weight: 650; text-align: left; color: var(--foreground);
+  border: 1px solid var(--dt-edge); border-radius: var(--radius-ctl); background: color-mix(in oklab, var(--card) 92%, transparent); cursor: pointer;
+}
+.mp-says > svg { flex: none; width: 1.3em; height: 1.3em; color: var(--muted-foreground); }
+.mp-says > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-says.dt-bad, .mp-says.dt-warn { border-color: var(--dt-tone); background: color-mix(in oklab, var(--dt-tone) 26%, var(--card)); }
+.mp-says.dt-bad > svg, .mp-says.dt-warn > svg { color: var(--dt-tone); }
+.mp-keys { position: absolute; z-index: 3; top: 0.57em; right: 0.57em; display: flex; flex-direction: column; gap: 0.43em; }
+.dt-btn.mp-round { width: 3.43em; min-height: 3.43em; padding: 0; background: color-mix(in oklab, var(--card) 94%, transparent); }
+.mp-round svg { width: 1.6em; height: 1.6em; }
+.mp-foot { position: absolute; z-index: 3; left: 0.57em; right: 5em; bottom: 2.4em; display: flex; flex-direction: column; gap: 0.43em; pointer-events: none; }
+.mp-bar { pointer-events: auto; display: flex; align-items: center; gap: 0.57em; padding: 0.43em 0.57em; border: 1px solid var(--dt-edge); border-radius: var(--radius); background: color-mix(in oklab, var(--card) 95%, transparent); }
+.mp-foot > .mp-bar:not(:last-child) { display: none; }       /* one at a time, or they cover the map */
+.mp-grow { flex: 1 1 auto; min-width: 0; }
+.mp-bar b { font-size: 1.21em; margin-right: 0.43em; }
+.mp-bar .mp-round { flex: none; width: 3.14em; min-height: 3.14em; }
+.mp-card { background: var(--popover); position: absolute; z-index: 4; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(34em, 88%); box-shadow: var(--shadow-lg); }
+.mp-card[hidden], .mp-cross[hidden] { display: none; }
+.mp-cross { position: absolute; z-index: 2; left: 50%; top: 50%; width: 9em; height: 9em; margin: -4.5em 0 0 -4.5em; pointer-events: none; }
+.mp-cross svg { width: 100%; height: 100%; fill: var(--destructive); stroke: var(--destructive); stroke-width: 2.4; }
+.mp-map .maplibregl-ctrl-scale { color: var(--foreground); border-color: var(--foreground); background: color-mix(in oklab, var(--card) 70%, transparent); font-size: 0.79rem; }
+
+/* A thing in detail, and the compass. */
+.mp-detail { display: grid; grid-template-columns: 14em minmax(0, 1fr); gap: 1.4em; align-items: center; }
+.mp-compass { display: block; width: 100%; height: 100%; }
+.mp-dial { fill: var(--dt-raise); stroke: var(--dt-edge); stroke-width: 2; }
+.mp-tick { stroke: var(--muted-foreground); stroke-width: 1; opacity: 0.5; }
+.mp-tick.mp-big { stroke-width: 2; opacity: 0.9; }
+.mp-compass text, .mp-sky text { fill: var(--muted-foreground); font-size: 15px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.mp-compass .mp-north, .mp-sky .mp-north { fill: var(--destructive); }
+.mp-needle { fill: var(--info); }
+.mp-tail { fill: var(--muted-foreground); opacity: 0.45; }
+.mp-hub { fill: var(--foreground); }
+.mp-compass .mp-sun { fill: var(--warning); stroke: var(--card); stroke-width: 1.5; }
+.mp-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.86em 1.14em; align-content: start; }
+.mp-facts.mp-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mp-facts.mp-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mp-fact { min-width: 0; display: flex; flex-direction: column; gap: 0.07em; }
+.mp-fact small { color: var(--muted-foreground); font-size: 0.86em; }
+.mp-fact b { font-size: 1.5em; line-height: 1.15; font-weight: 700; overflow-wrap: anywhere; }
+.mp-four .mp-fact b, .mp-three .mp-fact b { font-size: 1.21em; }
+.mp-fact span { color: var(--muted-foreground); font-size: 0.86em; line-height: 1.3; }
+.mp-grade { display: flex; align-items: center; gap: 0.57em; }
+.mp-table { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.71em; }
+.mp-table > div { display: flex; justify-content: space-between; gap: 1em; padding: 0.43em 0; border-bottom: 1px solid var(--border); min-width: 0; }
+.mp-table span { color: var(--muted-foreground); flex: none; max-width: 60%; }
+.mp-table b { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.mp-aim { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 1.7em; padding: 1.14em 1.7em !important; }
+.mp-aim-dial { height: 100%; min-height: 0; display: flex; justify-content: center; }
+.mp-aim-dial .mp-compass { width: auto; max-width: 100%; height: 100%; }
+.mp-aim-text { display: flex; flex-direction: column; gap: 0.57em; }
+.mp-aim-big { font-size: 6.4em; line-height: 0.95; font-weight: 750; }
+.mp-aim-mid { font-size: 2.3em; font-weight: 700; margin-top: 0.3em; }
+.mp-aim-mid small { font-size: 0.43em; color: var(--muted-foreground); font-weight: 600; }
+.mp-bars { width: 1.71em; height: 1.43em; flex: none; --tone: var(--success); }
+.mp-bars rect { fill: color-mix(in oklab, var(--foreground) 20%, transparent); }
+.mp-bars .mp-lit { fill: var(--tone); }
+.mp-bars.mp-weak { --tone: var(--warning); }
+.mp-bars.mp-unlikely { --tone: var(--destructive); }
+.mp-notice { display: flex; align-items: center; gap: 0.71em; padding: 0.57em 0.86em; border: 1px solid color-mix(in oklab, var(--dt-tone) 45%, transparent); border-radius: var(--radius-ctl); background: color-mix(in oklab, var(--dt-tone) 10%, transparent); line-height: 1.4; }
+.mp-notice > svg { flex: none; width: 1.43em; height: 1.43em; color: var(--dt-tone); }
+.mp-notice > span { flex: 1 1 auto; }
+.mp-words { white-space: pre-wrap; line-height: 1.45; margin: 0; -webkit-user-select: text; user-select: text; }
+
+/* The answer at the top of a page. */
+.mp-lead h2 { margin: 0; font-size: 1.71em; line-height: 1.15; font-weight: 750; }
+.mp-lead p { margin: 0.21em 0 0; font-size: 1em; line-height: 1.4; }
+.mp-age { color: var(--muted-foreground); font-size: 0.86em; }
+.mp-need, .mp-near-main { min-height: 0; }
+.mp-need[hidden], .mp-near-main[hidden], .mp-two[hidden] { display: none !important; }
+.mp-need { display: grid; }
+
+/* Nearby */
+.mp-near-main { display: flex; flex-direction: column; gap: 0.71em; padding: 0.43em 0.43em 0; }
+.mp-near-main .mp-lead { position: relative; padding-right: 12em; }
+.mp-near-main .mp-age { position: absolute; right: 0; top: 0.43em; }
+.mp-filters { display: flex; gap: 0.57em; }
+.mp-filters .dt-seg { flex: 0 0 auto; }
+.mp-filters .dt-seg > .dt-btn { flex: 1 0 auto; }
+.mp-filters .dt-select { flex: 0 0 12.5em; }
+.mp-filters .dt-search { flex: 1 1 auto; min-width: 9em; }
+/* UIBroker's rule for a bare text box is stronger than the kit's: it would take the height and the room for the icon.
+   :not(#_) counts as an id, which settles it. */
+.dt .dt-input:not(#_) { min-height: var(--dt-hit); padding: 0.29em 0.71em; font-size: 1.07em; }
+.dt .dt-search > .dt-input:not(#_) { padding-left: 2.6em; }
+.mp-list { flex: 1 1 auto; min-height: 0; }
+.mp-list > .dt-list { height: 100%; }
+.mp-list.dt-pages { gap: 0; }
+.mp-row { gap: 0.86em; }
+.mp-freq { flex: 0 0 6.6em; font-size: 1.14em !important; font-weight: 700; color: var(--foreground) !important; text-align: right; }
+.mp-where { flex: 0 0 9.4em; display: flex; align-items: center; gap: 0.71em; }
+.mp-where > span { display: flex; flex-direction: column; color: var(--foreground) !important; font-size: 1em !important; }
+.mp-where small { color: var(--muted-foreground); font-size: 0.86em; }
+.mp-arrow { flex: none; width: 1.86em; height: 1.86em; fill: var(--info); }
+.mp-how { flex: 0 0 5.7em; display: flex; align-items: center; gap: 0.5em; font-size: 0.93em; color: var(--muted-foreground); }
+.mp-k-fm { --dt-tone: var(--info); }
+.mp-k-tv { --dt-tone: var(--heat); }
+.mp-k-am { --dt-tone: var(--success); }
+.mp-k-wx { --dt-tone: var(--warning); }
+
+/* Two columns, each with its own scroll. */
+.mp-two { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 0.86em; }
+.mp-sky-page .mp-two, .dt-layer-body.mp-two { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); }
+.mp-side { min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 0.71em; }
+.mp-side > * { flex-shrink: 0; }
+.mp-side > :is(.mp-list, .mp-plot) { flex: 1 1 0; min-height: 0; }
+
+/* Sky */
+.mp-plot { padding: 0.43em; align-items: center; justify-content: center; }
+.mp-sky { width: 100%; height: 100%; }
+.mp-ring { fill: none; stroke: var(--dt-edge); stroke-width: 0.8; stroke-dasharray: 2 2; }
+.mp-sky text { font-size: 8px; }
+.mp-sky .mp-label { fill: var(--foreground); font-size: 7px; font-weight: 650; text-anchor: start; dominant-baseline: auto; }
+.mp-sky .mp-label.mp-left { text-anchor: end; }
+.mp-sky .mp-sat circle { fill: var(--info); stroke: var(--card); stroke-width: 1; }
+.mp-sky .mp-fixed circle { fill: var(--muted-foreground); }
+.mp-sky .mp-sun circle { fill: var(--warning); }
+.mp-sky .mp-moon circle { fill: color-mix(in oklab, var(--card) 40%, var(--muted-foreground)); stroke: var(--foreground); stroke-width: 1; }
+.mp-path { fill: none; stroke: var(--info); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.8; }
+.mp-start { fill: var(--success); }
+.mp-end { fill: var(--destructive); }
+.mp-sunmoon { display: grid; grid-template-columns: 1fr 1fr; gap: 0.57em; }
+.mp-mini { display: flex; align-items: center; gap: 0.57em; min-width: 0; padding: 0.43em 0.57em; border: 1px solid var(--dt-edge); border-radius: var(--radius-ctl); background: var(--dt-panel-face); }
+.mp-mini > svg { flex: none; width: 1.6em; height: 1.6em; color: var(--warning); }
+.mp-mini + .mp-mini > svg { color: var(--muted-foreground); }
+.mp-mini > span { min-width: 0; display: flex; flex-direction: column; font-size: 0.93em; }
+.mp-mini small { color: var(--muted-foreground); }
+.mp-day { padding: 0.71em 0.71em 0.29em; font-size: 0.79em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-foreground); }
+.mp-time { flex: 0 0 4.2em; display: flex; flex-direction: column; font-size: 1em !important; }
+.mp-time b { font-size: 1.14em; color: var(--foreground); }
+.mp-live { background: color-mix(in oklab, var(--success) 12%, transparent) !important; }
+.mp-live .mp-time small { color: var(--success); font-weight: 700; }
+.mp-star svg { width: 0.93em; height: 0.93em; fill: var(--warning); color: var(--warning); vertical-align: -0.07em; }
+.mp-el { flex: 0 0 5.6em; position: relative; height: 1.71em; display: flex; align-items: center; justify-content: flex-end; border-radius: var(--radius-chip); background: var(--muted); overflow: hidden; }
+.mp-el i { position: absolute; inset: 0 auto 0 0; background: color-mix(in oklab, var(--info) 45%, var(--muted)); }
+.mp-el b { position: relative; padding-right: 0.43em; color: var(--foreground) !important; }
+.mp-freqs, .mp-bands { display: flex; flex-direction: column; }
+.mp-freqs > div, .mp-bands > div { display: grid; align-items: center; gap: 0.86em; padding: 0.5em 0.29em; border-bottom: 1px solid var(--border); }
+.mp-freqs > div { grid-template-columns: 7.5em minmax(0, 1fr) 11em; }
+.mp-freqs.mp-plain > div { grid-template-columns: 7.5em minmax(0, 1fr); }
+.mp-bands > div { grid-template-columns: minmax(0, 1fr) 6em 6em; }
+.mp-freqs b { font-size: 1.14em; }
+.mp-freqs small, .mp-bands small { display: block; color: var(--muted-foreground); font-size: 0.86em; }
+.mp-freq-head > span { color: var(--muted-foreground); font-size: 0.79em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.mp-bands .dt-chip { justify-content: center; }
+
+/* Weather */
+.mp-warnings { display: flex; flex-direction: column; gap: 0.43em; }
+.mp-warning { display: flex; align-items: center; gap: 0.86em; min-height: 3.86em; padding: 0.43em 0.86em; text-align: left; color: var(--foreground); border: 1px solid var(--dt-tone); border-left-width: 0.36em; border-radius: var(--radius-ctl); background: color-mix(in oklab, var(--dt-tone) 18%, var(--card)); cursor: pointer; }
+.mp-warning > svg { flex: none; width: 1.71em; height: 1.71em; color: var(--dt-tone); }
+.mp-warning .dt-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.mp-warning b { font-size: 1.14em; }
+.mp-warning small { color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-block { display: flex; flex-direction: column; gap: 0.71em; }
+.mp-now { display: flex; align-items: center; gap: 1em; }
+.mp-now > svg { flex: none; width: 4em; height: 4em; color: var(--muted-foreground); stroke-width: 1.4; }
+.mp-now .dt-text { display: flex; flex-direction: column; min-width: 0; }
+.mp-now .dt-text b { font-size: 1.36em; }
+.mp-now .dt-text small { color: var(--muted-foreground); }
+.dt-panel-body.mp-chart { height: 17em; flex: none; padding: 0.29em; }
+.dt-panel-body.mp-days { padding: 0.14em 0.57em; gap: 0; }
+.mp-dayrow { width: 100%; display: grid; grid-template-columns: 6.6em 1.86em minmax(0, 1fr) 3em 2.6em 6em 2.6em; align-items: center; gap: 0.5em; min-height: 3.14em; padding: 0; border: 0; border-bottom: 1px solid var(--border); background: transparent; text-align: left; cursor: pointer; }
+.mp-dayrow:last-child { border-bottom: 0; }
+.mp-dayrow > svg { width: 1.71em; height: 1.71em; color: var(--muted-foreground); }
+.mp-dayrow small { color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-dayrow .dt-num { text-align: right; }
+.mp-wet { color: var(--info); font-size: 0.93em; }
+.mp-range { position: relative; height: 0.5em; border-radius: var(--radius-chip); background: var(--muted); }
+.mp-range i { position: absolute; top: 0; bottom: 0; border-radius: inherit; background: linear-gradient(to right, var(--info), var(--heat)); }
+.mp-part p { margin: 0.14em 0 0; line-height: 1.45; }
+.mp-radio { padding: 0.57em 0.86em; border-left: 0.29em solid var(--dt-tone); background: color-mix(in oklab, var(--dt-tone) 9%, transparent); }
+.mp-radio b { font-size: 1.21em; }
+.mp-radio p { margin: 0.21em 0 0; line-height: 1.4; }
+.mp-kbars { display: flex; align-items: flex-end; gap: 2px; height: 4.6em; border-bottom: 1px solid var(--dt-edge); }
+.mp-kbars i { flex: 1 1 0; background: var(--dt-tone); border-radius: 1px 1px 0 0; }
+.mp-kbars .mp-to-come { opacity: 0.45; }
+.mp-klegend { display: flex; justify-content: space-between; font-size: 0.79em; color: var(--muted-foreground); }
+
+/* Settings and the offline map */
+.mp-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.86em; align-items: start; }
+.mp-settings .dt-panel-body { overflow: visible; padding: 0.29em 0.71em; }
+.mp-settings .dt-item:last-child { border-bottom: 0; }
+.mp-settings .dt-item > .dt-btn { flex: none; }
+.mp-asks { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0.5em 0.14em; border-bottom: 1px solid var(--border); }
+.mp-asks span { font-size: 0.93em; }
+.mp-asks small { color: var(--muted-foreground); }
+.mp-offline { padding: 1.14em 1.7em !important; gap: 1.14em !important; }
+.mp-offline .dt-label { margin-top: 0.29em; }
+.mp-size { display: flex; align-items: baseline; gap: 0.86em; min-height: 2.6em; }
+.mp-size b { font-size: 1.71em; }
+.mp-size span { color: var(--muted-foreground); }
+.dt-bar.mp-progress { height: 1.14em; }
+.mp-towns { display: flex; flex-direction: column; }
+
+@media (max-width: 760px) {
+  .mp-two, .mp-sky-page .mp-two, .dt-layer-body.mp-two, .mp-cols, .mp-aim { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .mp-filters { flex-wrap: wrap; }
+  .mp-detail { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* At a desk (benchkit/touch/desk.css). */
+@media (max-width: 800px) {
+  .dt-desk .dt-page.mp-map-page:not([hidden]) { display: block; }
+}

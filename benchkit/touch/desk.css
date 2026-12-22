@@ -1,0 +1,143 @@
+/* DDT touch at a desk: a tool's screens as a web page for a computer.
+
+   The same pages, parts and scripts as on the device, laid out for a mouse, a
+   keyboard and a wide window: the pages down the side, the tool's actions and
+   status in one bar on top, detail beside the list it came from, dialogs no
+   larger than they need, and text and targets at a desk's size. Loaded last, by
+   benchkit.web.page(desk=True), which also marks <html>; touch.js then sets
+   .dt-desk on the frame. Nothing here applies to a device's own screen. */
+
+.dt-desk {
+  --dt-hit: 2.29em;
+  --dt-gap: 0.86em;
+  --nav: 0px;
+  --pane: 0px;
+  line-height: 1.45;
+  -webkit-user-select: auto; user-select: auto;
+  grid-template: "bar bar bar" auto "ban ban ban" auto "nav main pane" minmax(0, 1fr) "nav fn pane" auto / var(--nav) minmax(0, 1fr) var(--pane);
+}
+.dt-desk.dt-with-banner { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.dt-desk :is(button, .dt-label, .dt-chip, [data-dt-gesture]) { -webkit-user-select: none; user-select: none; }
+.dt-desk > .dt-appbar { grid-area: bar; }
+.dt-desk > .dt-banner { grid-area: ban; }
+.dt-desk > .dt-main { grid-area: main; }
+.dt-desk > .dt-fnbar { grid-area: fn; }
+.dt-desk > .dt-sysbar { display: none; }
+
+/* One bar: the tool, its state, its actions, then what belongs to every tool. */
+.dt-desk > .dt-appbar { min-height: 3.71em; padding: 0 0.71em 0 1.14em; gap: 0.71em; }
+.dt-desk .dt-logo { width: 2em; height: 2em; border-radius: var(--radius-ctl); }
+.dt-desk .dt-appbar .dt-status { display: flex; align-items: center; gap: 1em; font-size: 0.93em; min-width: 0; overflow: hidden; }
+.dt-desk .dt-stat { display: inline-flex; align-items: center; gap: 0.36em; white-space: nowrap; opacity: 0.9; }
+.dt-desk .dt-stat svg { width: 1.21em; height: 1.21em; }
+.dt-desk .dt-stat.dt-bad { font-weight: 700; opacity: 1; }
+.dt-desk .dt-appbar .dt-keys { display: flex; align-items: center; gap: 0.14em; padding-left: 0.43em; border-left: 1px solid color-mix(in oklab, var(--dt-bar-ink) 25%, transparent); }
+.dt-desk .dt-icon { min-width: 2.57em; height: 2.57em; }
+.dt-desk .dt-icon svg { width: 1.36em; height: 1.36em; }
+.dt-desk .dt-icon:hover { background: color-mix(in oklab, currentColor 12%, transparent); }
+
+/* The tool's pages, down the side. */
+@media (min-width: 801px) {
+  .dt-desk:has(> .dt-has-nav) { --nav: 13.5em; }
+  .dt-desk > .dt-fnbar.dt-has-nav {
+    grid-area: nav; display: block; min-height: 0; padding: 0.71em 0.57em; overflow: hidden auto;
+    background: var(--sidebar); color: var(--sidebar-foreground); border: 0; border-right: 1px solid var(--dt-edge);
+  }
+  .dt-desk .dt-nav { flex-direction: column; gap: 0.14em; overflow: visible; }
+  .dt-desk .dt-tab {
+    flex: none; flex-direction: row; justify-content: flex-start; gap: 0.71em; min-height: 2.57em; padding: 0 0.71em;
+    border: 0; border-radius: var(--radius-ctl); font-size: 1em; font-weight: 500; color: inherit; text-align: left;
+  }
+  .dt-desk .dt-tab svg { width: 1.29em; height: 1.29em; opacity: 0.8; }
+  .dt-desk .dt-tab:hover { background: var(--sidebar-accent); color: var(--sidebar-accent-foreground); }
+  .dt-desk .dt-tab[aria-selected="true"] { background: var(--primary); color: var(--primary-foreground); font-weight: 650; }
+  .dt-desk .dt-tab[aria-selected="true"] svg { opacity: 1; }
+  .dt-desk .dt-tab .dt-count { position: static; margin-left: auto; }
+  .dt-desk .dt-tab[aria-selected="true"] .dt-count { background: var(--primary-foreground); color: var(--primary); }
+}
+[data-finish^="glass"] .dt-desk > .dt-fnbar.dt-has-nav { background: color-mix(in oklab, var(--card) 45%, transparent); color: var(--foreground); }
+
+/* Pages */
+.dt-desk .dt-page { padding: 1.14em; }
+.dt-desk :is(.dt-scroll, .dt-panel-body, .dt-list) { scrollbar-width: auto; }
+.dt-desk .dt-btn:hover:not(:disabled) { background: var(--accent); color: var(--accent-foreground); }
+.dt-desk .dt-btn.dt-primary:hover:not(:disabled) { background: color-mix(in oklab, var(--primary) 88%, var(--foreground)); color: var(--primary-foreground); }
+.dt-desk .dt-btn.dt-danger:hover:not(:disabled) { background: color-mix(in oklab, var(--destructive) 88%, var(--foreground)); color: var(--destructive-foreground, var(--primary-foreground)); }
+.dt-desk .dt-btn[aria-pressed="true"]:hover { color: var(--dt-tone); background: color-mix(in oklab, var(--dt-tone) 20%, var(--card)); }
+.dt-desk .dt-seg > .dt-btn[aria-pressed="true"]:hover { background: var(--primary); color: var(--primary-foreground); }
+.dt-desk :is(button.dt-item, .dt-menu-item, .dt-tile, button.dt-panel):hover:not(:disabled) { background: var(--accent); color: var(--accent-foreground); }
+.dt-desk :is(button, input, textarea, [tabindex]):focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+.dt-desk .dt-btn { font-weight: 600; }
+
+/* A button alone in a panel, a dialog or a page is as wide as it needs to be, not as wide as a thumb's. */
+.dt-desk :is(.dt-panel-body, .dt-layer-body, .dt-sheet-body, .dt-page) > .dt-btn:not(.dt-select, .dt-number) { justify-self: start; align-self: flex-start; min-width: 10em; }
+
+/* What a finger pushes sideways has nothing to push it with here: it wraps. */
+@media (min-width: 801px) { .dt-desk .dt-scroll-x:not(.dt-nav) { flex-wrap: wrap; } }
+
+/* Rows as close as a table's, and a list that says which one is open. */
+.dt-desk .dt-two { min-height: 3.14em; padding: 0.29em 0.71em; }
+.dt-desk .dt-item-icon { width: 2.14em; height: 2.14em; }
+.dt-desk .dt-item-icon svg { width: 1.29em; height: 1.29em; }
+
+/* Detail, beside the list it was picked from. One that needs the room, such as a chart, takes the page's place. */
+.dt-desk > .dt-layer { grid-area: main / main / fn / fn; position: relative; inset: auto; min-width: 0; min-height: 0; }
+.dt-desk > .dt-layer > .dt-appbar { min-height: 3.14em; padding: 0 0.43em 0 1.14em; background: var(--dt-raise); color: var(--foreground); box-shadow: none; border-bottom: 1px solid var(--dt-edge); --dt-bar-ink: var(--foreground); }
+.dt-desk > .dt-layer:is(:has(> .dt-fills), .dt-layer-wide) > .dt-appbar { padding-left: 0.43em; }
+.dt-desk > .dt-layer > .dt-appbar .dt-title { font-size: 1.07em; overflow: hidden; text-overflow: ellipsis; }
+.dt-desk .dt-layer-body { padding: 1em 1.14em; }
+@media (min-width: 1100px) {
+  .dt-desk.dt-split { --pane: clamp(27em, 38%, 48em); }
+  .dt-desk.dt-split > .dt-layer { grid-area: main / pane / fn / pane; border-left: 1px solid var(--dt-edge); }
+}
+
+/* Dialogs */
+.dt-desk .dt-sheet-back { align-items: flex-start; padding-top: 9vh; }
+.dt-desk .dt-sheet { width: min(36em, 94%); max-height: 82vh; }
+.dt-desk .dt-sheet.dt-wide { width: min(66em, 94%); height: auto; min-height: min(60vh, 26em); }
+.dt-desk .dt-sheet.dt-auto { width: min(46em, 94%); min-height: 0; }
+.dt-desk .dt-sheet-head { min-height: 3.14em; background: transparent; color: inherit; border-bottom: 1px solid var(--dt-edge); touch-action: auto; }
+.dt-desk .dt-grab { display: none; }
+.dt-desk .dt-sheet-body > .dt-btns.dt-even:last-child { justify-content: flex-end; }
+.dt-desk .dt-sheet-body > .dt-btns.dt-even:last-child > * { flex: 0 1 auto; min-width: 7em; }
+.dt-desk .dt-toast { bottom: 1.71em; }
+
+/* Fields: what is typed is typed here, and no wider than it has to be. */
+.dt-desk .dt-form { max-width: 54em; }
+.dt-desk .dt-input:not(#_) { font-size: 1em; }
+.dt-desk .dt-field { padding: 0.5em 0.29em; }
+.dt-typed { display: flex; align-items: center; gap: 0.57em; flex: 1 1 auto; }
+.dt-typed > .dt-input:not(#_) { flex: 1 1 8em; min-width: 0; text-align: right; }
+.dt-desk .dt-switch { width: 3.14em; height: 1.71em; }
+.dt-desk .dt-slider { min-height: 2.57em; }
+.dt-desk .dt-empty .dt-btn { min-width: 0; }
+
+@media (max-width: 800px) {
+  .dt-desk { grid-template: "bar" auto "ban" auto "main" minmax(0, 1fr) "fn" auto / minmax(0, 1fr); --dt-hit: 2.86em; }
+  .dt-desk > .dt-layer { grid-area: main / main / fn / fn; }
+  .dt-desk .dt-appbar .dt-status { display: none; }
+  .dt-desk > .dt-appbar { padding-left: 0.71em; gap: 0.43em; }
+  .dt-desk .dt-tab { flex-basis: 5.4em; }
+
+  /* The screens were drawn for a landscape panel. Here they are one column that scrolls: rows as high as what is in
+     them, charts and pictures at a height of their own, and what stood side by side one under the other. The names are
+     the ones the tools share: a lead panel is -hero, a pair of columns -two, and so on. */
+  .dt-desk :is(.dt-page:not([hidden]), .dt-layer-body) { display: flex; flex-direction: column; align-items: stretch; overflow: hidden auto; }
+  .dt-desk :is(.dt-page, .dt-layer-body) > * { flex: none; min-width: 0; }
+  .dt-desk .dt-main .dt-pages { max-height: 72dvh; }
+  .dt-desk .dt-page > :only-child { flex: 1 0 auto; }
+  .dt-desk .dt-page > .dt-pages:only-child { max-height: none; flex: 1 1 0; }
+  .dt-desk :is(.dt-page, .dt-layer-body) :is([class$="-two"], [class*="-two "], [class*="-wideleft"], [class*="-wideright"], [class*="-split"], [class*="-side"]) { grid-template-columns: minmax(0, 1fr); }
+  .dt-desk :is(.dt-page, .dt-layer-body) [class*="-hero"] { flex-wrap: wrap; min-height: 0; }
+  .dt-desk [class*="-hero"] > [class*="-said"] { flex: 1 1 14em; }
+  .dt-desk .dt-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+  .dt-desk :is(.dt-row, .dt-btns, .dt-seg, .dt-panel-head) { flex-wrap: wrap; }
+  .dt-desk .dt-seg > .dt-btn { min-width: max-content; }
+  .dt-desk .dt-chart-box { min-height: 18em; }
+  .dt-desk .dt-field { grid-template-columns: minmax(0, 1fr); }
+  .dt-desk .dt-two { flex-wrap: wrap; }
+  .dt-desk .dt-two > .dt-text { flex: 1 1 6em; }
+  .dt-desk .dt-page > :has(> .dt-search) { flex-wrap: wrap; }
+  .dt-desk .dt-field-switch { grid-template-columns: minmax(0, 1fr) auto; }
+  .dt-desk .dt-field-body { justify-content: stretch; }
+}

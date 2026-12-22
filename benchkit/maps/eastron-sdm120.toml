@@ -1,0 +1,98 @@
+# Eastron SDM120-Modbus single-phase DIN-rail meter.
+#
+# NOT VERIFIED ON HARDWARE. From Eastron's "SDM120 Modbus protocol" document
+# (input registers, IEEE 754 floats in two registers, high word first).
+
+format = "ddt-register-map/1"
+id = "eastron-sdm120"
+title = "Eastron SDM120 meter"
+manufacturer = "Eastron"
+model = "SDM120-Modbus"
+kind = "meter"
+transport = "rtu"
+verified_on_hardware = false
+sources = ["Eastron SDM120-Modbus protocol document (input register table)"]
+notes = """
+Factory line settings are 2400 baud 8N1, address 1; they can be changed on the
+meter's front panel. Every value is a 32-bit float, high word first. Energy is
+in kWh. Some MID-certified versions only allow the line settings to be changed
+in the first minutes after power on.
+"""
+word_order = "big"
+
+[defaults]
+unit = 1
+baudrate = 2400
+parity = "N"
+bytesize = 8
+stopbits = 1
+
+[registers.voltage]
+address = 0x0000
+table = "input"
+type = "f32"
+unit = "V"
+measure = "voltage"
+
+[registers.current]
+address = 0x0006
+table = "input"
+type = "f32"
+unit = "A"
+measure = "current"
+
+[registers.power]
+address = 0x000C
+table = "input"
+type = "f32"
+unit = "W"
+measure = "power"
+
+[registers.apparent_power]
+address = 0x0012
+table = "input"
+type = "f32"
+unit = "VA"
+measure = "apparent-power"
+
+[registers.reactive_power]
+address = 0x0018
+table = "input"
+type = "f32"
+unit = "var"
+measure = "reactive-power"
+
+[registers.power_factor]
+address = 0x001E
+table = "input"
+type = "f32"
+measure = "power-factor"
+
+[registers.frequency]
+address = 0x0046
+table = "input"
+type = "f32"
+unit = "Hz"
+measure = "frequency"
+
+[registers.import_energy]
+address = 0x0048
+table = "input"
+type = "f32"
+unit = "kWh"
+measure = "energy"
+
+[registers.export_energy]
+address = 0x004A
+table = "input"
+type = "f32"
+unit = "kWh"
+measure = "energy"
+
+[registers.energy]
+address = 0x0156
+table = "input"
+type = "f32"
+unit = "kWh"
+measure = "energy"
+description = "Total active energy"

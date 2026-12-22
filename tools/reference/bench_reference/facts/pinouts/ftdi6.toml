@@ -1,0 +1,27 @@
+title = "FTDI 6 Pin Serial"
+group = "Small Connectors"
+words = "ftdi ttl-232r uart serial cable usb arduino pro mini programmer"
+says = "Black end is ground. The cable sends on orange and listens on yellow."
+view = "Looking into the cable's socket, black wire at the left"
+flip = "Looking down on the board's pins, GND at the right"
+shape = "header1"
+rows = ["1 2 3 4 5 6"]
+pitch = 2.54
+notes = ["TX goes to RX: orange to the board's RX, yellow to its TX.", "The 3.3 V cable still has 5 V on the red wire. Only its signals are 3.3 V."]
+pins = [["1", "GND", "gnd", "", "black"], ["2", "CTS", "ctl", "In", "brown"], ["3", "VCC", "power", "5 V from USB", "red"], ["4", "TXD", "bus", "Out: the cable sends", "orange"], ["5", "RXD", "bus", "In: the cable listens", "yellow"], ["6", "RTS", "ctl", "Out. DTR on some boards, which resets an Arduino", "green"]]
+colours = ["Wire"]
+
+[[sources]]
+name = "FTDI, TTL-232R cable datasheet (copy at a distributor)"
+url = "https://cdn.shopify.com/s/files/1/0434/1376/6295/files/DS_TTL-232R_CABLES.pdf"
+face = "Figure 4.1 and table 4.1: pin numbers, colours and directions"
+
+[[sources]]
+name = "Adafruit, FTDI Friend"
+url = "https://learn.adafruit.com/ftdi-friend/overview"
+face = "Text: pin 6 is RTS, the supply is 5 V and the signals 3.3 V"
+
+[[sources]]
+name = "SparkFun, FTDI Basic Breakout"
+url = "https://www.sparkfun.com/sparkfun-ftdi-basic-breakout-5v.html"
+face = "Text on DTR in place of RTS"

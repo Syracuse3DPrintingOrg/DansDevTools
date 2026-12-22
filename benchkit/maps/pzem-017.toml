@@ -1,0 +1,96 @@
+# Peacefair PZEM-017 DC meter with an external shunt, Modbus RTU over RS-485.
+#
+# NOT VERIFIED ON HARDWARE. From Peacefair's PZEM-003/017 user manual, checked
+# against community libraries (ESPHome's pzemdc component).
+
+format = "ddt-register-map/1"
+id = "pzem-017"
+title = "PZEM-017 DC meter"
+manufacturer = "Peacefair"
+model = "PZEM-017"
+kind = "meter"
+transport = "rtu"
+verified_on_hardware = false
+sources = [
+  "Peacefair PZEM-003/PZEM-017 user manual (register table)",
+  "ESPHome pzemdc component (same input registers)",
+]
+notes = """
+32-bit values are low word first. The line is 9600 baud, 8 data bits, no parity
+and two stop bits (the manual says 8N2; some units answer 8N1 too).
+The current range (holding register 3: 0 = 100 A, 1 = 50 A, 2 = 200 A, 3 = 300 A)
+must match the shunt fitted, or the current is wrong by that ratio. This tool
+reads it and does not change it.
+The two alarm registers read 0xFFFF while the alarm is on.
+"""
+word_order = "little"
+
+[defaults]
+unit = 1
+baudrate = 9600
+parity = "N"
+bytesize = 8
+stopbits = 2
+
+[registers.voltage]
+address = 0
+table = "input"
+scale = 0.01
+unit = "V"
+measure = "voltage"
+
+[registers.current]
+address = 1
+table = "input"
+scale = 0.01
+unit = "A"
+measure = "current"
+
+[registers.power]
+address = 2
+table = "input"
+type = "u32"
+scale = 0.1
+unit = "W"
+measure = "power"
+
+[registers.energy]
+address = 4
+table = "input"
+type = "u32"
+scale = 1
+unit = "Wh"
+measure = "energy"
+
+[registers.high_voltage_alarm]
+address = 6
+table = "input"
+measure = "state"
+faults = { 65535 = "Voltage above the high alarm threshold" }
+
+[registers.low_voltage_alarm]
+address = 7
+table = "input"
+measure = "state"
+faults = { 65535 = "Voltage below the low alarm threshold" }
+
+[registers.high_voltage_threshold]
+address = 0
+table = "holding"
+scale = 0.01
+unit = "V"
+measure = "setpoint"
+
+[registers.low_voltage_threshold]
+address = 1
+table = "holding"
+scale = 0.01
+unit = "V"
+measure = "setpoint"
+
+[registers.current_range]
+address = 3
+table = "holding"
+measure = "other"
+enum = { 0 = "100 A shunt", 1 = "50 A shunt", 2 = "200 A shunt", 3 = "300 A shunt" }
+description = "Shunt range the meter assumes. Read only here."

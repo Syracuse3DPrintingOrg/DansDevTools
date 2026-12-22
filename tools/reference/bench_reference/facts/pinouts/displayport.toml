@@ -1,0 +1,33 @@
+title = "DisplayPort Socket"
+group = "Video"
+words = "displayport dp monitor aux"
+says = "20 pins. 18 tells the computer a screen is there, 20 is 3.3 V."
+view = "Looking into the computer's socket, with the cut corner at the bottom left"
+flip = "Looking at the plug's end, with the cut corner at the bottom right"
+shape = "dp"
+rows = ["19 17 15 13 11 9 7 5 3 1", "20 18 16 14 12 10 8 6 4 2"]
+shift = [0.5, 0]
+notes = [
+  "These are the names at the computer. At the screen 1 to 12 come in the opposite order: lane 3 first, and \u2212 before +.",
+  "A cable must not join pin 20 end to end. Cheap ones do, and feed the computer from the screen.",
+  "Pin 13 high means an adapter to HDMI or DVI is on.",
+]
+pins = [
+  ["1", "Lane 0 +", "io", ""], ["2", "GND", "gnd", ""], ["3", "Lane 0 \u2212", "io", ""], ["4", "Lane 1 +", "io", ""], ["5", "GND", "gnd", ""], ["6", "Lane 1 \u2212", "io", ""], ["7", "Lane 2 +", "io", ""], ["8", "GND", "gnd", ""], ["9", "Lane 2 \u2212", "io", ""], ["10", "Lane 3 +", "io", ""], ["11", "GND", "gnd", ""], ["12", "Lane 3 \u2212", "io", ""],
+  ["13", "Config 1", "ctl", "Cable adapter detect"], ["14", "Config 2", "ctl", "CEC, or ground"], ["15", "AUX +", "bus", "Side channel"], ["16", "GND", "gnd", ""], ["17", "AUX \u2212", "bus", "Side channel"], ["18", "Hot plug", "ctl", "High when a screen is there"], ["19", "Return", "gnd", "Return for pin 20"], ["20", "+3.3 V", "v3", "500 mA, for an adapter"],
+]
+
+[[sources]]
+name = "Molex, drawing SD-47272-001, DisplayPort socket"
+url = "https://www.farnell.com/cad/3048084.pdf"
+face = "Socket from the front, cut corner at the bottom left, with pins 1, 2, 19 and 20 marked"
+
+[[sources]]
+name = "Wikipedia, DisplayPort"
+url = "https://en.wikipedia.org/wiki/DisplayPort"
+face = "Socket from the front, the pin table at the computer, and pin 20"
+
+[[sources]]
+name = "PinoutGuide, DisplayPort"
+url = "https://pinoutguide.com/Video/DisplayPort_pinout.shtml"
+face = "Pin table for both ends, and the connector from the front"

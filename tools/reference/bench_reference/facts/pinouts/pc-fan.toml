@@ -1,0 +1,31 @@
+title = "PC Fan, 3 and 4 Pin"
+group = "Power"
+words = "fan pwm tach 4 pin 3 pin cooler computer"
+says = "1 is ground, 2 is 12 V, 3 is speed out, 4 is PWM in."
+view = "Looking down on the board's pins, with the guide at the top"
+flip = "Looking into the fan's plug, with the side that meets the guide at the top"
+shape = "fan"
+rows = ["4 3 2 1"]
+notes = ["The speed wire gives two pulses a turn, and needs a pull-up.", "PWM is 25 kHz, open collector, at 5 V. Left free, the fan runs at full speed.", "The guide stands behind 1, 2 and 3, not behind 4.", "A 3 pin fan has 1, 2 and 3 only and fits a 4 pin header.", "Wire colours differ between makers. Go by the position."]
+pins = [["1", "GND", "gnd", "", "black"], ["2", "12 V", "power", "", "yellow"], ["3", "Tach", "io", "Out: two pulses a turn", "green"], ["4", "PWM", "ctl", "In: 25 kHz", "blue"]]
+colours = ["Usual wire"]
+
+[[sources]]
+name = "Molex, drawing SD-47053-001, 4 pin fan header"
+url = "https://www.farnell.com/cad/2280406.pdf"
+face = "Header from the front and from above, with circuit 1 and the guide"
+
+[[sources]]
+name = "KiCad, footprint FanPinHeader_1x04"
+url = "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Connector.pretty/FanPinHeader_1x04_P2.54mm_Vertical.kicad_mod"
+face = "Header from above, guide at the bottom: 1 to 4 from left to right"
+
+[[sources]]
+name = "Wikipedia, Computer fan control"
+url = "https://en.wikipedia.org/wiki/Computer_fan_control"
+face = "Order of the pins, pulses, and the PWM signal"
+
+[[sources]]
+name = "NMB, 04028DA PWM fan datasheet"
+url = "https://nmbtc.com/wp-content/uploads/parts/documents/04028DA-12T-A6N-E%20data%20sheet.pdf"
+face = "25 kHz PWM, full speed when open, open collector speed output, and other wire colours"

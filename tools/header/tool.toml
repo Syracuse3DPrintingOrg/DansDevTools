@@ -1,0 +1,30 @@
+name = "header"
+version = "0.1.1"
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/tools/header"
+title = "Pins and Buses"
+description = "The 40-pin header of a Raspberry Pi: what each pin is and does, what goes where, I2C parts and their readings, temperature probes, flash chips, signals measured and made, and a logic analyzer"
+port = 8830
+health = "/healthz"
+health_says = "ok"
+kiosk = "/panel"
+summary = "/api/summary"
+category = "Buses"
+# Both are run as programs, and the tool works without them. sigrok-cli has the hundred or so extra protocol decoders
+# and the USB logic analyzers; the firmware is what the cheap 24 MHz analyzers are given when they are plugged in.
+apt = ["sigrok-cli", "sigrok-firmware-fx2lafw"]
+needs = ["gpio"]                     # a Raspberry Pi; elsewhere only its USB adapters are of use
+groups = ["gpio", "i2c", "spi", "dialout", "plugdev"]
+writes = "With writes on, sets pins as inputs or outputs, blinks and tests them, makes PWM, servo, pulse and stepper signals, writes I2C registers and expander pins, and sends bytes on SPI. Outputs become inputs again when they are released and when the tool stops or restarts."
+notes = "I2C, SPI and 1-Wire are switched on in /boot/firmware/config.txt (dtparam=i2c_arm=on, dtparam=spi=on, dtoverlay=w1-gpio), I2C also needs the i2c-dev module in /etc/modules-load.d, and all of them a restart. Only the buses on the header and on USB adapters are offered: a display's own I2C bus is left alone. GPIO 14 and 15 carry the serial console on many devices, and the tool asks before it takes them."
+
+[[accessories]]
+name = "USB logic analyzer (Saleae Logic clone, fx2lafw)"
+usb = "0925:3881"
+note = "8 channels at up to 24 MHz. A faster source for the Logic page than the header's own pins, and it takes 5 V signals."
+
+[[accessories]]
+name = "USB I2C adapter (MCP2221)"
+usb = "04d8:00dd"
+note = "Shows on the I2C page as a bus of its own."

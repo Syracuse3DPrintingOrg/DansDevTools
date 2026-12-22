@@ -1,0 +1,3 @@
+# FLIR's compact cameras of the C5 kind, for DDT's thermal tool: the video group may open them, as it may the webcam they
+# also are. Their measurement is in a video format that the kernel does not know, so the tool reads it over USB itself.
+SUBSYSTEM=="usb", ATTRS{idVendor}=="09cb", ATTRS{idProduct}=="100b", GROUP="video", MODE="0660"

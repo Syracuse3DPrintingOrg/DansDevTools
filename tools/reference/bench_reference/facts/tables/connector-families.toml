@@ -1,0 +1,87 @@
+title = "Small Connector Families"
+group = "Connectors"
+words = "jst sh gh zh ph xh eh vh sm molex picoblade micro-fit mini-fit kk dupont pitch identify connector grove hirose df13 terminal block"
+says = "Measure from the first pin to the last and divide by the gaps. The pitch names the family."
+columns = ["Pitch", "Family", "Amps a pin", "How to know it"]
+notes = ["XH (2.5 mm) and 2.54 mm headers look the same up to about 6 pins. On 10 pins they are 0.36 mm apart.", "Sellers call any small white connector \u201cJST\u201d. JST is a maker with dozens of families."]
+rows = [
+  ["1.0 mm", "JST SH", "1 A", "Tiny, no latch. STEMMA QT, Qwiic"], ["1.25 mm", "JST GH", "1 A", "Has a latch on top. Flight controllers"], ["1.25 mm", "Molex PicoBlade", "1 to 2.5 A, by size", "No latch, only friction. Often sold as \u201cJST 1.25\u201d"], ["1.25 mm", "Hirose DF13", "1 A", "One or two rows"], ["1.5 mm", "JST ZH", "1 A", "No latch"],
+  ["2.0 mm", "JST PH", "2 A", "No latch, two ribs. Single LiPo cells, STEMMA"], ["2.0 mm", "Grove", "", "Four pins only, latch on the side"], ["2.5 mm", "JST XH", "3 A", "Two ribs that click. LiPo balance leads"], ["2.5 mm", "JST SM", "3 A", "Cable to cable, long latch. LED strip"], ["2.54 mm", "Pin headers (\u201cDupont\u201d)", "1 to 3 A", "Square pins, 0.64 mm, no housing on the board"], ["2.54 mm", "Molex KK 254", "4 A", "Friction ramp behind the pins. PC fans"],
+  ["3.0 mm", "Molex Micro-Fit 3.0", "5 to 8.5 A, by terminal", "Black, one or two rows, latch, square cavities"], ["3.96 mm", "JST VH", "10 A", "Latch. Mains and supply boards"], ["3.96 mm", "Molex KK 396", "7 A", "Friction ramp"], ["4.2 mm", "Molex Mini-Fit Jr", "9 A", "Two rows, some cavities round. ATX power supplies"], ["5.0, 5.08 mm", "Screw and pluggable terminals", "10 A and up", "Also made at 3.5 and 3.81 mm"],
+]
+
+[[sources]]
+name = "JST, SH connector"
+url = "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf"
+
+[[sources]]
+name = "JST, GH connector"
+url = "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
+
+[[sources]]
+name = "JST, ZH connector"
+url = "https://www.jst-mfg.com/product/pdf/eng/eZH.pdf"
+
+[[sources]]
+name = "JST, PH connector"
+url = "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf"
+
+[[sources]]
+name = "JST, XH connector"
+url = "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+
+[[sources]]
+name = "JST, SM connector"
+url = "https://www.jst-mfg.com/product/pdf/eng/eSM.pdf"
+
+[[sources]]
+name = "JST, VH connector"
+url = "https://www.jst-mfg.com/product/pdf/eng/eVH.pdf"
+
+[[sources]]
+name = "Wikipedia, JST connector"
+url = "https://en.wikipedia.org/wiki/JST_connector"
+
+[[sources]]
+name = "Molex, PicoBlade"
+url = "https://www.farnell.com/datasheets/2632884.pdf"
+
+[[sources]]
+name = "Molex, Micro-Fit 3.0"
+url = "https://www.farnell.com/datasheets/663717.pdf"
+
+[[sources]]
+name = "TTI, Molex Micro-Fit 3.0"
+url = "https://www.ttieurope.com/content/ttieurope/en/manufacturers/molex/products/molex-micro-fit-3-0-connector-system.html"
+
+[[sources]]
+name = "TTI, Molex KK Connectors"
+url = "https://www.tti.com/content/ttiinc/en/manufacturers/molex/products/Molex-KK-Connectors.html"
+
+[[sources]]
+name = "TTI, Molex Mini-Fit Jr."
+url = "https://www.tti.com/content/ttiinc/en/manufacturers/molex/products/molex-mini-fit-jr-connectors.html"
+
+[[sources]]
+name = "Hirose, DF13 series"
+url = "https://docs.rs-online.com/8caa/0900766b815a4182.pdf"
+
+[[sources]]
+name = "Adafruit, Introducing STEMMA QT"
+url = "https://learn.adafruit.com/introducing-adafruit-stemma-qt/what-is-stemma"
+
+[[sources]]
+name = "RS PRO, 2.54 mm pin header"
+url = "https://docs.rs-online.com/1d32/A700000015729823.pdf"
+
+[[sources]]
+name = "Dronecode, Connectors workgroup (JST GH)"
+url = "https://wiki.dronecode.org/workgroup/connectors/start"
+
+[[sources]]
+name = "Intel, 4-Wire PWM Controlled Fans (KK housing)"
+url = "https://www.mikrocontroller.net/attachment/670442/4-Wire_PWM_Controlled_Fans.pdf"
+
+[[sources]]
+name = "RS, Phoenix Contact MSTB 2.5 pluggable terminal"
+url = "https://uk.rs-online.com/web/p/pluggable-terminal-blocks/8025919"

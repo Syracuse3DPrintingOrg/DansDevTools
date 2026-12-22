@@ -1,0 +1,43 @@
+title = "ATX 24 Pin"
+group = "Power"
+words = "atx 24 pin psu motherboard power supply ps_on green wire computer"
+says = "To start a supply on the bench, join 16 (green) to any ground (black)."
+view = "Looking into the board's socket, with the clip at the top; also the plug from its wire side"
+flip = "Looking into the supply's plug, with the clip at the top"
+shape = "latch"
+rows = ["24 23 22 21 20 19 18 17 16 15 14 13", "12 11 10 9 8 7 6 5 4 3 2 1"]
+notes = [
+  "5 V standby (purple) is there whenever the supply has mains, even with the outputs off.",
+  "Power good (grey) goes to 5 V when the outputs are steady.",
+  "With nothing connected some supplies shut down again. Give the 12 V or 5 V output a load.",
+]
+pins = [
+  ["1", "3.3 V", "v3", "", "orange"], ["2", "3.3 V", "v3", "", "orange"], ["3", "GND", "gnd", "", "black"], ["4", "5 V", "power", "", "red"], ["5", "GND", "gnd", "", "black"], ["6", "5 V", "power", "", "red"], ["7", "GND", "gnd", "", "black"], ["8", "Power good", "ctl", "5 V when the supply is ready", "grey"], ["9", "5 V standby", "power", "On whenever there is mains", "violet"], ["10", "12 V", "power", "", "yellow"], ["11", "12 V", "power", "", "yellow"], ["12", "3.3 V", "v3", "", "orange"],
+  ["13", "3.3 V", "v3", "Often with a second, thin brown wire: 3.3 V sense", "orange"], ["14", "\u221212 V", "power", "", "blue"], ["15", "GND", "gnd", "", "black"], ["16", "PS_ON", "ctl", "Low turns the supply on", "green"], ["17", "GND", "gnd", "", "black"], ["18", "GND", "gnd", "", "black"], ["19", "GND", "gnd", "", "black"], ["20", "Not used", "nc", "Empty on newer supplies. Was \u22125 V", "white"], ["21", "5 V", "power", "", "red"], ["22", "5 V", "power", "", "red"], ["23", "5 V", "power", "", "red"], ["24", "GND", "gnd", "", "black"],
+]
+colours = ["Wire"]
+
+[[sources]]
+name = "Intel, ATX12V Power Supply Design Guide 2.2"
+url = "https://xdevs.com/doc/xDevs.com/Neutron/pdf/ATX12V_PSDG_2_2_public_br2.pdf"
+face = "Figure 11: supply plug, contact side, clip at the right. Section 4.5.1: pins and colours"
+
+[[sources]]
+name = "Intel, Desktop Platform Form Factors Power Supply Design Guide (336521)"
+url = "https://cdrdv2-public.intel.com/336521/336521_Rev2p1a.pdf"
+face = "Figure 5-2: supply plug, contact side, clip at the right. Table 5-1: pins and colours"
+
+[[sources]]
+name = "Molex, drawing SD-5557-003, Mini-Fit Jr receptacle housing"
+url = "https://www.farnell.com/cad/2196114.pdf"
+face = "Plug housing from the wire side, with circuit numbers and the clip, and from the contact side"
+
+[[sources]]
+name = "KiCad, footprint Molex_Mini-Fit_Jr_5566-24A"
+url = "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Connector_Molex.pretty/Molex_Mini-Fit_Jr_5566-24A_2x12_P4.20mm_Vertical.kicad_mod"
+face = "Board socket from above, clip on the side of 13 to 24"
+
+[[sources]]
+name = "Wikipedia, Power supply unit (computer)"
+url = "https://en.wikipedia.org/wiki/Power_supply_unit_(computer)"
+face = "Pin table with colours, and the plug from its contact side"

@@ -1,0 +1,22 @@
+{% import "_ui.html" as ui %}
+{% if recent %}
+<div class="table-wrap">
+<table class="table">
+<thead><tr><th>When</th><th>Action</th><th>Tool</th><th>Device</th><th>Result</th><th>By</th></tr></thead>
+<tbody>
+{% for j in recent %}
+<tr>
+  <td><a href="/ddt/jobs/{{ j.id }}">{{ j.created|local }}</a></td>
+  <td>{{ ACTIONS.get(j.action, j.action) }}</td>
+  <td>{{ j.tool or "" }}</td>
+  <td>{{ j.device_name }}</td>
+  <td>{{ ui.job(j.state) }}</td>
+  <td class="hint">{{ j.by }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<div class="empty">No activity yet. Installs, starts, stops and flashes appear here.</div>
+{% endif %}

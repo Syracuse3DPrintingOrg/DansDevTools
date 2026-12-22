@@ -1,0 +1,30 @@
+title = "USB-A Socket"
+group = "USB"
+words = "usb a type-a usb 2.0 3.0 superspeed host"
+says = "1 is 5 V, 4 is ground, 2 and 3 are data. USB 3 adds 5 to 9."
+view = "Looking into the socket, with its plastic tongue at the top"
+flip = "Looking at the plug's end, with its plastic block at the bottom"
+shape = "usb-a"
+rows = ["9 8 7 6 5", "1 2 3 4"]
+shift = [0.35, 0]
+step = [0.8, 1]
+notes = ["The five USB 3 contacts are at the front of the socket's tongue. In the plug they are at the back, behind the other four.", "USB 2.0 gives 500 mA and USB 3 gives 900 mA. A charger may give more.", "USB 2 cables: red 5 V, white D\u2212, green D+, black ground."]
+pins = [
+  ["1", "VBUS", "power", "5 V", "red"], ["2", "D\u2212", "bus", "USB 2 data", "white"], ["3", "D+", "bus", "USB 2 data", "green"], ["4", "GND", "gnd", "", "black"],
+  ["5", "SSRX\u2212", "io", "USB 3 only: the host receives"], ["6", "SSRX+", "io", "USB 3 only: the host receives"], ["7", "GND", "gnd", "USB 3 only: drain"], ["8", "SSTX\u2212", "io", "USB 3 only: the host sends"], ["9", "SSTX+", "io", "USB 3 only: the host sends"],
+]
+
+[[sources]]
+name = "USB-IF, USB 2.0 specification"
+url = "https://www.usb.org/sites/default/files/usb_20_20240927.zip"
+face = "Figure 6-7, into the socket with the tongue at the top: 1 2 3 4. Figure 6-9, plug end with the block at the bottom: 4 3 2 1"
+
+[[sources]]
+name = "USB-IF, USB 3.1 Legacy Cable and Connector, revision 1.0"
+url = "https://www.usb.org/sites/default/files/USB%203.1%20Legacy%20Cable%20and%20Connector%20Revision%201.0.zip"
+face = "Table 5-2 and figure 5-5, pads from above with the front edge at the bottom: 9 8 7 6 5 behind 1 2 3 4"
+
+[[sources]]
+name = "KiCad, USB3_A_Molex_48393-001 footprint"
+url = "https://gitlab.com/kicad/libraries/kicad-footprints/-/blob/master/Connector_USB.pretty/USB3_A_Molex_48393-001.kicad_mod"
+face = "Pads from above with the opening at the bottom: 9 8 7 6 5 behind 1 2 3 4"

@@ -1,0 +1,17 @@
+name = "media"
+version = "0.3.0"
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/tools/media"
+title = "Media"
+description = "A media controller: what is playing, a volume dial to turn on the screen, and playlists to pick from, through Home Assistant"
+port = 8810
+health = "/healthz"
+health_says = "ok"
+kiosk = "/panel"
+summary = "/api/summary"
+category = "Home"
+deck = "/api/deck"
+writes = "With writes on, plays, pauses, skips, mutes and sets the volume of the player in its configuration, and starts what you pick on the Browse tab, through Home Assistant."
+secrets = ["url", "ha-token"]
+notes = "Set Home Assistant's address (url) and a long-lived token of a user that is not an administrator (ha-token), then choose the player on its Configuration page."

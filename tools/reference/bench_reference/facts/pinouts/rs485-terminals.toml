@@ -1,0 +1,46 @@
+title = "RS-485 and RS-422 Terminals"
+group = "Serial"
+words = "rs485 rs-485 rs422 rs-422 a b d+ d- data+ data- half duplex full duplex modbus terminal"
+says = "Join plus to plus and minus to minus, and the grounds. If nothing answers, swap the two wires: it does no harm."
+view = "Looking at a five way terminal, in one common order"
+flip = "From behind the terminal"
+shape = "terminal"
+rows = ["TX+ TX- RX+ RX- GND"]
+notes = [
+  "The order differs from maker to maker. Some put minus first, or the RX pair first. Go by the labels.",
+  "Makers do not agree on A and B. The standard and Modbus call the positive one B; most chips, and many adapters, call it A. Trust + and \u2212, or a meter.",
+  "With the bus idle and biased, the + line is the higher one, by 0.2 V or more.",
+  "Two wires (RS-485): join TX+ to RX+ and TX\u2212 to RX\u2212. Four wires (RS-422): the TX pair goes to the other side's RX pair.",
+  "120 \u03A9 across the pair at each end of the cable, and nowhere else.",
+]
+pins = [["TX+", "TX+", "bus", "Also D+, DATA+, Y, or T+"], ["TX-", "TX\u2212", "bus", "Also D\u2212, DATA\u2212, Z, or T\u2212"], ["RX+", "RX+", "io", "Four wire only. On a transceiver chip: A"], ["RX-", "RX\u2212", "io", "Four wire only. On a transceiver chip: B"], ["GND", "GND", "gnd", "Common. Always connect it on a long run"]]
+
+[[sources]]
+name = "Modbus-IDA, MODBUS over Serial Line V1.02"
+url = "https://cars.uchicago.edu/software/epics/Modbus_over_serial_line_V1_02.pdf"
+face = "Tables of circuit names: D1 is B, and the higher one for a 1"
+
+[[sources]]
+name = "Texas Instruments, SN65HVD147x datasheet"
+url = "https://www.ti.com/lit/ds/symlink/sn65hvd1473.pdf"
+face = "Pin table of a full duplex chip: A, B, Y and Z"
+
+[[sources]]
+name = "UTEK, UT-890A User Manual"
+url = "https://www.enika.cz/data/files/produkty/komponenty/mereni-a-regulace/UT-890A%20User%20manual.pdf"
+face = "Table of the outputs in order: T/R+, T/R\u2212, RXD+, RXD\u2212, GND, with + named A"
+
+[[sources]]
+name = "Connective Peripherals, USB to Serial Converters Manual"
+url = "https://cdn.shopify.com/s/files/1/0434/1376/6295/files/USB_to_Serial_Converters_Manual_6b7a2e72-b154-4498-9f45-b1ce2068b1db.pdf"
+face = "Terminals with minus first, and 120 ohm terminators"
+
+[[sources]]
+name = "Advantech, RS-422 and RS-485 white paper"
+url = "https://www.advantech.com/en-eu/resources/white-papers/2fde048f-f42c-439b-b0a9-485cd548f172"
+face = "In words: + is nearly always B of the standard, and swapping the wires does no harm"
+
+[[sources]]
+name = "Wikipedia, RS-485"
+url = "https://en.wikipedia.org/wiki/RS-485"
+face = "Names, idle state, 200 mV threshold and termination"

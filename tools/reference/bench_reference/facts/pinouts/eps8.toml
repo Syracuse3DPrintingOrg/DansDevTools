@@ -1,0 +1,31 @@
+title = "CPU Power (EPS 8 Pin)"
+group = "Power"
+words = "eps eps12v cpu 8 pin 4+4 atx12v p4 psu"
+says = "12 V is on the clip side, ground on the other. The opposite of a graphics card's plug."
+view = "Looking into the board's socket, with the clip at the top; also the plug from its wire side"
+flip = "Looking into the supply's plug, with the clip at the top"
+shape = "latch"
+rows = ["8 7 6 5", "4 3 2 1"]
+notes = ["The 4 pin ATX12V plug is half of it: 1 and 2 ground, 3 and 4 12 V, with 12 V on the clip side."]
+pins = [["1", "GND", "gnd", "", "black"], ["2", "GND", "gnd", "", "black"], ["3", "GND", "gnd", "", "black"], ["4", "GND", "gnd", "", "black"], ["5", "12 V", "power", "", "yellow"], ["6", "12 V", "power", "", "yellow"], ["7", "12 V", "power", "", "yellow"], ["8", "12 V", "power", "", "yellow"]]
+colours = ["Wire"]
+
+[[sources]]
+name = "SSI, EPS12V Power Supply Design Guide 2.91"
+url = "https://xdevs.com/doc/xDevs.com/Neutron/pdf/eps_designguide_2.91.pdf"
+face = "Table 8: pins and colours. The housing is Molex 39-01-2080, of the 5557 series"
+
+[[sources]]
+name = "Intel, Desktop Platform Form Factors Power Supply Design Guide (336521)"
+url = "https://cdrdv2-public.intel.com/336521/336521_Rev2p1a.pdf"
+face = "Tables 5-8 and 5-9: pins and colours. Figure 5-2: the 4 pin plug, contact side, clip at the right"
+
+[[sources]]
+name = "Molex, drawing SD-5557-003, Mini-Fit Jr receptacle housing"
+url = "https://www.farnell.com/cad/2196114.pdf"
+face = "Plug housing from the wire side, with circuit numbers and the clip, and from the contact side"
+
+[[sources]]
+name = "KiCad, footprint Molex_Mini-Fit_Jr_5566-08A"
+url = "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Connector_Molex.pretty/Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical.kicad_mod"
+face = "Board socket from above, clip on the side of 5 to 8"

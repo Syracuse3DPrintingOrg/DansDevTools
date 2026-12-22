@@ -1,0 +1,69 @@
+{# Status badges: one plain word each, colour by meaning. #}
+{% macro online(d) -%}
+{% if d.online %}<span class="badge badge-success"><span class="dot"></span>Online</span>{% else %}<span class="badge badge-danger"><span class="dot"></span>Offline</span>{% endif %}
+{%- endmacro %}
+{% macro role(d) -%}<span class="badge">{{ ROLES[d.role] }}</span>{%- endmacro %}
+{% macro job(state, id="") -%}
+{% set w = {"ok": ("success", "Done"), "failed": ("danger", "Failed"), "running": ("info", "Running"), "queued": ("", "Pending")}[state] %}
+<span class="badge{% if w[0] %} badge-{{ w[0] }}{% endif %}"{% if id %} id="{{ id }}"{% endif %}>{{ w[1] }}</span>
+{%- endmacro %}
+{% macro tool(state) -%}
+{% set w = {"running": ("success", "Running"), "partial": ("warning", "Partial"), "stopped": ("", "Stopped"),
+            "absent": ("", "Not installed"), "unknown": ("", "Not read")}.get(state, ("", state)) %}
+<span class="badge{% if w[0] %} badge-{{ w[0] }}{% endif %}">{{ w[1] }}</span>
+{%- endmacro %}
+{% macro source(state) -%}
+{% set w = {"current": ("success", "Up to date"), "outdated": ("warning", "Newer commits"),
+            "unpublished": ("warning", "Not published"), "unknown": ("danger", "Not readable"),
+            "unchecked": ("", "Not checked")}.get(state, ("", state)) %}
+<span class="badge{% if w[0] %} badge-{{ w[0] }}{% endif %}">{{ w[1] }}</span>
+{%- endmacro %}
+{% macro catalog(label) -%}
+{% if label == "built-in" %}<span class="badge badge-info">Built-in</span>{% elif label == "added here" %}<span class="badge badge-warning">Third-party</span>{% elif label %}<span class="badge">{{ label }}</span>{% endif %}
+{%- endmacro %}
+{# Where a module came from: with DDT, from a site's own catalog, or added on this console by somebody. #}
+{% macro origin(t) -%}
+{% if t.catalog == "built-in" %}<span class="badge badge-info">Built-in</span>{% elif t.catalog == "added here" %}<span class="badge badge-warning">Third-party</span>{% elif t.catalog %}<span class="badge">{{ t.catalog }}</span>{% else %}<span class="badge">Published</span>{% endif %}
+{% set at = t.homepage or (t.source or t.firmware or {}).get("git_url", "") %}{% if at.startswith("https://") %}<a href="{{ at }}" target="_blank" rel="noopener noreferrer">{{ at.split("/tree/")[0]|replace("https://", "")|truncate(48, true) }}</a>{% elif at %}<span class="mono">{{ at }}</span>{% endif %}
+{%- endmacro %}
+{% macro icon(name) -%}
+<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- if name == "pi" -%}<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h4v4H7zM15 9h2M15 13h2M7 17v2M17 17v2"/>
+{%- elif name == "chip" -%}<rect x="7" y="7" width="10" height="10" rx="1"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>
+{%- elif name == "server" -%}<rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/><path d="M7 7.5h.01M7 16.5h.01"/>
+{%- elif name == "screen" -%}<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/>
+{%- elif name == "refresh" -%}<path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/>
+{%- elif name == "search" -%}<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>
+{%- elif name == "bell" -%}<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>
+{%- elif name == "more" -%}<circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/>
+{%- elif name == "folder" -%}<path d="M3 6h6l2 2h10v11H3z"/>
+{%- elif name == "home" -%}<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>
+{%- elif name == "settings" -%}<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+{%- elif name == "sliders" -%}<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>
+{%- elif name == "play" -%}<path d="M7 4l13 8-13 8z"/>
+{%- elif name == "stop" -%}<rect x="6" y="6" width="12" height="12"/>
+{%- elif name == "file" -%}<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>
+{%- elif name == "download" -%}<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>
+{%- elif name == "power" -%}<path d="M12 3v9"/><path d="M6.5 6.500a8 8 0 1 0 11 0"/>
+{%- elif name == "expand" -%}<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>
+{%- elif name == "plug" -%}<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/>
+{%- elif name == "info" -%}<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>
+{%- elif name == "alert" -%}<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>
+{%- elif name == "star" -%}<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.700l5.9-.8z"/>
+{%- elif name == "clock" -%}<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>
+{%- elif name == "toolbox" -%}<rect x="3" y="9" width="18" height="11" rx="1"/><path d="M9 9V6h6v3M3 14h18M10 14v2h4v-2"/>
+{%- elif name == "keys" -%}<rect x="3" y="6" width="18" height="12" rx="1"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/>
+{%- elif name == "grid" -%}<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>
+{%- elif name == "network" -%}<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>
+{%- elif name == "back" -%}<path d="M15 18l-6-6 6-6"/>
+{%- elif name == "up" -%}<path d="M6 15l6-6 6 6"/>
+{%- elif name == "link" -%}<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>
+{%- elif name == "eye" -%}<path d="M2 12c3-5 6.5-7 10-7s7 2 10 7c-3 5-6.5 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}
+{% macro logo(t, cls="logo") -%}<img class="{{ cls }}" src="/ddt/tools/{{ t.name }}/icon.svg" alt="" loading="lazy">{%- endmacro %}
+{# A tool's state on a device in one word, health included. #}
+{% macro health(i) -%}
+{% if i.state in ("running", "partial") and i.health and not i.health.ok %}<span class="badge badge-danger">Failing</span>{% elif i.state == "running" and i.health %}<span class="badge badge-success">Healthy</span>{% else %}{{ tool(i.state) }}{% endif %}
+{%- endmacro %}

@@ -1,0 +1,27 @@
+[project]
+name = "scope"
+version = "0.1.1"
+description = "An oscilloscope for a device's screen: Hantek 6022BE and its relatives over USB, Rigol and Siglent bench scopes over the network"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.168",
+    "uvicorn>=0.57",
+    "numpy>=2.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2",
+    "httpx2>=2.18",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["oscilloscope", "benchkit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

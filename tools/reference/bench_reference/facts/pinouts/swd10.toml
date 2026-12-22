@@ -1,0 +1,26 @@
+title = "SWD 10 Pin (Cortex Debug)"
+group = "Debug"
+words = "swd cortex debug jtag arm 10 pin 1.27 stm32 j-link st-link"
+says = "2 is SWDIO, 4 is SWCLK, 1 is the target's supply, 10 is reset."
+view = "Looking down on the board's header"
+flip = "Looking into the cable's plug"
+shape = "shroud"
+rows = ["2 4 6 8 10", "1 3 5 7 9"]
+pitch = 1.27
+notes = ["1.27 mm between pins, two rows.", "Pin 1 is an input to the probe: it measures the target's voltage and does not supply it.", "Four wires are enough: SWDIO, SWCLK, GND and VTref."]
+pins = [["1", "VTref", "v3", "The target's supply, measured"], ["2", "SWDIO", "bus", "JTAG TMS"], ["3", "GND", "gnd", ""], ["4", "SWCLK", "bus", "JTAG TCK"], ["5", "GND", "gnd", ""], ["6", "SWO", "io", "Trace out, JTAG TDO"], ["7", "Key", "nc", "The pin is often left out"], ["8", "TDI", "io", "JTAG only"], ["9", "GND detect", "gnd", ""], ["10", "nRESET", "ctl", "Low resets the target"]]
+
+[[sources]]
+name = "Arm, Cortex-M debug connectors"
+url = "https://documentation-service.arm.com/static/5fce6c49e167456a35b36af1"
+face = "Header from above, 1 3 5 7 9 in the column with the notch, pin 7 missing"
+
+[[sources]]
+name = "KiCad, Conn_ARM_JTAG_SWD_10 symbol"
+url = "https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/6.0.0/Connector.kicad_sym"
+face = "Pin numbers and names, no picture"
+
+[[sources]]
+name = "SEGGER, J-Link interface description"
+url = "https://www.segger.com/products/debug-probes/j-link/technology/interface-description/"
+face = "Text on VTref as an input"

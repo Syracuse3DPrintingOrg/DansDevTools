@@ -1,0 +1,166 @@
+/* Inspection Camera: layout only. Colours, type and controls come from the touch kit. */
+
+/* The picture on the left, what goes with it on the right */
+.dt-page.cam-page { padding: 0; }
+.cam-page { display: grid; grid-template-columns: minmax(0, 1fr) 20em; grid-template-rows: minmax(0, 1fr); gap: 0; min-height: 0; }
+.dt-layer-body.cam-page { padding: 0; grid-auto-rows: auto; }
+.cam-left { position: relative; min-width: 0; min-height: 0; overflow: hidden; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); background: #000; }
+.cam-left.cam-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px; }
+.cam-rail { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: var(--dt-gap); padding: var(--dt-gap); border-left: 1px solid var(--dt-edge); overflow: hidden; }
+.cam-rail > * { flex: none; }
+.cam-rail > .cam-work, .cam-rail > .cam-card { flex: 1 1 auto; min-height: 0; }
+.cam-rail [hidden] { display: none; }
+.cam-work { display: flex; flex-direction: column; gap: var(--dt-gap); min-height: 0; }
+.cam-work > *, .cam-card > * { flex: none; }
+.cam-foot { margin-top: auto; flex-wrap: nowrap; }
+.cam-foot > .dt-btn { padding: 0 0.43em; min-width: 0; }
+
+/* The view: black behind a picture, whatever the theme, as on any microscope's screen */
+.cam-view { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #000; }
+.cam-view.cam-off { visibility: hidden; }
+.cam-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.cam-pic, .cam-peak, .cam-ref, .cam-ghost { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: block; max-width: none; }
+.cam-ref[hidden], .cam-ghost[hidden], .cam-peak[hidden] { display: none; }
+.cam-ghost { opacity: 0.5; }
+.cam-crisp { image-rendering: pixelated; }
+.cam-peak, .cam-over { pointer-events: none; }
+.cam-over { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cam-touch { position: absolute; inset: 0; z-index: 1; }
+.cam-aims .cam-touch { cursor: crosshair; }
+.cam-loupe { position: absolute; left: 0; top: 0; width: 11em; height: 11em; border: 2px solid var(--info); border-radius: var(--radius); box-shadow: 0 0 0 2px #000; pointer-events: none; z-index: 4; }
+.cam-loupe[hidden], .cam-says[hidden], .cam-note[hidden] { display: none; }
+.cam-chips { position: absolute; left: 0.57em; bottom: 0.57em; z-index: 3; display: flex; align-items: center; gap: 0.43em; }
+.cam-chips .dt-btn { opacity: 0.88; }
+.cam-view:has(> .cam-note:not([hidden])) > .cam-chips { display: none; }
+.cam-zoom { padding: 0.29em 0.57em; min-width: 3.4em; text-align: center; border-radius: var(--radius-ctl); background: rgb(0 0 0 / 0.6); color: #fff; font-weight: 650; }
+.cam-says { position: absolute; top: 0.57em; left: 0.57em; z-index: 3; padding: 0.29em 0.86em; border-radius: var(--radius-ctl); background: rgb(0 0 0 / 0.66); color: #fff; font-weight: 700; border-left: 0.29em solid var(--info); }
+.cam-tag { left: auto; right: 0.57em; border-left-color: var(--warning); }
+.cam-note { position: absolute; inset: 0; z-index: 2; display: flex; background: color-mix(in oklab, var(--background) 92%, transparent); }
+.cam-out { display: none; position: absolute; top: 0.57em; right: 0.57em; z-index: 5; opacity: 0.8; }
+
+/* Full screen: the picture and one way out */
+.cam-full > :is(.dt-appbar, .dt-fnbar, .dt-sysbar) { display: none; }
+.dt.cam-full { grid-template-rows: minmax(0, 1fr); }
+.cam-full .cam-rail { display: none; }
+.cam-full .cam-page { grid-template-columns: minmax(0, 1fr); }
+.cam-full .cam-out { display: inline-flex; }
+
+/* The right side's pieces */
+.cam-rail .dt-panel-body { overflow: hidden; }
+.cam-mini { min-height: 2em; padding: 0 0.57em; font-size: 0.86em; position: relative; }
+.cam-mini::after { content: ""; position: absolute; inset: -0.6em -0.3em; }
+.cam-focus { display: flex; flex-direction: column; gap: 0.57em; }
+.cam-focus-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.57em; min-height: 1.6em; }
+.cam-focus-top b { font-size: 1.14em; line-height: 1.25; }
+.cam-focus-top span { color: var(--muted-foreground); white-space: nowrap; }
+.cam-focus.dt-ok b, .cam-focus.dt-warn b { color: var(--dt-tone); }
+.cam-meter { height: 1.14em; border-radius: var(--radius-chip); background: var(--muted); overflow: hidden; }
+.cam-meter > i { display: block; height: 100%; width: 0; background: var(--dt-tone); }
+.cam-big { min-height: 4.6em; font-size: 1.14em; }
+.cam-rec { display: flex; flex-direction: column; }
+.cam-rec b { font-size: 1.71em; line-height: 1.2; }
+.cam-rec span { color: var(--muted-foreground); }
+.cam-last { display: flex; align-items: center; gap: 0.71em; width: 100%; min-height: var(--dt-hit); padding: 0.29em; border: 1px solid var(--dt-edge); border-radius: var(--radius-ctl); background: var(--dt-raise); text-align: left; cursor: pointer; }
+.cam-last img { width: 5.4em; height: 3.2em; object-fit: cover; border-radius: calc(var(--radius-ctl) - 1px); background: #000; flex: none; }
+.cam-last > span { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.cam-last b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 650; }
+.cam-last small { color: var(--muted-foreground); }
+.cam-last > svg { width: 1.3em; height: 1.3em; margin-right: 0.43em; }
+
+/* Measure */
+.cam-reading .dt-panel-body { gap: 0.14em; padding: 0.57em 0.86em; }
+.cam-reading .dt-panel-head { display: none; }
+.cam-give { color: var(--muted-foreground); min-height: 1.4em; }
+.cam-warn { border-left: 0.29em solid var(--warning); padding: 0.43em 0.71em; background: color-mix(in oklab, var(--warning) 12%, transparent); border-radius: var(--radius-ctl); }
+.cam-scale { justify-content: flex-start; width: 100%; }
+.cam-scale > span { overflow: hidden; text-overflow: ellipsis; }
+.cam-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.43em; }
+.cam-kinds .dt-btn { padding: 0 0.29em; }
+.cam-hint { margin: 0; min-height: 2.6em; font-weight: 600; }
+.cam-marks { flex: 1 1 auto !important; min-height: 0; display: flex; flex-direction: column; }
+.cam-fine { display: flex; flex-direction: column; gap: 0.43em; }
+.cam-fine-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.43em; }
+.cam-pad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.43em; }
+.cam-work.dt-scroll > .cam-marks { min-height: 8em; }
+
+/* Compare */
+.cam-work > .dt-seg > .dt-btn { flex: 1 1 auto; padding: 0 0.43em; min-width: 0; }
+.cam-pane { position: relative; overflow: hidden; background: #000; min-width: 0; }
+.cam-pane[hidden] { display: none; }
+.cam-pane::after { content: "Reference"; position: absolute; top: 0.57em; left: 0.57em; padding: 0.29em 0.86em; border-radius: var(--radius-ctl); background: rgb(0 0 0 / 0.66); color: #fff; font-weight: 700; border-left: 0.29em solid var(--warning); pointer-events: none; }
+.cam-none { flex: 1 1 auto !important; display: flex; min-height: 0; }
+.cam-none .dt-btn { min-width: 0; width: 100%; }
+.cam-hero .dt-panel-body { gap: 0.14em; padding: 0.71em 0.86em; border-left: 0.29em solid var(--dt-tone); }
+.cam-hero b { font-size: 1.43em; line-height: 1.2; }
+.cam-hero .dt-panel-body > span { color: var(--muted-foreground); }
+
+/* The picture controls, in the place of the right side */
+.cam-drawer { position: absolute; inset: var(--dt-gap); z-index: 6; }
+.cam-rail .cam-drawer .dt-panel-body { overflow: hidden auto; gap: 0.29em; }
+.cam-drawer .dt-seg > .dt-btn { padding: 0 0.29em; font-size: 0.93em; }
+.cam-ctl { display: flex; align-items: center; justify-content: space-between; gap: 0.57em; min-height: 3em; }
+.cam-ctl.cam-wide { flex-direction: column; align-items: stretch; gap: 0.21em; }
+.cam-ctl b { font-weight: 600; }
+.cam-held { opacity: 0.6; }
+
+/* Read */
+.cam-card { display: flex; flex-direction: column; gap: var(--dt-gap); }
+.cam-lead { display: flex; flex-direction: column; gap: 0.21em; }
+.cam-lead b { font-size: 1.21em; line-height: 1.25; overflow-wrap: anywhere; }
+.cam-lead small, .cam-lead span { color: var(--muted-foreground); line-height: 1.4; }
+.cam-lead b.cam-part { font-size: 1.71em; }
+.cam-lead b.cam-verdict { font-size: 2.6em; color: var(--dt-tone); }
+.cam-pre { white-space: pre-wrap; }
+.cam-url { margin: 0; overflow-wrap: anywhere; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.93em; -webkit-user-select: text; user-select: text; }
+.cam-facts { display: grid; grid-template-columns: minmax(5em, max-content) minmax(0, 1fr); margin: 0; }
+.cam-facts dt, .cam-facts dd { margin: 0; padding: 0.36em 0; border-bottom: 1px solid var(--border); }
+.cam-facts dt { color: var(--muted-foreground); padding-right: 1em; }
+.cam-facts dd { overflow-wrap: anywhere; font-weight: 600; -webkit-user-select: text; user-select: text; }
+.cam-facts dd small { display: block; font-weight: 400; color: var(--muted-foreground); }
+.cam-qr { display: grid; grid-template-columns: 17em minmax(0, 1fr); gap: 1.4em; align-items: center; }
+.cam-qr img { width: 100%; background: #fff; border-radius: var(--radius-ctl); }
+
+/* Pictures */
+.dt-page.cam-shelf { grid-template-rows: auto minmax(0, 1fr) auto; }
+.cam-head { display: flex; align-items: center; gap: var(--dt-gap); min-height: var(--dt-hit); }
+.cam-head > .cam-lead { flex: 1 1 auto; }
+.cam-head > .dt-search { width: 15em; }
+.cam-head > .dt-seg > .dt-btn { flex: 1 0 auto; }
+.cam-head > [hidden], .cam-choose[hidden], .cam-shelf > [hidden] { display: none; }
+.cam-shelf > .cam-holder:nth-child(2) { grid-row: 2; }
+.cam-holder { min-height: 0; display: flex; flex-direction: column; }
+.cam-choose { align-items: center; padding-top: 0.29em; }
+.cam-tiles { display: grid; gap: var(--dt-gap); padding-bottom: var(--dt-gap); }
+.cam-tile { min-width: 0; display: flex; flex-direction: column; gap: 0.07em; padding: 0.29em 0.29em 0.43em; border: 1px solid var(--dt-edge); border-radius: var(--radius); background: var(--dt-raise); text-align: left; cursor: pointer; }
+.cam-tile[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); }
+.cam-tile b, .cam-tile small { padding: 0 0.29em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cam-tile b { font-weight: 650; margin-top: 0.29em; }
+.cam-tile small { color: var(--muted-foreground); }
+.cam-shot { position: relative; display: block; aspect-ratio: 16 / 10; background: #000; border-radius: var(--radius-ctl); overflow: hidden; }
+.cam-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cam-shot i { position: absolute; left: 0.29em; bottom: 0.29em; display: inline-flex; align-items: center; gap: 0.29em; padding: 0.14em 0.5em; border-radius: var(--radius-ctl); background: rgb(0 0 0 / 0.72); color: #fff; font-style: normal; font-weight: 650; font-size: 0.86em; }
+.cam-shot i.dt-ok, .cam-shot i.dt-bad { background: var(--dt-tone); color: var(--primary-foreground); }
+.cam-shot i svg { width: 1.14em; height: 1.14em; }
+.cam-tiny { flex: none; width: 5em; height: 3em; background: #000; border-radius: var(--radius-ctl); overflow: hidden; }
+.cam-tiny img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cam-tags { display: flex; flex-wrap: wrap; gap: 0.43em; }
+.dt-layer-body.cam-clip { grid-template-rows: minmax(0, 1fr) auto; grid-auto-rows: auto; }
+.cam-film-box { min-height: 0; display: flex; align-items: center; justify-content: center; background: #000; border-radius: var(--radius); overflow: hidden; }
+.cam-film { max-width: 100%; max-height: 100%; }
+.cam-film-bar { display: grid; grid-template-columns: 7em minmax(0, 1fr) auto; gap: var(--dt-gap); }
+
+/* Inspections */
+.cam-wide-hero { flex-direction: row; }
+.cam-wide-hero .dt-panel-body { justify-content: center; min-height: 6em; }
+.cam-heroside { flex: none; display: flex; flex-direction: column; gap: var(--dt-gap); width: 14em; padding: 0.57em; }
+.cam-judge .dt-btn { min-height: 5em; font-size: 1.21em; }
+.cam-wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15em, 1fr)); gap: var(--dt-gap); padding: var(--dt-gap); align-content: start; background: var(--background); }
+.cam-wall[hidden] { display: none; }
+.cam-places { display: flex; flex-direction: column; }
+.cam-place { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-bottom: 1px solid var(--border); }
+.cam-place > .dt-item { border-bottom: 0; }
+
+/* At a desk (benchkit/touch/desk.css). */
+@media (max-width: 800px) {
+  .dt-desk .cam-left { aspect-ratio: 4 / 3; }
+}

@@ -1,0 +1,147 @@
+# Riden RD6018 bench DC supply (0 to 60 V, 0 to 18 A), Modbus RTU over its USB port or TTL header.
+#
+# NOT VERIFIED ON HARDWARE. Riden publishes no register map. Everything here
+# comes from public community documentation of the RD60xx series (the register
+# tables used by the open-source RD60xx Python libraries and Home Assistant
+# integrations), and from BodgeHub's RD6006 profile (MIT), which has the same
+# caution. Check the scales against a real unit, with the output disconnected,
+# before trusting a setpoint.
+
+format = "ddt-register-map/1"
+id = "riden-rd6018"
+title = "Riden RD6018 supply"
+manufacturer = "Riden"
+model = "RD6018"
+kind = "supply"
+transport = "rtu"
+verified_on_hardware = false
+sources = [
+  "Community RD60xx register tables (no vendor document); not checked against a device",
+  "BodgeHub bodgehub-modbus riden-rd6006 profile (MIT), for the layout and the safety posture",
+]
+notes = """
+The RD6018 counts current in 10 mA steps, not the RD6006's 1 mA. The model ID range and the exclusion of 60185 are a guess by analogy with the RD6006P; unverified.
+The model register is checked before anything is written: a wrong scale would
+turn 5 V into 50 V. Setpoints are holding registers 8 and 9, the output switch
+register 18 (1 on, 0 off). 32-bit values are documented high word first, which
+is unverified. The factory baud rate is 115200 per community documents.
+"""
+word_order = "big"
+
+[defaults]
+unit = 1
+baudrate = 115200
+parity = "N"
+bytesize = 8
+stopbits = 1
+
+[registers.model_id]
+address = 0
+measure = "other"
+description = "Model ID: the model number times ten plus a revision digit"
+
+[registers.serial]
+address = 1
+type = "u32"
+measure = "other"
+description = "Serial number (word order unverified)"
+
+[registers.firmware]
+address = 3
+scale = 0.01
+measure = "other"
+description = "Firmware version (128 reads as 1.28; unverified)"
+
+[registers.temperature]
+address = 5
+unit = "C"
+measure = "temperature"
+description = "Internal temperature in whole degrees; register 4 holds its sign (unverified)"
+
+[registers.voltage_set]
+address = 8
+scale = 0.01
+unit = "V"
+measure = "setpoint"
+access = "rw"
+min = 0.0
+max = 60.0
+description = "Output voltage setpoint"
+
+[registers.current_set]
+address = 9
+scale = 0.01
+unit = "A"
+measure = "setpoint"
+access = "rw"
+min = 0.0
+max = 18.0
+description = "Current limit setpoint"
+
+[registers.voltage]
+address = 10
+scale = 0.01
+unit = "V"
+measure = "voltage"
+description = "Measured output voltage"
+
+[registers.current]
+address = 11
+scale = 0.01
+unit = "A"
+measure = "current"
+description = "Measured output current"
+
+[registers.power]
+address = 12
+type = "u32"
+scale = 0.01
+unit = "W"
+measure = "power"
+description = "Measured output power (high word first; unverified)"
+
+[registers.input_voltage]
+address = 14
+scale = 0.01
+unit = "V"
+measure = "voltage"
+description = "Input (supply) voltage"
+
+[registers.protection]
+address = 16
+measure = "state"
+enum = { 0 = "None", 1 = "Over-voltage", 2 = "Over-current" }
+faults = { 1 = "Over-voltage protection tripped", 2 = "Over-current protection tripped" }
+description = "Protection state (unverified)"
+
+[registers.regulation]
+address = 17
+measure = "state"
+enum = { 0 = "Constant voltage", 1 = "Constant current" }
+description = "Regulation mode (unverified)"
+
+[registers.output_enable]
+address = 18
+measure = "state"
+access = "rw"
+min = 0
+max = 1
+enum = { 0 = "Off", 1 = "On" }
+description = "Output switch: 1 on, 0 off"
+
+[identify]
+register = "model_id"
+min = 60180
+max = 60189
+exclude = [60185]
+note = "The exact model IDs are unverified. The P models use finer scaling and are refused."
+
+[supply]
+voltage_set = "voltage_set"
+current_set = "current_set"
+output_enable = "output_enable"
+output_on = 1
+output_off = 0
+voltage_out = "voltage"
+current_out = "current"
+power_out = "power"

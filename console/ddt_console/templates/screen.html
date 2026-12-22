@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" {{ uibroker_attrs | safe }}>
+<head>
+{% include "_head.html" %}
+<link rel="icon" href="/ddt/static/favicon.ico" sizes="32x32">
+<link rel="icon" href="/ddt/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ddt/static/apple-touch-icon.png">
+<title>Screen of {{ d.name }} · DDT</title>
+</head>
+<body class="viewer screen-viewer{% if embed %} screen-embed{% endif %}" data-device="{{ d.slug }}">
+<header class="app-header view-bar">
+  {% if not embed %}<a href="/ddt/devices/{{ d.slug }}">Back to {{ d.name }}</a>
+  <strong>Screen</strong>{% endif %}
+  <span id="status" class="badge" role="status">Connecting</span>
+  <span class="spacer"></span>
+  <div class="seg" role="group" aria-label="Control">
+    <button type="button" id="view-only" aria-pressed="true">View Only</button>
+    <button type="button" id="drive" aria-pressed="false">Drive</button>
+  </div>
+  <button class="btn btn-sm" id="reconnect" type="button">Reconnect</button>
+  <button class="btn btn-sm" id="fs" type="button">Full Screen</button>
+</header>
+<main class="screen-stage">
+  <div id="screen" aria-label="{{ d.name }}'s screen"></div>
+  <p id="note" class="hint screen-note">The picture is the device's own screen, live. Drive sends your clicks and typing to it as touches and keys.</p>
+</main>
+<script type="module" src="/ddt/static/screen.js?v={{ asset_version }}"></script>
+</body>
+</html>

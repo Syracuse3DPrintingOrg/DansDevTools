@@ -1,0 +1,29 @@
+[Unit]
+Description=Power monitor (DDT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ddt-power-monitor
+# The I2C buses (INA2xx, ADS1115) and the serial ports (Modbus, VE.Direct, SCPI).
+SupplementaryGroups=i2c dialout
+WorkingDirectory=/opt/ddt/power-monitor
+Environment=POWER_STATE_DIR=/var/lib/power-monitor
+EnvironmentFile=-/etc/ddt/power-monitor.env
+ExecStart=/opt/ddt/power-monitor/.venv/bin/python -m power_monitor --host 0.0.0.0 --port 8740
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# No PrivateDevices: the tool opens /dev/i2c-*, serial ports, and the /dev/hidraw* nodes that
+# deploy/power-monitor.rules gives to its own group.
+StateDirectory=power-monitor
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=384M
+
+[Install]
+WantedBy=multi-user.target

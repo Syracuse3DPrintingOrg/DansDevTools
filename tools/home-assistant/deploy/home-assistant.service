@@ -1,0 +1,23 @@
+[Unit]
+Description=Home Assistant on this device's screen (DDT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ddt-home-assistant
+WorkingDirectory=/opt/ddt/home-assistant
+ExecStart=/opt/ddt/home-assistant/.venv/bin/python -m sitepanel --tool home-assistant --title "Home Assistant" --port 8792
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target

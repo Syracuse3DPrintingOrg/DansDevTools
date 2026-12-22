@@ -1,0 +1,103 @@
+# Victron GX device (Cerbo GX, Venus GX, Color Control), Modbus TCP, the system service.
+#
+# NOT VERIFIED ON HARDWARE. From Victron's "CCGX-Modbus-TCP-register-list"
+# spreadsheet (the com.victronenergy.system rows), which is published with
+# each Venus OS release.
+
+format = "ddt-register-map/1"
+id = "victron-gx-system"
+title = "Victron GX system values (Modbus TCP, unit 100)"
+manufacturer = "Victron Energy"
+model = "GX devices"
+kind = "inverter"
+transport = "tcp"
+verified_on_hardware = false
+sources = ["Victron CCGX Modbus TCP register list, com.victronenergy.system (unit 100)"]
+notes = """
+Turn Modbus TCP on in the GX menu (Settings, Services, Modbus TCP) first. The
+system values are on unit 100; each other device on the GX has its own unit
+number, listed on the same menu page. Victron writes its scale factor as the
+number to divide by: 10 there is 0.1 here. Registers for parts a system does
+not have read as 0 or as an error (exception 2). Holding registers only.
+Nothing on a GX device is written by this tool.
+"""
+word_order = "big"
+
+[defaults]
+unit = 100
+port = 502
+
+[registers.ac_consumption_l1]
+address = 817
+unit = "W"
+measure = "power"
+
+[registers.ac_consumption_l2]
+address = 818
+unit = "W"
+measure = "power"
+
+[registers.ac_consumption_l3]
+address = 819
+unit = "W"
+measure = "power"
+
+[registers.grid_l1]
+address = 820
+type = "s16"
+unit = "W"
+measure = "power"
+
+[registers.grid_l2]
+address = 821
+type = "s16"
+unit = "W"
+measure = "power"
+
+[registers.grid_l3]
+address = 822
+type = "s16"
+unit = "W"
+measure = "power"
+
+[registers.battery_voltage]
+address = 840
+scale = 0.1
+unit = "V"
+measure = "voltage"
+
+[registers.battery_current]
+address = 841
+type = "s16"
+scale = 0.1
+unit = "A"
+measure = "current"
+
+[registers.battery_power]
+address = 842
+type = "s16"
+unit = "W"
+measure = "power"
+
+[registers.soc]
+address = 843
+unit = "%"
+measure = "soc"
+alarm_below = 20
+
+[registers.battery_state]
+address = 844
+measure = "state"
+enum = { 0 = "Idle", 1 = "Charging", 2 = "Discharging" }
+
+[registers.pv_dc_power]
+address = 850
+unit = "W"
+measure = "power"
+
+[registers.pv_dc_current]
+address = 851
+type = "s16"
+scale = 0.1
+unit = "A"
+measure = "current"

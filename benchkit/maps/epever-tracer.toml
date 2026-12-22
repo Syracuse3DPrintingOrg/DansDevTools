@@ -1,0 +1,156 @@
+# EPEver (EPSolar) Tracer A/BN and Triron MPPT charge controllers, Modbus RTU.
+#
+# NOT VERIFIED ON HARDWARE. From EPSolar's "Controller MODBUS Protocol" V2.5
+# (the document for the Tracer series), as used by the community epevermodbus
+# and Home Assistant integrations.
+
+format = "ddt-register-map/1"
+id = "epever-tracer"
+title = "EPEver Tracer charge controller"
+manufacturer = "EPEver"
+model = "Tracer AN/BN, Triron"
+kind = "charge-controller"
+transport = "rtu"
+verified_on_hardware = false
+sources = [
+  "EPSolar Controller MODBUS Protocol V2.5 (Tracer series)",
+  "Community epevermodbus Python library (same input registers)",
+]
+notes = """
+Reached through the RJ45 port with EPEver's CC-USB-RS485 cable, 115200 baud 8N1,
+address 1. 32-bit values are low word first (the L register before the H).
+Status words: battery status (0x3200) bits 3 to 0 are a code (1 over-voltage,
+2 under-voltage, 3 low-voltage disconnect, 4 fault), bits 7 to 4 a temperature
+code (1 too hot, 2 too cold). In the charging status (0x3201) bits 15 and 14
+are the input voltage (01 no input, which is normal at night; 10 too high;
+11 input voltage error), and bits 3 and 2 the charging stage. Raw values that
+combine a code with other bits show as the fault bits only.
+Nothing in a charge controller is written by this tool.
+"""
+word_order = "little"
+
+[defaults]
+unit = 1
+baudrate = 115200
+parity = "N"
+bytesize = 8
+stopbits = 1
+
+[registers.pv_voltage]
+address = 0x3100
+table = "input"
+scale = 0.01
+unit = "V"
+measure = "voltage"
+
+[registers.pv_current]
+address = 0x3101
+table = "input"
+scale = 0.01
+unit = "A"
+measure = "current"
+
+[registers.pv_power]
+address = 0x3102
+table = "input"
+type = "u32"
+scale = 0.01
+unit = "W"
+measure = "power"
+
+[registers.battery_voltage]
+address = 0x3104
+table = "input"
+scale = 0.01
+unit = "V"
+measure = "voltage"
+
+[registers.charge_current]
+address = 0x3105
+table = "input"
+scale = 0.01
+unit = "A"
+measure = "current"
+
+[registers.charge_power]
+address = 0x3106
+table = "input"
+type = "u32"
+scale = 0.01
+unit = "W"
+measure = "power"
+
+[registers.load_voltage]
+address = 0x310C
+table = "input"
+scale = 0.01
+unit = "V"
+measure = "voltage"
+
+[registers.load_current]
+address = 0x310D
+table = "input"
+scale = 0.01
+unit = "A"
+measure = "current"
+
+[registers.load_power]
+address = 0x310E
+table = "input"
+type = "u32"
+scale = 0.01
+unit = "W"
+measure = "power"
+
+[registers.battery_temperature]
+address = 0x3110
+table = "input"
+type = "s16"
+scale = 0.01
+unit = "C"
+measure = "temperature"
+
+[registers.controller_temperature]
+address = 0x3111
+table = "input"
+type = "s16"
+scale = 0.01
+unit = "C"
+measure = "temperature"
+
+[registers.soc]
+address = 0x311A
+table = "input"
+unit = "%"
+measure = "soc"
+alarm_below = 20
+
+[registers.battery_status]
+address = 0x3200
+table = "input"
+measure = "state"
+enum = { 0 = "Normal", 1 = "Over-voltage", 2 = "Under-voltage", 3 = "Low-voltage disconnect", 4 = "Fault" }
+faults = { 1 = "Battery over-voltage", 2 = "Battery under-voltage", 3 = "Battery low-voltage disconnect", 4 = "Battery fault" }
+fault_bits = { 4 = "Battery over temperature", 5 = "Battery low temperature", 8 = "Battery internal resistance abnormal", 15 = "Wrong identification for the rated voltage" }
+
+[registers.charging_status]
+address = 0x3201
+table = "input"
+measure = "state"
+fault_bits = { 1 = "Charging fault", 4 = "PV input short", 7 = "Load MOSFET short", 8 = "Load short", 9 = "Load over current", 10 = "Input over current", 11 = "Anti-reverse MOSFET short", 12 = "Charging or anti-reverse MOSFET short", 13 = "Charging MOSFET short", 15 = "Input voltage too high or input voltage error" }
+
+[registers.energy_today]
+address = 0x330C
+table = "input"
+type = "u32"
+scale = 0.01
+unit = "kWh"
+measure = "energy"
+
+[registers.energy_total]
+address = 0x3312
+table = "input"
+type = "u32"
+scale = 0.01
+unit = "kWh"
+measure = "energy"

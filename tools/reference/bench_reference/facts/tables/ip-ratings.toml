@@ -1,0 +1,13 @@
+title = "IP Ratings"
+group = "Connectors"
+words = "ip rating ingress protection ip65 ip66 ip67 ip68 ip69k ip20 ip54 waterproof dust nema"
+says = "First digit: dust. Second: water. IP67 is dust tight and survives a dip; it does not promise to survive a jet."
+columns = ["Digit", "First: solids", "Second: water"]
+notes = ["Water digits 7 and 8 do not include 5 and 6. Gear made for both says IP66/IP67.", "From IEC 60529. An X stands for not tested."]
+rows = [
+  ["0", "No protection", "No protection"], ["1", "Over 50 mm: the back of a hand", "Dripping straight down"], ["2", "Over 12.5 mm: a finger", "Dripping, tilted 15\u00b0"], ["3", "Over 2.5 mm: a tool", "Spray, up to 60\u00b0 from above"], ["4", "Over 1 mm: a wire", "Splashes from any side"], ["5", "Dust gets in, and does no harm", "Water jets, 6.3 mm nozzle"], ["6", "Dust tight", "Strong jets, 12.5 mm nozzle"], ["7", "", "Under water, 1 m for 30 minutes"], ["8", "", "Under water for longer or deeper, as the maker says"], ["9", "", "Hot, close, high pressure jets"],
+]
+
+[[sources]]
+name = "Wikipedia, IP code (IEC 60529)"
+url = "https://en.wikipedia.org/wiki/IP_code"

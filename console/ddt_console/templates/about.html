@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% set nav = "about" %}
+{% block title %}About{% endblock %}
+{% block body %}
+<div class="page-header"><div><h1>Dan's Dev Tools</h1><p class="hint">Version {{ version }}{% if commit != "unknown" %}, commit <span class="mono">{{ commit }}</span>{% endif %}. MIT License.</p></div></div>
+<div class="stack">
+<section class="card prose"><div class="card-header"><h2>Notice</h2></div>{% include "_notice.html" %}</section>
+<section>
+<h2 class="label">Modules</h2>
+<div class="table-wrap"><table class="table">
+<thead><tr><th>Module</th><th>Version</th><th>Source</th><th>Author</th><th>Licence</th></tr></thead>
+<tbody>{% for m in modules %}{% set t = m.tool %}<tr><td><a href="/ddt/tools/{{ t.name }}">{{ t.title }}</a></td><td class="mono">{{ t.version or "Not stated" }}</td><td>{{ ui.origin(t) }}</td><td>{{ t.author or "Not stated" }}</td><td>{{ t.license or "Not stated" }}</td></tr>{% else %}<tr><td colspan="5" class="hint">None</td></tr>{% endfor %}</tbody>
+</table></div>
+</section>
+{% for g in credits %}
+<section>
+<h2 class="label">{{ g.title }}</h2>
+<div class="table-wrap"><table class="table">
+<thead><tr><th>Project</th><th>Licence</th><th>What for</th></tr></thead>
+<tbody>{% for p in g.rows %}<tr><td>{% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener noreferrer">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</td><td>{{ p.license }}</td><td>{{ p["for"] }}</td></tr>{% endfor %}</tbody>
+</table></div>
+</section>
+{% endfor %}
+<p class="hint">THIRD_PARTY.md, in DDT's own folder, also lists every Python package. The licence texts are in licenses/.</p>
+</div>
+{% endblock %}

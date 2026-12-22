@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Notice{% endblock %}
+{% block body %}
+<div class="page-header"><div><h1>Notice</h1><p class="hint">Dan's Dev Tools, for hobby use only.</p></div></div>
+<section class="card prose">
+  {% include "_notice.html" %}
+  {% if asked %}<form method="post" action="/ddt/notice" class="form-actions"><button class="btn btn-primary">I Understand and Accept</button></form>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+title = "Arduino Uno R3"
+group = "Boards"
+words = "arduino uno atmega328 avr"
+says = "5 V logic. At most 20 mA from a pin, and 200 mA through the whole chip."
+view = "From above, with the USB socket at the top"
+flip = "From underneath the board"
+shape = "board"
+usb = "top"
+columns = ["- - - - NC IOREF RESET 3V3 5V GND1 GND2 VIN - A0 A1 A2 A3 A4 A5", "SCL SDA AREF GND3 13 12 11 10 9 8 - 7 6 5 4 3 2 1 0"]
+notes = [
+  "A ~ on the board marks the PWM pins: 3, 5, 6, 9, 10 and 11.",
+  "SDA and SCL are the same wires as A4 and A5.",
+  "Pins 0 and 1 are shared with USB. Take wires off them to upload a sketch.",
+]
+pins = [
+  ["NC", "Not used", "nc", ""], ["IOREF", "IOREF", "power", "Tells a shield the logic level: 5 V"], ["RESET", "RESET", "ctl", "Low restarts the board"], ["3V3", "3.3 V", "v3", "Supply out, 50 mA"],
+  ["5V", "5 V", "power", "Supply out"], ["GND1", "GND", "gnd", ""], ["GND2", "GND", "gnd", ""], ["VIN", "VIN", "power", "7 to 12 V in, before the regulator"],
+  ["A0", "A0", "adc", "Digital 14"], ["A1", "A1", "adc", "Digital 15"], ["A2", "A2", "adc", "Digital 16"], ["A3", "A3", "adc", "Digital 17"], ["A4", "A4", "adc", "I2C SDA, digital 18"], ["A5", "A5", "adc", "I2C SCL, digital 19"],
+  ["SCL", "SCL", "bus", "I2C, the same as A5"], ["SDA", "SDA", "bus", "I2C, the same as A4"], ["AREF", "AREF", "adc", "Reference for the analog inputs"], ["GND3", "GND", "gnd", ""],
+  ["13", "D13", "bus", "SPI SCK and the LED"], ["12", "D12", "bus", "SPI MISO"], ["11", "D11 ~", "bus", "PWM, SPI MOSI"], ["10", "D10 ~", "bus", "PWM, SPI SS"], ["9", "D9 ~", "io", "PWM"], ["8", "D8", "io", ""],
+  ["7", "D7", "io", ""], ["6", "D6 ~", "io", "PWM"], ["5", "D5 ~", "io", "PWM"], ["4", "D4", "io", ""], ["3", "D3 ~", "io", "PWM, interrupt 1"], ["2", "D2", "io", "Interrupt 0"], ["1", "D1", "bus", "TX: the board sends here"], ["0", "D0", "bus", "RX: the board listens here"],
+]
+
+[[sources]]
+name = "Arduino, UNO R3 full pinout"
+url = "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf"
+face = "Board from above with the USB socket at the top, every pin labelled"
+
+[[sources]]
+name = "KiCad, Arduino_UNO_R3 footprint"
+url = "https://gitlab.com/kicad/libraries/kicad-footprints/-/blob/master/Module.pretty/Arduino_UNO_R3.kicad_mod"
+face = "Pads from above, in the order of the KiCad symbol"
+
+[[sources]]
+name = "Microchip, ATmega328P datasheet"
+url = "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf"
+face = "Absolute maximum ratings, no picture of the board"
+
+[[sources]]
+name = "Arduino, Serial reference"
+url = "https://docs.arduino.cc/language-reference/en/functions/communication/serial/"
+face = "Text on pins 0 and 1 and uploads"

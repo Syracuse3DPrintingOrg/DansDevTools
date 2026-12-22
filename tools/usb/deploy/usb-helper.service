@@ -1,0 +1,42 @@
+[Unit]
+Description=USB and Drives' root helper: the only program that opens a drive (DDT)
+PartOf=ddt-usb.service
+
+[Service]
+# -I: only the system's own modules, never one from the folder it starts in.
+ExecStart=/usr/bin/python3 -I /opt/ddt/usb/usb_drives/root/helper.py
+RuntimeDirectory=ddt-usb
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+Restart=on-failure
+RestartSec=2
+# Asked to stop, it ends its work at the next block and lets go of the drives.
+KillMode=mixed
+TimeoutStopSec=40
+NoNewPrivileges=yes
+# The lock on the door: SCSI disks (which USB drives are) and the kernel's messages, and no other device. A card
+# in the device's own slot, its built-in storage and NVMe cannot be opened by this service whatever it is asked.
+# A disk the device itself boots from over USB is a SCSI disk too: that one is refused by root/guard.py.
+DevicePolicy=closed
+DeviceAllow=block-sd rw
+DeviceAllow=/dev/kmsg r
+# SYS_ADMIN mounts and reads a new partition table, SYS_RAWIO asks a disk for its own report (SMART), SYS_PTRACE
+# sees what other services have mounted, SYSLOG reads the kernel's messages, SETUID and SETGID start the unpacking
+# programs as the tool's own user, and KILL ends those.
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_SYS_RAWIO CAP_SYS_PTRACE CAP_SYSLOG CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE CAP_CHOWN CAP_FOWNER CAP_SETUID CAP_SETGID CAP_KILL
+ProtectSystem=strict
+# Images and backups are kept in /var/lib/usb. The launcher's Files are only read.
+ReadWritePaths=/run/ddt-usb /var/lib/usb
+ProtectHome=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+# Not ProtectKernelTunables: ejecting a drive is a write to /sys. Not ProtectKernelLogs: it reads /dev/kmsg.
+PrivateTmp=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryMax=768M
+
+[Install]
+WantedBy=multi-user.target

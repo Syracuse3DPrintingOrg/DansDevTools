@@ -1,0 +1,33 @@
+title = "VGA Socket"
+group = "Video"
+words = "vga hd15 db15 rgb monitor"
+says = "1, 2 and 3 are red, green and blue; 13 and 14 are the syncs."
+view = "Looking into the computer's socket (female)"
+flip = "Looking at the cable's plug (male)"
+shape = "dsub"
+rows = ["5 4 3 2 1", "10 9 8 7 6", "15 14 13 12 11"]
+shift = [0, 0.5, 0]
+notes = ["The colours are 0.7 V into 75 \u03A9. The syncs are logic level."]
+pins = [
+  ["1", "Red", "adc", "0.7 V, 75 \u03A9"], ["2", "Green", "adc", "0.7 V, 75 \u03A9"], ["3", "Blue", "adc", "0.7 V, 75 \u03A9"], ["4", "ID2", "nc", "Reserved"], ["5", "GND", "gnd", ""], ["6", "Red GND", "gnd", ""], ["7", "Green GND", "gnd", ""], ["8", "Blue GND", "gnd", ""], ["9", "+5 V", "power", "For the screen's EDID"], ["10", "Sync GND", "gnd", ""], ["11", "ID0", "nc", "Reserved"], ["12", "SDA", "bus", "DDC data"], ["13", "H sync", "ctl", ""], ["14", "V sync", "ctl", ""], ["15", "SCL", "bus", "DDC clock"],
+]
+
+[[sources]]
+name = "Wikipedia, VGA connector"
+url = "https://en.wikipedia.org/wiki/VGA_connector"
+face = "Female socket from the front, and the pin table"
+
+[[sources]]
+name = "KiCad, footprint DSUB-15-HD_Socket_Vertical"
+url = "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Connector_Dsub.pretty/DSUB-15-HD_Socket_Vertical_P2.29x1.98mm_MountingHoles.kicad_mod"
+face = "Female socket from the front: 1 at the right, 6 half a step further right"
+
+[[sources]]
+name = "PinoutGuide, VGA VESA DDC"
+url = "https://pinoutguide.com/Video/VGAVesaDdc_pinout.shtml"
+face = "Pin table with levels, and both connectors from the front"
+
+[[sources]]
+name = "Acer, B223PWL service manual"
+url = "https://www.manualslib.com/manual/1715812/Acer-B223pwl.html?page=10"
+face = "Signal levels of the colours and the syncs"

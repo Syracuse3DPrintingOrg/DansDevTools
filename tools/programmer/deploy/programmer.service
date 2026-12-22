@@ -1,0 +1,37 @@
+[Unit]
+Description=Board Programmer (DDT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ddt-programmer
+# Serial ports belong to dialout; raw USB (probes, boot modes) to plugdev, by the flashing station's udev rules.
+SupplementaryGroups=dialout plugdev
+WorkingDirectory=/opt/ddt/programmer
+Environment=PROGRAMMER_STATE_DIR=/var/lib/programmer
+EnvironmentFile=-/etc/ddt/programmer.env
+# The root helper is installed with the tool and lives only as long as it.
+ExecStartPre=+/bin/sh -c 'install -m 644 /opt/ddt/programmer/deploy/programmer-helper.service /run/systemd/system/ddt-programmer-helper.service && systemctl daemon-reload && systemctl restart --no-block ddt-programmer-helper.service'
+ExecStart=/opt/ddt/programmer/.venv/bin/python -m board_programmer --host 0.0.0.0 --port 8860
+Restart=on-failure
+RestartSec=3
+# A board that is being written gets to finish: only this program is asked to stop, and it waits for the flasher.
+KillMode=mixed
+TimeoutStopSec=90
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# No PrivateDevices: boards come and go as /dev/tty* and /dev/bus/usb/*, which a private /dev would hide. The
+# groups above are the limit. Not DeviceAllow=char-ttyACM either: systemd looks that name up once, when the
+# service starts, and until the first such board is plugged in the kernel does not have it.
+StateDirectory=programmer
+CapabilityBoundingSet=
+AmbientCapabilities=
+# AF_NETLINK: libusb, in the flashers, watches for USB devices through udev.
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+# Four boards at once are four flashers, and esptool holds the whole of a flash it reads.
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+name = "hello-bench"
+version = "0.1.0"                          # move this and the one in pyproject.toml together
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/examples/catalog/tools/hello-bench"
+title = "Hello bench"
+description = "Shows the name of the device it runs on and how long it has been up"
+port = 8799
+health = "/healthz"
+health_says = "ok"
+category = "Reference"                 # Measure, Buses, Radio, Network, Machines, Home, Reference or System

@@ -1,0 +1,6 @@
+/* Layout only; colours come from UIBroker's tokens. */
+.app.md-app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "main"; }
+.md-app textarea { width: 100%; margin: .5rem 0 1rem; }
+@media (max-width: 640px) {
+  .app-header [data-ui-finish], .app-header .seg { display: none; }
+}

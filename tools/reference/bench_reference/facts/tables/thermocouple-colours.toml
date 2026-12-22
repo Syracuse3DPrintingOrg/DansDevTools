@@ -1,0 +1,29 @@
+title = "Thermocouple Colours"
+group = "Sensors"
+words = "thermocouple type k j t e n s r b colour color ansi iec extension wire"
+says = "On US cable the red wire is always the negative one. On IEC cable white is."
+columns = ["Type", "US +", "US \u2212", "US plug", "IEC +", "IEC \u2212", "IEC plug", "Metals, + then \u2212"]
+swatches = [1, 2, 3, 4, 5, 6]
+notes = ["US is ANSI/ASTM E230, IEC is IEC 60584-3.", "Joined the wrong way round, the reading falls as it gets hotter."]
+rows = [
+  ["K", "yellow", "red", "yellow", "green", "white", "green", "Chromel, Alumel"],
+  ["J", "white", "red", "black", "black", "white", "black", "Iron, constantan"],
+  ["T", "blue", "red", "blue", "brown", "white", "brown", "Copper, constantan"],
+  ["E", "violet", "red", "violet", "violet", "white", "violet", "Chromel, constantan"],
+  ["N", "orange", "red", "orange", "pink", "white", "pink", "Nicrosil, Nisil"],
+  ["S", "black", "red", "green", "orange", "white", "orange", "Platinum 10% rhodium, platinum"],
+  ["R", "black", "red", "green", "orange", "white", "orange", "Platinum 13% rhodium, platinum"],
+  ["B", "grey", "red", "grey or white", "grey", "white", "grey", "Platinum 30% rhodium, platinum 6% rhodium"],
+]
+
+[[sources]]
+name = "Omega, ANSI and IEC Color Codes for Thermocouples, Wire and Connectors"
+url = "https://www3.nd.edu/~jott/Measurements/Sensors/Thermocouple/tc_colorcodes.pdf"
+
+[[sources]]
+name = "Pyromation, Recommended Temperature Limits and Color Codes"
+url = "https://www.pyromation.com/Catalog/gen08.pdf"
+
+[[sources]]
+name = "WIKA, International Thermocouple Color Code Chart"
+url = "https://blog.wika.com/us//files/2018/02/international-thermocouple-color-charts.pdf"

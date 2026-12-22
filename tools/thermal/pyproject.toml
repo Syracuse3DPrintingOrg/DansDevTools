@@ -1,0 +1,27 @@
+[project]
+name = "thermal"
+version = "0.4.0"
+description = "A thermal camera for a device's screen: MLX90640, MLX90641, AMG8833, MLX90614 USB cameras of the InfiRay P2 Pro kind and the FLIR C5"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.168",
+    "uvicorn>=0.57",
+    "numpy>=2.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2",
+    "httpx2>=2.18",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["thermal_camera", "benchkit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

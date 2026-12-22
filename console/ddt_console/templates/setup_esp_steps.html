@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% set nav = "overview" %}
+{% block title %}Set Up {{ d.name }}{% endblock %}
+{% block body %}
+<div class="page-header"><div><h1>Set Up {{ d.name }}</h1><p class="hint">The first firmware goes in over USB. After that the console updates the board over Wi-Fi.</p></div>
+<div class="actions"><a class="btn" href="/ddt/devices/{{ d.slug }}">Open {{ d.name }}</a></div></div>
+<div class="stack">
+<section class="card prose">
+  <h2>1. Get the Configuration</h2>
+  <p><a class="btn btn-primary" href="/ddt/setup/esp/{{ d.slug }}.yaml">Download {{ d.slug }}.yaml</a></p>
+  <p class="hint">It holds the board's own keys, so keep it private. Beside it goes secrets.yaml with your Wi-Fi: wifi_ssid and wifi_password.</p>
+</section>
+<section class="card prose">
+  <h2>2. Compile and Write It</h2>
+  <p>On a computer with ESPHome, with the board on USB, one command does both:</p>
+  <pre class="log">esphome run {{ d.slug }}.yaml</pre>
+  <p>Or compile it there, and let one of your devices write it to a board on its USB port:</p>
+  <pre class="log">esphome compile {{ d.slug }}.yaml</pre>
+  <p>Upload the <b>firmware.factory.bin</b> it made:</p>
+  <form method="post" action="/ddt/tools/{{ d.slug }}/firmware" enctype="multipart/form-data" class="form">
+    <label>Image <input type="file" name="image" accept=".bin" required></label>
+    <div class="form-actions"><button class="btn">Upload</button>{% if build %}<span class="hint">Uploaded {{ build.created|ago }}: {{ "a factory image" if build.meta.image == "factory" else "an app image, which a blank board does not start from" }}.</span>{% endif %}</div>
+  </form>
+  {% if stations %}<p>Then plug the board into a device and press Flash on its I/O page:
+  {% for x in stations %}<a class="btn btn-sm" href="/ddt/devices/{{ x.slug }}?tab=io">{{ x.name }}</a> {% endfor %}</p>
+  {% else %}<p class="hint">No device can do that yet. <a href="/ddt/setup">Add a Raspberry Pi or a server</a> first.</p>{% endif %}
+</section>
+<section class="card prose">
+  <h2>3. Check Its Address</h2>
+  <p>The board is expected at <span class="mono">{{ d.address }}</span>. {% if d.online %}<span class="badge badge-success">Online</span>{% else %}<span class="badge">Not seen yet</span>{% endif %}</p>
+  <p class="hint">If it does not show as online, look its IP address up in your router and enter it in <a href="/ddt/devices/{{ d.slug }}/edit">Configuration</a>.</p>
+</section>
+</div>
+{% endblock %}

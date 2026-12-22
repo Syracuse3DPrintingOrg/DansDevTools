@@ -1,0 +1,30 @@
+[Unit]
+Description=Smart Devices (DDT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ddt-devices
+WorkingDirectory=/opt/ddt/devices
+Environment=DEVICES_STATE_DIR=/var/lib/devices
+EnvironmentFile=-/etc/ddt/devices.env
+ExecStart=/opt/ddt/devices/.venv/bin/python -m smart_devices --host 0.0.0.0 --port 8870
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+StateDirectory=devices
+# Passwords of devices, and Tasmota backups, which hold the password of the Wi-Fi.
+StateDirectoryMode=0700
+UMask=0077
+CapabilityBoundingSet=
+AmbientCapabilities=
+# Plain sockets only. Which network this is and which MAC address answered come from /proc/net.
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=192M
+
+[Install]
+WantedBy=multi-user.target

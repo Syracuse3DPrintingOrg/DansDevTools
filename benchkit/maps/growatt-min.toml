@@ -1,0 +1,153 @@
+# Growatt MIN and MIC string inverters, Modbus RTU on the RS-485 port.
+#
+# NOT VERIFIED ON HARDWARE. From Growatt's "Inverter Modbus RTU Protocol"
+# V1.20 (input registers 0 to 40), as used by the community Grott and
+# growatt-rs485 projects. Newer MIN TL-X firmware also answers the V1.24 map
+# at input registers 3000 and up, which this file does not cover.
+
+format = "ddt-register-map/1"
+id = "growatt-min"
+title = "Growatt MIN or MIC inverter (protocol v1.20)"
+manufacturer = "Growatt"
+model = "MIN, MIC"
+kind = "inverter"
+transport = "rtu"
+verified_on_hardware = false
+sources = [
+  "Growatt Inverter Modbus RTU Protocol V1.20 (input register table)",
+  "Community Grott and growatt-rs485 projects (same registers)",
+]
+notes = """
+9600 baud 8N1, address 1. 32-bit values are high word first. Some inverters
+stop answering the RS-485 port while a ShineWiFi stick is plugged into the
+same port. Fault codes 24 to 32 are named in the document; others show as a
+number. Nothing in an inverter is written by this tool.
+"""
+word_order = "big"
+
+[defaults]
+unit = 1
+baudrate = 9600
+parity = "N"
+bytesize = 8
+stopbits = 1
+
+[registers.status]
+address = 0
+table = "input"
+measure = "state"
+enum = { 0 = "Waiting", 1 = "Normal", 3 = "Fault" }
+faults = { 3 = "Inverter fault" }
+
+[registers.pv_power]
+address = 1
+table = "input"
+type = "u32"
+scale = 0.1
+unit = "W"
+measure = "power"
+
+[registers.pv1_voltage]
+address = 3
+table = "input"
+scale = 0.1
+unit = "V"
+measure = "voltage"
+
+[registers.pv1_current]
+address = 4
+table = "input"
+scale = 0.1
+unit = "A"
+measure = "current"
+
+[registers.pv1_power]
+address = 5
+table = "input"
+type = "u32"
+scale = 0.1
+unit = "W"
+measure = "power"
+
+[registers.pv2_voltage]
+address = 7
+table = "input"
+scale = 0.1
+unit = "V"
+measure = "voltage"
+
+[registers.pv2_current]
+address = 8
+table = "input"
+scale = 0.1
+unit = "A"
+measure = "current"
+
+[registers.pv2_power]
+address = 9
+table = "input"
+type = "u32"
+scale = 0.1
+unit = "W"
+measure = "power"
+
+[registers.power]
+address = 11
+table = "input"
+type = "u32"
+scale = 0.1
+unit = "W"
+measure = "power"
+description = "AC output power"
+
+[registers.frequency]
+address = 13
+table = "input"
+scale = 0.01
+unit = "Hz"
+measure = "frequency"
+
+[registers.voltage]
+address = 14
+table = "input"
+scale = 0.1
+unit = "V"
+measure = "voltage"
+description = "Grid voltage, phase 1"
+
+[registers.current]
+address = 15
+table = "input"
+scale = 0.1
+unit = "A"
+measure = "current"
+description = "Output current, phase 1"
+
+[registers.energy_today]
+address = 26
+table = "input"
+type = "u32"
+scale = 0.1
+unit = "kWh"
+measure = "energy"
+
+[registers.energy_total]
+address = 28
+table = "input"
+type = "u32"
+scale = 0.1
+unit = "kWh"
+measure = "energy"
+
+[registers.temperature]
+address = 32
+table = "input"
+scale = 0.1
+unit = "C"
+measure = "temperature"
+
+[registers.fault_code]
+address = 40
+table = "input"
+measure = "state"
+faults = { 24 = "Auto test failed", 25 = "No AC connection", 26 = "PV isolation low", 27 = "Residual current high", 28 = "Output DC current high", 29 = "PV voltage high", 30 = "AC voltage out of range", 31 = "AC frequency out of range", 32 = "Module hot" }

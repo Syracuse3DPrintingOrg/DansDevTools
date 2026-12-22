@@ -1,0 +1,63 @@
+/* Layout of the media screen. Colours are the theme's tokens; sizes are in em, which the touch kit scales. */
+.md-now { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 21em; gap: 1.4em; padding: 1em 1.4em; }
+.md-left { min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 1em; }
+.md-what { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; gap: 1.4em; }
+.md-art { width: 14em; height: 14em; flex: none; border: 1px solid var(--dt-edge); border-radius: var(--radius); background: var(--dt-panel-face); display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--muted-foreground); }
+.md-art img { width: 100%; height: 100%; object-fit: cover; }
+.md-art svg { width: 5em; height: 5em; }
+.md-words { min-width: 0; }
+.md-title { font-size: 1.9em; font-weight: 750; line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+.md-sub { font-size: 1.2em; margin-top: 0.4em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.md-where { margin-top: 0.7em; color: var(--muted-foreground); }
+.md-keys { display: grid; grid-template-columns: 1fr 1fr 1.5fr 1fr 1fr; gap: 0.6em; }
+.md-keys .dt-btn { min-height: 4.6em; flex-direction: column; gap: 0.2em; justify-content: center; }
+.md-keys svg { width: 1.9em; height: 1.9em; }
+.md-right { min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1em; }
+.md-dial { position: relative; width: 20em; height: 20em; touch-action: none; cursor: grab; border-radius: 50%; }
+.md-dial svg { width: 100%; height: 100%; display: block; }
+.md-dial:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.md-track { fill: none; stroke: var(--dt-edge); stroke-width: 7; stroke-linecap: round; }
+.md-level { fill: none; stroke: var(--primary); stroke-width: 7; stroke-linecap: round; }
+.md-knob { fill: var(--dt-raise); stroke: var(--dt-edge); stroke-width: 1; }
+.md-tick { stroke: var(--dt-edge); stroke-width: 1.4; stroke-linecap: round; }
+.md-mark { fill: var(--primary); }
+.md-read { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+.md-read b { font-size: 3.6em; line-height: 1; font-weight: 700; }
+.md-off { opacity: 0.4; }
+.md-muted .md-level, .md-muted .md-mark { stroke: var(--warning); fill: none; }
+.md-right .dt-btn { min-width: 11em; }
+.md-browse { height: 100%; display: flex; flex-direction: column; gap: 0.7em; padding: 0.8em 1.1em; }
+.md-shelves { display: flex; gap: 0.5em; }
+.md-shelves .dt-btn { flex: 1 1 0; min-width: 0; }
+.md-list { flex: 1 1 auto; min-height: 0; }
+.md-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.6em; padding: 0.25em 0; }
+.md-pick { display: block; text-align: left; min-height: 3.9em; padding: 0.5em 1em; border: 1px solid var(--dt-edge); border-radius: var(--radius); background: var(--dt-face); overflow: hidden; }
+.md-pick b, .md-pick span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.md-pick span { color: var(--muted-foreground); font-size: 0.93em; min-height: 1.3em; }
+
+/* At a desk (benchkit/touch/desk.css): what is playing on the left, what there is to play on the right. */
+.dt-main.md-desk { grid-template-columns: minmax(24em, 4fr) minmax(0, 7fr); grid-template-rows: minmax(0, 1fr); gap: 0; padding: 0; }
+.dt-main.md-desk.md-alone { grid-template-columns: minmax(0, 44em); justify-content: center; }
+.md-playing { min-width: 0; min-height: 0; overflow: hidden auto; }
+.md-choose { min-width: 0; min-height: 0; border-left: 1px solid var(--dt-edge); }
+.md-desk .md-now { height: auto; min-height: 100%; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 1.7em; padding: 1.4em; }
+.md-desk .md-what { flex-direction: column; text-align: center; }
+.md-desk .md-art { width: min(20em, 100%); height: auto; aspect-ratio: 1; }
+.md-desk .md-keys .dt-btn { min-height: 3.4em; min-width: 0; padding: 0 0.3em; font-size: 0.93em; }
+.md-desk .md-keys svg { width: 1.5em; height: 1.5em; }
+.md-desk .md-dial { width: 14em; height: 14em; }
+.md-desk .md-read b { font-size: 2.6em; }
+.md-desk .md-browse { padding: 1.14em; }
+.md-desk .md-shelves { flex-wrap: wrap; }
+.md-desk .md-shelves .dt-btn { flex: 0 1 auto; }
+.md-desk .md-row { grid-template-columns: minmax(0, 1fr) auto; border-bottom: 1px solid var(--border); padding: 0.14em 0; align-items: center; }
+.md-desk .md-pick { min-height: 2.86em; border: 0; border-radius: var(--radius-ctl); background: none; padding: 0.29em 0.71em; cursor: pointer; }
+.md-desk .md-pick:hover { background: var(--accent); }
+.md-desk .md-pick b { font-weight: 650; }
+@media (max-width: 800px) {
+  .dt-main.md-desk { display: block; overflow: hidden auto; }
+  .md-playing { overflow: visible; }
+  .md-desk .md-art { width: 11em; }
+  .md-desk .md-keys .dt-btn:not(.dt-primary) { font-size: 0.71em; }
+  .md-choose { border-left: 0; border-top: 1px solid var(--dt-edge); height: 80dvh; }
+}

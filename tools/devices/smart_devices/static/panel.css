@@ -1,0 +1,137 @@
+/* Smart Devices: layout only. Colours, type and controls come from the touch kit. */
+.sd-hero { flex-direction: row; align-items: center; gap: 1.14em; padding: 0.71em 1.14em; min-height: 6.4em; }
+.sd-mark { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 4.4em; height: 4.4em; border-radius: var(--radius-ctl); color: var(--dt-tone); background: color-mix(in oklab, var(--dt-tone) 14%, transparent); }
+.sd-mark svg { width: 2.6em; height: 2.6em; }
+.sd-said { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.29em; }
+.sd-said > b { font-size: 1.64em; line-height: 1.2; font-weight: 700; }
+.sd-said > span { font-size: 1.07em; line-height: 1.35; }
+.sd-said > small { color: var(--muted-foreground); font-size: 0.93em; }
+.sd-said > :empty { display: none; }
+.sd-side { flex: none; display: flex; flex-direction: column; gap: var(--dt-gap); width: 15em; }
+.sd-turn .sd-mark svg, .sd-turn .dt-item-icon svg { opacity: 0.55; }
+
+/* UIBroker's rule for inputs outranks the kit's .dt-input, which leaves boxes lower than a finger needs. The same
+   values as the kit's, said louder. */
+.dt input.dt-input:not(#sd):not(#sd) { min-height: var(--dt-hit); padding: 0 0.71em; font-size: 1em; }
+.dt .dt-search > input.dt-input:not(#sd):not(#sd) { padding-left: 2.6em; }
+
+/* A panel in a page that scrolls does not scroll itself. As a scroller, even one with nothing to scroll, it would
+   keep a finger's drag from the page around it: Chromium stops it at overscroll-behavior. */
+.dt-scroll .dt-panel-body { overflow: visible; overscroll-behavior: auto; }
+
+.sd-top { grid-template-rows: auto minmax(0, 1fr); }
+.sd-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--dt-gap); align-items: start; }
+.sd-two.sd-one { grid-template-columns: minmax(0, 1fr); }
+.sd-two > [hidden] { display: none; }
+.sd-stack { display: grid; gap: var(--dt-gap); min-width: 0; align-content: start; }
+.sd-fill { position: relative; min-height: 0; display: flex; flex-direction: column; flex: 1 1 auto; }
+.sd-bar { display: flex; align-items: center; gap: var(--dt-gap); min-width: 0; }
+.sd-bar > .sd-said { gap: 0.07em; }
+.sd-bar > .sd-said > b { font-size: 1.36em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sd-bar > .sd-said > small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sd-bar > .dt-search { width: 14em; flex: none; }
+.sd-bar > .dt-btn, .sd-bar > .dt-seg { flex: none; }
+.sd-bar > .dt-seg > .dt-btn { flex: 1 0 auto; }
+.sd-list .dt-item .dt-item-value { min-width: 8.6em; text-align: right; }
+.sd-list .dt-bad, .sd-found .dt-bad { color: inherit; }
+.sd-gone { opacity: 0.62; }
+.sd-progress { height: 0.29em; background: color-mix(in oklab, var(--foreground) 10%, transparent); overflow: hidden; flex: none; }
+.sd-progress i { display: block; height: 100%; width: 0; background: var(--primary); transition: width 0.4s; }
+.sd-progress.sd-any i { width: 30%; animation: sd-slide 1.3s ease-in-out infinite alternate; }
+@keyframes sd-slide { to { transform: translateX(233%); } }
+
+/* A name and its value, one a line */
+.sd-facts { display: grid; grid-template-columns: minmax(7.6em, max-content) minmax(0, 1fr); margin: 0; }
+.sd-facts dt, .sd-facts dd { margin: 0; padding: 0.46em 0; border-bottom: 1px solid var(--border); }
+.sd-facts dt { color: var(--muted-foreground); padding-right: 1.4em; }
+.sd-facts dd { overflow-wrap: anywhere; font-weight: 550; -webkit-user-select: text; user-select: text; }
+.sd-facts > :nth-last-child(-n + 2) { border-bottom: 0; }
+.sd-note { border-left: 0.29em solid var(--dt-tone); padding: 0.71em 0.86em; background: color-mix(in oklab, var(--dt-tone) 9%, transparent); border-radius: var(--radius-ctl); display: flex; align-items: center; gap: 0.86em; }
+.sd-note > span { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.21em; }
+.sd-note b { font-size: 1.07em; line-height: 1.35; }
+.sd-note small { font-size: 0.93em; line-height: 1.4; color: var(--muted-foreground); }
+.sd-note > .dt-btn { flex: none; }
+.sd-note.sd-plain { --dt-tone: var(--muted-foreground); }
+
+.sd-headed > .dt-panel-head { min-height: 3.86em; }
+.sd-headed > .dt-panel-head > .dt-btn[hidden] { display: none; }
+
+/* Controls */
+.sd-control { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.57em 0.86em; padding: 0.57em 0; border-bottom: 1px solid var(--border); }
+.sd-control:last-child { border-bottom: 0; }
+.sd-control > .sd-name { display: flex; flex-direction: column; min-width: 0; }
+.sd-control > .sd-name b { font-size: 1.14em; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sd-control > .sd-name small { color: var(--muted-foreground); }
+.sd-control > .sd-wide { grid-column: 1 / -1; min-width: 0; }
+.sd-control .dt-switch { width: 5.1em; height: 2.9em; }
+.sd-control .dt-select { max-width: 17em; }
+.sd-control.sd-wait { opacity: 0.55; pointer-events: none; }
+.sd-chip { display: inline-block; width: 1.6em; height: 1.6em; border-radius: var(--radius-ctl); border: 1px solid var(--dt-edge); }
+.sd-colours { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--dt-gap); }
+.sd-colours button { height: 4em; border: 1px solid var(--dt-edge); border-radius: var(--radius-ctl); cursor: pointer; }
+.sd-reads { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.6em, 1fr)); gap: 0.71em 1em; }
+.sd-reads > div { display: flex; flex-direction: column; min-width: 0; }
+.sd-reads small { color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sd-reads b { font-size: 1.29em; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sd-chart { height: 13em; display: flex; }
+.sd-chart > * { flex: 1 1 auto; }
+
+/* Set Up */
+.sd-ways { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--dt-gap); }
+.sd-way { flex-direction: row; justify-content: flex-start; gap: 1.14em; padding: 1.14em; min-height: 8em; text-align: left; }
+.sd-way .dt-tile-icon { width: 4.6em; height: 4.6em; flex: none; }
+.sd-way .sd-said > b { font-size: 1.36em; }
+.sd-way .sd-said > span { color: var(--muted-foreground); font-size: 1em; }
+.sd-step { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 0.86em; padding: 0.71em 0; border-bottom: 1px solid var(--border); align-items: start; }
+.sd-step:last-child { border-bottom: 0; }
+.sd-step > i { font-style: normal; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; width: 2.3em; height: 2.3em; border-radius: var(--radius-ctl); background: color-mix(in oklab, var(--primary) 16%, transparent); }
+.sd-step b { display: block; font-size: 1.07em; line-height: 1.35; }
+.sd-step span { color: var(--muted-foreground); line-height: 1.45; }
+.sd-code { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.14em; align-items: center; }
+.sd-code img { width: 11.4em; height: 11.4em; background: #fff; border-radius: var(--radius-ctl); }
+.sd-code b { font-size: 1.14em; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+.sd-guide { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--dt-gap); align-items: start; }
+.sd-change { display: grid; grid-template-columns: 9em minmax(0, 1fr) auto; gap: 0.29em 0.86em; padding: 0.57em 0; border-bottom: 1px solid var(--border); align-items: center; }
+.sd-change:last-child { border-bottom: 0; }
+.sd-change > span:first-child { color: var(--muted-foreground); }
+.sd-change > span:nth-child(2) { overflow-wrap: anywhere; font-weight: 550; }
+.sd-change > small { grid-column: 2 / -1; color: var(--muted-foreground); }
+.sd-foot { display: flex; gap: var(--dt-gap); justify-content: flex-end; flex-wrap: wrap; }
+.sd-foot .dt-btn { min-width: 12em; }
+.sd-check { width: 2em; height: 2em; border: 2px solid var(--dt-edge); border-radius: var(--radius-ctl); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.sd-check.sd-on { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.sd-check svg { width: 1.4em; height: 1.4em; visibility: hidden; }
+.sd-check.sd-on svg { visibility: visible; }
+
+/* The log */
+.sd-log { flex: 1 1 auto; min-height: 0; padding: 0.57em 0.86em; font-size: 0.93em; line-height: 1.5; -webkit-user-select: text; user-select: text; }
+.sd-log div { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 0.71em; overflow-wrap: anywhere; }
+.sd-log time { color: var(--muted-foreground); }
+.sd-log .sd-error { color: var(--destructive); }
+.sd-log .sd-warn { color: var(--warning); }
+.sd-log .sd-debug { color: var(--muted-foreground); }
+
+/* MQTT */
+.sd-crumbs { display: flex; align-items: center; gap: 0.29em; flex: 1 1 auto; min-width: 0; overflow: auto hidden; }
+.sd-crumbs .dt-btn { padding: 0 0.71em; min-width: 0; flex: none; }
+.sd-crumbs svg { width: 1.1em; height: 1.1em; color: var(--muted-foreground); }
+.sd-value { margin: 0; font-size: 1em; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+.sd-mqtt { grid-template-rows: auto minmax(0, 1fr); }
+.sd-mqtt[data-off] { grid-template-rows: auto auto; align-content: start; }
+
+/* The label */
+.sd-label { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--dt-gap); align-items: start; }
+.sd-paper { padding: 1.14em; display: flex; align-items: center; justify-content: center; background: color-mix(in oklab, var(--foreground) 6%, transparent); border-radius: var(--radius); }
+.sd-paper img { width: 100%; max-width: 44em; height: auto; background: #fff; border-radius: 4px; box-shadow: var(--shadow-lg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-turn .sd-mark svg, .sd-turn .dt-item-icon svg, .sd-progress.sd-any i { animation: none; }
+}
+
+/* At a desk (benchkit/touch/desk.css). */
+.dt-split > .dt-layer :is(.sd-two, .sd-guide, .sd-label) { grid-template-columns: minmax(0, 1fr); }
+.dt-split > .dt-layer .sd-hero { flex-wrap: wrap; }
+.dt-split > .dt-layer .sd-hero > :last-child { flex: 1 1 100%; }
+@media (max-width: 800px) {
+  .dt-desk .sd-ways { grid-template-columns: minmax(0, 1fr); }
+}

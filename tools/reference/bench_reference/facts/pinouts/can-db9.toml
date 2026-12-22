@@ -1,0 +1,37 @@
+title = "CAN on DB9"
+group = "Serial"
+words = "can canopen db9 de9 cia 303 peak kvaser vector devicenet"
+says = "7 is CAN high, 2 is CAN low, 3 is ground."
+view = "Looking at the plug with its pins (male), as on a CAN adapter"
+flip = "Looking into the cable's socket (female), or at the wire side of the male"
+shape = "dsub"
+rows = ["1 2 3 4 5", "6 7 8 9"]
+shift = [0, 0.5]
+notes = [
+  "This is the CANopen layout (CiA 303-1, now also CiA 106), which CAN adapters from most makers follow.",
+  "Some adapters can be set to put 5 V out on 1 and 9.",
+  "With power on and the bus quiet, both lines sit near 2.5 V. With power off, 60 \u03A9 between them means both terminators are there; 120 \u03A9 means one is missing.",
+]
+pins = [
+  ["1", "Reserved", "nc", "5 V out on some adapters"], ["2", "CAN_L", "bus", "Low: goes down to 1.5 V"], ["3", "CAN_GND", "gnd", ""], ["4", "Reserved", "nc", ""], ["5", "CAN_SHLD", "gnd", "Shield, when there is one"], ["6", "GND", "gnd", "A second ground, when there is one"], ["7", "CAN_H", "bus", "High: goes up to 3.5 V"], ["8", "Reserved", "nc", ""], ["9", "CAN_V+", "power", "A supply for the bus, when there is one. Check before using it"],
+]
+
+[[sources]]
+name = "CiA 303-1, CANopen cabling and connector pin assignment, 1.9.0"
+url = "https://forum.opencyphal.org/uploads/short-url/sD8Lh7kPVdOfL9hOrx7jNR30QV9.pdf"
+face = "Figure 1 and table 4: plug (male) and socket (female), both from the front"
+
+[[sources]]
+name = "PEAK-System, PCAN-USB User Manual"
+url = "https://www.peak-system.com/produktcd/Pdf/English/PCAN-USB_UserMan_eng.pdf"
+face = "Section 4.1: D-Sub plug (male) from the front, with the pin table"
+
+[[sources]]
+name = "esd, CAN Bus Troubleshooting Guide"
+url = "https://esd.eu/en/support/can-bus-troubleshooting-guide"
+face = "Resistance and quiet bus voltages"
+
+[[sources]]
+name = "Wikipedia, CAN bus"
+url = "https://en.wikipedia.org/wiki/CAN_bus"
+face = "CAN high and CAN low voltages"

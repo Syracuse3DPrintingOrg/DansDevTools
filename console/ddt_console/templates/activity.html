@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% set nav = "activity" %}
+{% block title %}Activity{% endblock %}
+{% block body %}
+<div class="page-header"><div><h1>Activity</h1><p class="hint">Installs, updates, starts, stops and flashes made from this console, the last 200.</p></div></div>
+{% include "_jobs.html" %}
+{% endblock %}

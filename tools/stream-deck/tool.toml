@@ -1,0 +1,29 @@
+name = "stream-deck"
+version = "0.4.0"
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/tools/stream-deck"
+title = "Stream Deck"
+description = "An Elgato Stream Deck or Stream Deck Module (6, 15 or 32 keys) as the device's key panel: a key for each tool, each tool's own keys, and an editor to make the keys your own"
+port = 8770
+health = "/healthz"
+health_says = "ok"
+claims = ["stream-deck"]
+summary = "/api/summary"
+category = "System"
+apt = ["libhidapi-libusb0", "fonts-dejavu-core"]
+groups = ["plugdev"]
+udev = true
+notes = "Works with the Stream Deck Module 6, 15 and 32, and the Mini, MK.2, Original V2, XL and XL V2 they are built from. Pressing a tool's key opens it on the launcher's screen when the launcher is installed, and shows the tool's own keys if it offers any (the workbench does: its switches, lights, scenes and a held Bench Kill). Touching a tool on the screen moves the deck to it too. Every key can be changed on its page: what it does, its name, icon and colour, with pages of your own. Brightness, dimming and a 180 degree turn for a deck mounted upside down are on its page. The udev rule gives the plugdev group the Elgato USB devices."
+
+[[accessories]]
+name = "Stream Deck Module 6"
+usb = "0fd9:00b8"
+
+[[accessories]]
+name = "Stream Deck Module 15"
+usb = "0fd9:00b9"
+
+[[accessories]]
+name = "Stream Deck Module 32"
+usb = "0fd9:00ba"

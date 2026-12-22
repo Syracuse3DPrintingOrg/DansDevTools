@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% set nav = "settings" %}
+{% block title %}Settings{% endblock %}
+{% block body %}
+<div class="page-header">
+  <div><h1>Settings</h1><p class="hint">The console's password and keys.</p></div>
+  {% if by_password %}<div class="actions"><form method="post" action="/ddt/logout"><button class="btn">Sign Out</button></form></div>{% endif %}
+</div>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+{% if saved %}<div class="alert alert-success">{{ saved }}</div>{% endif %}
+<div class="stack">
+<section class="card">
+  <div class="card-header"><h2>Password</h2></div>
+  {% if by_password %}
+  <form method="post" action="/ddt/settings/password" class="form">
+    <label>Current password <input type="password" name="old" required autocomplete="current-password" maxlength="200"></label>
+    <label>New password <input type="password" name="new" required minlength="10" maxlength="200" autocomplete="new-password"> <span class="hint">At least 10 characters.</span></label>
+    <label>New password again <input type="password" name="again" required minlength="10" maxlength="200" autocomplete="new-password"></label>
+    <div class="form-actions"><button class="btn btn-primary">Change Password</button></div>
+  </form>
+  {% else %}<p class="hint">People sign in at the proxy in front of this console (DDT_AUTH=proxy), so it has no password.</p>{% endif %}
+</section>
+<section class="card">
+  <div class="card-header"><h2>SSH Key</h2></div>
+  <p class="hint">The console signs in to devices with this key. This is its public half. Add Device puts it on a device for you.</p>
+  {% if public_key %}<pre class="log" id="pubkey">{{ public_key }}</pre><button class="btn btn-sm" type="button" data-copy="#pubkey">Copy</button>
+  {% else %}<div class="alert alert-warning">The key cannot be read. Look for ssh_key in the console's secrets folder.</div>{% endif %}
+</section>
+<section class="card">
+  <div class="card-header"><h2>Publish Key</h2>{% if publish_key %}<span class="badge badge-success">Set</span>{% endif %}</div>
+  <p class="hint">For <code>ddt publish</code> from a computer where you write modules. A new key replaces the one before it.</p>
+  {% if new_key %}
+  <div class="alert alert-warning">Copy this key now. It is not shown again.</div>
+  <pre class="log" id="newkey">{{ new_key }}</pre><button class="btn btn-sm" type="button" data-copy="#newkey">Copy</button>
+  {% elif publish_key %}
+  <details class="confirm"><summary class="btn">New Key</summary><form method="post" action="/ddt/settings/publish-key" class="inline"><button class="btn btn-danger">Replace the Key</button></form></details>
+  {% else %}
+  <form method="post" action="/ddt/settings/publish-key"><button class="btn">Create Key</button></form>
+  {% endif %}
+</section>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{# One tool on one device: the buttons that fit its state. Needs d, i (tool_on_device) and builds. #}
+{% set t = i.tool %}
+{% macro act(action, label, cls="btn btn-sm") -%}
+<form method="post" action="/ddt/devices/{{ d.slug }}/jobs" class="inline">
+  <input type="hidden" name="tool" value="{{ t.name }}"><input type="hidden" name="action" value="{{ action }}">
+  <button class="{{ cls }}">{{ label }}</button>
+</form>
+{%- endmacro %}
+<div class="actions">
+{% if not d.production %}
+  {% if t.kind == "esp32" %}
+    {% if builds.get(t.name) %}{{ act("flash", "Flash") }}{% else %}<span class="hint">No build</span>{% endif %}
+  {% elif i.state in ("running", "partial") %}
+    <a class="btn btn-sm" href="/ddt/view/{{ d.slug }}/{{ t.name }}">Open</a>
+    {{ act("restart", "Restart") }}
+    {{ act("stop", "Stop") }}
+    {% if builds.get(t.name) %}{{ act("update", "Update") }}{% endif %}
+  {% elif i.state == "stopped" %}
+    {{ act("start", "Start") }}
+    {% if builds.get(t.name) %}{{ act("update", "Update") }}{% endif %}
+    <details class="confirm"><summary class="btn btn-sm btn-ghost">Remove</summary>{{ act("remove", "Remove " ~ t.title, "btn btn-sm btn-danger") }}</details>
+  {% else %}
+    {% if builds.get(t.name) %}{{ act("install", "Install") }} {{ act("stage", "Install Stopped") }}{% else %}<span class="hint">No build</span>{% endif %}
+  {% endif %}
+  {% if t.writes and i.state in ("running", "partial", "stopped") %}
+    {% if i.writes %}
+    {{ act("deny-writes", "Turn Writes Off") }}
+    {% else %}
+    <details class="confirm"><summary class="btn btn-sm btn-ghost">Allow Writes</summary>
+      <p class="hint">{{ t.writes }} Each write is still confirmed in the tool's page.</p>
+      {{ act("allow-writes", "Allow Writes on " ~ d.name, "btn btn-sm btn-danger") }}</details>
+    {% endif %}
+  {% endif %}
+{% endif %}
+{% if t.writes and i.state in ("running", "partial", "stopped") %}<div>{% if i.writes %}<span class="badge badge-warning">Writes on</span>{% else %}<span class="badge">Read only</span>{% endif %}</div>{% endif %}
+</div>

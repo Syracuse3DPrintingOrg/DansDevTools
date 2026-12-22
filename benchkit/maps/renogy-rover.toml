@@ -1,0 +1,111 @@
+# Renogy Rover, Rover Li, Wanderer and Adventurer charge controllers, Modbus RTU.
+#
+# NOT VERIFIED ON HARDWARE. From Renogy's "ROVER Modbus protocol" document
+# (version 1.7 as circulated), checked against the community renogy-bt and
+# solarshed projects.
+
+format = "ddt-register-map/1"
+id = "renogy-rover"
+title = "Renogy Rover or Wanderer charge controller"
+manufacturer = "Renogy"
+model = "Rover, Wanderer"
+kind = "charge-controller"
+transport = "rtu"
+verified_on_hardware = false
+sources = [
+  "Renogy ROVER Modbus protocol document V1.7 (community copy)",
+  "Community renogy-bt and solarshed projects (same holding registers)",
+]
+notes = """
+The RJ12 port is RS-232 on the Rover and Wanderer (Renogy's RS-232 cable or the
+BT-1 module), 9600 baud 8N1, address 1 (some units answer on 255 only).
+Register 0x0103 packs two temperatures: the controller's in the high byte and
+the battery's in the low byte, each with bit 7 as the sign. It is shown raw
+here. Register 0x0120's low byte is the charging stage and its high byte the
+load state, so the stage names below only apply while the load is off.
+The fault bits (0x0121 to 0x0122, high word first) are from the community
+projects and unverified on a unit.
+Nothing in a charge controller is written by this tool.
+"""
+word_order = "big"
+
+[defaults]
+unit = 1
+baudrate = 9600
+parity = "N"
+bytesize = 8
+stopbits = 1
+
+[registers.soc]
+address = 0x0100
+unit = "%"
+measure = "soc"
+alarm_below = 20
+
+[registers.battery_voltage]
+address = 0x0101
+scale = 0.1
+unit = "V"
+measure = "voltage"
+
+[registers.charge_current]
+address = 0x0102
+scale = 0.01
+unit = "A"
+measure = "current"
+
+[registers.temperatures_raw]
+address = 0x0103
+measure = "other"
+description = "High byte controller, low byte battery temperature, bit 7 the sign"
+
+[registers.load_voltage]
+address = 0x0104
+scale = 0.1
+unit = "V"
+measure = "voltage"
+
+[registers.load_current]
+address = 0x0105
+scale = 0.01
+unit = "A"
+measure = "current"
+
+[registers.load_power]
+address = 0x0106
+unit = "W"
+measure = "power"
+
+[registers.pv_voltage]
+address = 0x0107
+scale = 0.1
+unit = "V"
+measure = "voltage"
+
+[registers.pv_current]
+address = 0x0108
+scale = 0.01
+unit = "A"
+measure = "current"
+
+[registers.pv_power]
+address = 0x0109
+unit = "W"
+measure = "power"
+
+[registers.energy_today]
+address = 0x0113
+unit = "Wh"
+measure = "energy"
+description = "Power generation today (the document says kWh/10000 on some firmware; unverified)"
+
+[registers.charging_state]
+address = 0x0120
+measure = "state"
+enum = { 0 = "Deactivated", 1 = "Activated", 2 = "MPPT", 3 = "Equalizing", 4 = "Boost", 5 = "Floating", 6 = "Current limiting" }
+
+[registers.faults]
+address = 0x0121
+type = "u32"
+measure = "state"
+fault_bits = { 16 = "Battery over-discharge", 17 = "Battery over-voltage", 18 = "Battery under-voltage warning", 19 = "Load short circuit", 20 = "Load over-power or over-current", 21 = "Controller temperature too high", 22 = "Ambient temperature too high", 23 = "PV input over-power", 24 = "PV input short circuit", 25 = "PV input over-voltage", 26 = "Solar panel counter-current", 27 = "Solar panel working point over-voltage", 28 = "Solar panel reversed", 29 = "Anti-reverse MOS short", 30 = "Charge MOS short circuit" }

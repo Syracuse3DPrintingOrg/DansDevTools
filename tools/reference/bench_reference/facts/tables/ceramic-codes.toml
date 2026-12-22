@@ -1,0 +1,13 @@
+title = "Ceramic Capacitor Codes"
+group = "Electronics"
+words = "ceramic capacitor dielectric x7r x5r c0g np0 y5v z5u mlcc temperature"
+says = "X7R works from \u221255 to 125 \u00b0C and stays within 15%. C0G (NP0) hardly changes at all."
+columns = ["Character", "First: coldest", "Second: hottest", "Third: change"]
+notes = ["This is about temperature only. A small X5R or X7R part can lose more than half its value at its rated voltage: read the maker's DC bias curve.", "C0G is class 1: 0 \u00b130 ppm a degree, and no loss with voltage."]
+rows = [
+  ["X", "\u221255 \u00b0C", "", ""], ["Y", "\u221230 \u00b0C", "", ""], ["Z", "+10 \u00b0C", "", ""], ["5", "", "+85 \u00b0C", ""], ["6", "", "+105 \u00b0C", ""], ["7", "", "+125 \u00b0C", ""], ["8", "", "+150 \u00b0C", ""], ["P", "", "", "\u00b110%"], ["R", "", "", "\u00b115%"], ["S", "", "", "\u00b122%"], ["T", "", "", "+22, \u221233%"], ["U", "", "", "+22, \u221256%"], ["V", "", "", "+22, \u221282%"],
+]
+
+[[sources]]
+name = "Wikipedia, Ceramic capacitor (EIA RS-198 codes)"
+url = "https://en.wikipedia.org/wiki/Ceramic_capacitor"

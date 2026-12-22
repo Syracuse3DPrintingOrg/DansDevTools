@@ -1,0 +1,16 @@
+name = "programmer"
+version = "0.2.0"
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/tools/programmer"
+title = "Board Programmer"
+description = "Finds out what a board is, backs it up, puts firmware on it and talks to it: ESP32, Arduino, Pico and STM32, one at a time or a whole stack"
+port = 8860
+health = "/healthz"
+health_says = "ok"
+kiosk = "/panel"
+summary = "/api/summary"
+category = "Buses"
+groups = ["dialout", "plugdev"]
+writes = "Lets the page work on a board that no other program has open: identify it (which restarts it), back it up, erase it, write firmware or a backup to it, send text on its serial port and set its Wi-Fi. Without it the tool lists the boards and listens to what they say."
+notes = "It uses the flashing station's programs (esptool, avrdude, picotool, dfu-util, openocd, stm32flash, flashrom), which Set Up installs, and says so when one is missing. A small root service (ddt-programmer-helper) tells it which programs have a port open, since only root can see that, and copies UF2 files to a board's bootloader drive. A board another tool has open is never touched. Backups and firmware are kept in /var/lib/programmer: a 16 MB board takes 16 MB each time. /panel?demo=1 shows it on made-up boards."

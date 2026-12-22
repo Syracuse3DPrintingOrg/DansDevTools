@@ -1,0 +1,37 @@
+# The DDT console in Docker, built from this folder:
+#
+#   docker compose up -d --build
+#   docker compose exec ddt python -m ddt_console password
+#
+# Then open http://localhost:8795/. To reach it from other computers, start it with
+# DDT_BIND=0.0.0.0. See docs/INSTALL.md. (deploy/ is for sending an image to another host.)
+
+services:
+  ddt:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    image: ddt:local
+    restart: unless-stopped
+    environment:
+      DDT_HOSTS: ${DDT_HOSTS:-localhost}
+      DDT_TZ: ${DDT_TZ:-UTC}
+      DDT_AUTH: ${DDT_AUTH:-password}
+    # The machine this runs on, for adding it as a device.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 768m
+    volumes:
+      - data:/data
+    ports:
+      - "${DDT_BIND:-127.0.0.1}:${DDT_PORT:-8795}:8000"
+
+volumes:
+  data:

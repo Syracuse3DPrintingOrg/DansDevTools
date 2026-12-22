@@ -1,0 +1,197 @@
+/* Layout of Antenna Analyzer. Colours are the theme's tokens; sizes are in em, which the touch kit scales. */
+.an-page { grid-template-rows: minmax(0, 1fr); }
+.an-page > [hidden], .an-work > [hidden], [hidden].an-canvas { display: none !important; }
+.an-none { display: grid; min-height: 0; overflow: hidden auto; }
+.an-none .dt-empty-icon svg { width: 4.6em; height: 4.6em; }
+.an-work { min-height: 0; min-width: 0; display: grid; gap: var(--dt-gap); }
+.an-antenna { grid-template-rows: auto minmax(0, 1fr); }
+.an-stacked { grid-template-rows: minmax(0, 1fr); }
+.an-cols { min-height: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: minmax(0, 1fr); gap: var(--dt-gap); }
+.an-head > .dt-seg .dt-btn, .dt-panel-head .dt-seg .dt-btn { flex: 1 1 auto; }
+.an-head { display: flex; align-items: center; gap: var(--dt-gap); min-width: 0; }
+.an-fill { padding: 0.43em; gap: 0.43em; overflow: hidden; }
+.an-flush { padding: 0; }
+.an-answer .dt-panel-body { gap: 0.86em; }
+.dt-panel-head .dt-seg .dt-btn { min-height: 2.14em; padding: 0 0.86em; }
+.dt-panel-head:has(.dt-seg) { min-height: 3.14em; }
+
+.an-foot { flex: none; padding: 0 0.86em 0.71em; }
+.an-foot:empty { display: none; }
+
+/* ---------- The answer ---------- */
+.an-verdict { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.86em; align-items: start; }
+.an-verdict > span:last-child { display: flex; flex-direction: column; gap: 0.29em; min-width: 0; line-height: 1.4; }
+.an-verdict b { font-size: 1.71em; line-height: 1.15; font-weight: 750; text-wrap: balance; }
+.an-verdict strong { font-weight: 650; }
+.an-huge b { font-size: 2.6em; }
+.an-sign { display: inline-flex; align-items: center; justify-content: center; width: 3.14em; height: 3.14em; border-radius: var(--radius); color: var(--dt-tone); background: color-mix(in oklab, var(--dt-tone) 16%, transparent); border: 1px solid color-mix(in oklab, var(--dt-tone) 40%, transparent); }
+.an-sign svg { width: 1.9em; height: 1.9em; stroke-width: 2.4; }
+.an-reads { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.4em, 1fr)); gap: var(--dt-gap); }
+.an-reads.an-two { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.an-reads:empty { display: none; }
+.an-read { display: flex; flex-direction: column; gap: 0.14em; min-width: 0; padding: 0.5em 0.71em; border: 1px solid var(--dt-edge); border-radius: var(--radius); background: var(--dt-raise); }
+.an-read small { color: var(--muted-foreground); font-size: 0.86em; }
+.an-read b { font-size: 2em; line-height: 1.1; font-weight: 700; white-space: nowrap; letter-spacing: -0.02em; }
+.an-two .an-read b { font-size: 1.57em; }
+.an-read b i { font-style: normal; font-size: 0.5em; margin-left: 0.3em; color: var(--muted-foreground); font-weight: 600; letter-spacing: 0; }
+.an-read span { font-size: 0.86em; color: var(--muted-foreground); line-height: 1.25; }
+.an-read.dt-ok b, .an-read.dt-warn b, .an-read.dt-bad b { color: var(--dt-tone); }
+.an-line { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.an-line b { font-size: 1.43em; font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.an-line.dt-ok b, .an-line.dt-warn b, .an-line.dt-bad b { color: var(--dt-tone); }
+.an-line span { color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Buttons that say what is set ---------- */
+.an-band { flex: 1 1 auto; min-width: 0; min-height: 3.71em; justify-content: flex-start; text-align: left; }
+.an-band span, .an-key span, .an-calnote span { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; text-align: left; }
+.an-band span { flex: 1 1 auto; }
+.an-band small, .an-key small, .an-calnote small { font-size: 0.79em; font-weight: 500; color: var(--muted-foreground); }
+.an-band b { font-size: 1.21em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.an-calnote { flex: none; display: flex; align-items: center; gap: 0.57em; min-height: 3.71em; padding: 0 0.86em; border: 1px solid var(--dt-edge); border-radius: var(--radius-ctl); background: var(--dt-raise); cursor: pointer; }
+.an-calnote svg { width: 1.5em; height: 1.5em; color: var(--dt-tone); }
+.an-calnote.dt-warn { border-color: color-mix(in oklab, var(--warning) 50%, transparent); background: color-mix(in oklab, var(--warning) 9%, var(--card)); }
+.an-range { display: flex; gap: var(--dt-gap); min-width: 0; }
+.an-range > .dt-btn { flex: 0 1 auto; min-width: 0; }
+.an-key { min-height: 3.43em; padding: 0 0.71em; justify-content: flex-start; }
+.an-key b { font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.an-key.an-grow, .an-range > .an-grow { flex: 1 1 12em; }
+.an-range .an-calnote { min-height: 3.43em; margin-left: auto; }
+
+/* ---------- Drawings ---------- */
+.an-plot { position: relative; flex: 1 1 auto; width: 100%; height: 100%; min-height: 6em; overflow: hidden; }
+.an-plot canvas { position: absolute; left: 0; top: 0; display: block; }
+.an-canvas { min-height: 0; min-width: 0; flex: 1 1 auto; display: flex; }
+.an-sweep { grid-template-rows: auto minmax(0, 1fr) auto; }
+.an-sweep-cols { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 17em; grid-template-rows: minmax(0, 1fr); gap: var(--dt-gap); }
+.an-stack { min-height: 0; min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--dt-edge); border-radius: var(--radius); background: var(--dt-panel-face); padding: 0.29em; gap: 0.29em; }
+.an-air > .an-canvas:first-child { flex: 3 1 0; }
+.an-fall { flex: 2 1 0; padding: 0 0.9em 0 3.3em; }
+.an-fall canvas { width: 100%; height: 100%; image-rendering: auto; border-radius: 2px; }
+.an-antenna.an-work:has(> .an-sweep-cols) { grid-template-rows: auto minmax(0, 1fr) auto; }
+
+.an-side { min-height: 0; display: flex; flex-direction: column; gap: var(--dt-gap); overflow: hidden auto; }
+.an-side > * { flex-shrink: 0; }
+.an-marker { display: flex; align-items: center; gap: 0.71em; min-height: 3.43em; padding: 0.29em 0.71em; border: 1px solid var(--dt-edge); border-radius: var(--radius-ctl); background: var(--dt-raise); text-align: left; cursor: pointer; }
+.an-marker i { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.71em; height: 1.71em; border-radius: var(--radius-chip); background: var(--muted); font-style: normal; font-weight: 700; }
+.an-marker[aria-pressed="true"] { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.an-marker[aria-pressed="true"] i { background: var(--foreground); color: var(--background); }
+.an-marker span { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.an-marker b { font-weight: 700; }
+.an-marker small { font-size: 0.93em; color: var(--muted-foreground); }
+.an-memory { display: flex; flex-direction: column; gap: 0.29em; }
+.an-memory.an-wide { flex-flow: row wrap; gap: 0.29em 1.14em; }
+.an-memory button { display: flex; align-items: center; gap: 0.57em; min-height: var(--dt-hit); padding: 0 0.57em; border: 1px solid var(--dt-edge); border-radius: var(--radius-ctl); background: transparent; cursor: pointer; text-align: left; }
+.an-memory button span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.an-memory button svg { width: 1.14em; height: 1.14em; color: var(--muted-foreground); }
+.an-memory > span { display: inline-flex; align-items: center; gap: 0.57em; }
+.an-memory i { flex: none; width: 1.43em; height: 0.29em; border-radius: 1px; }
+
+/* ---------- Setting something up ---------- */
+.an-setup { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); }
+.an-setup > .dt-panel > .dt-panel-body { gap: 0.86em; padding: 1em 1.14em; }
+.an-setup .an-band { flex: none; }
+.an-warning, .an-good { max-width: none; }
+.an-warning, .an-good { display: flex; gap: 0.71em; align-items: center; margin: 0; padding: 0.71em 0.86em; border: 1px solid color-mix(in oklab, var(--warning) 45%, transparent); border-radius: var(--radius); background: color-mix(in oklab, var(--warning) 10%, transparent); line-height: 1.4; }
+.an-warning svg, .an-good svg { width: 1.71em; height: 1.71em; color: var(--warning); }
+.an-good { border-color: color-mix(in oklab, var(--success) 45%, transparent); background: color-mix(in oklab, var(--success) 10%, transparent); }
+.an-good svg { color: var(--success); }
+.an-two-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--dt-gap); }
+.an-card { min-height: 4.6em; justify-content: flex-start; gap: 0.86em; padding: 0.57em 0.86em; white-space: normal; text-align: left; }
+.an-card > svg { width: 2.14em; height: 2.14em; color: var(--dt-tone); }
+.an-card span { display: flex; flex-direction: column; gap: 0.14em; min-width: 0; }
+.an-card small { font-weight: 500; color: var(--muted-foreground); line-height: 1.3; }
+.an-card[aria-pressed="true"] { color: var(--foreground); }
+.an-big .an-card { flex-direction: column; align-items: flex-start; padding: 1em 1.14em; gap: 0.71em; }
+.an-big .an-card b { font-size: 1.21em; }
+.an-card > svg.an-wiring { width: 100%; height: 7.4em; color: var(--muted-foreground); }
+.an-wiring text { font-size: 14px; font-weight: 600; fill: var(--foreground); stroke: none; }
+.an-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--dt-gap); }
+.an-card > svg.an-fixture { width: 5.7em; height: 3.04em; color: var(--muted-foreground); }
+.an-fixture text { font-size: 11px; fill: currentColor; stroke: none; }
+.an-part { fill: color-mix(in oklab, var(--primary) 35%, var(--card)); stroke: var(--primary); }
+.an-safe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.71em; }
+.an-safe > div { display: flex; justify-content: space-between; gap: 1em; min-height: 2.6em; align-items: center; border-bottom: 1px solid var(--border); }
+.an-list { min-height: 0; flex: 1 1 auto; display: flex; flex-direction: column; }
+.dt-sheet-body.an-pick { overflow: hidden; }
+.an-gear { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--dt-gap); }
+.an-gear p { margin: 0; }
+.an-gear .dt-panel-head b { font-size: 1.07em; }
+.an-gear .dt-label { font-size: 1.07em; letter-spacing: 0; text-transform: none; color: var(--foreground); }
+
+/* ---------- Trim ---------- */
+.an-road svg { display: block; width: 100%; height: 5.4em; }
+.an-road text { font-size: 17px; font-weight: 700; fill: var(--foreground); }
+.an-road .an-r4 { font-size: 15px; fill: var(--muted-foreground); }
+.an-r0 { stroke: var(--dt-edge); stroke-width: 4; stroke-linecap: round; }
+.an-r1 { stroke: var(--success); stroke-width: 5; stroke-linecap: round; }
+.an-r2 { fill: var(--muted-foreground); }
+.an-r3 { fill: var(--info); stroke: var(--background); stroke-width: 3; }
+.an-wire { flex: 1 1 auto !important; display: flex; align-items: center; min-height: 5em; }
+.an-wire svg { width: 100%; max-height: 9em; }
+.an-wire text { font-size: 15px; font-weight: 600; fill: var(--foreground); }
+.an-w0, .an-w1 { stroke: color-mix(in oklab, var(--foreground) 65%, var(--card)); stroke-width: 6; stroke-linecap: butt; }
+.an-w1 { stroke: var(--info); stroke-dasharray: 5 4; }
+.an-w2 { stroke: var(--info); stroke-width: 3; }
+.an-w3 { fill: color-mix(in oklab, var(--warning) 45%, var(--card)); stroke: color-mix(in oklab, var(--warning) 75%, var(--foreground)); stroke-width: 2; }
+.an-steps { display: flex; flex-wrap: wrap; gap: 0.29em 1.43em; padding: 0 0.57em 0.29em; color: var(--muted-foreground); }
+.an-steps i { font-style: normal; font-weight: 700; margin-right: 0.43em; color: var(--foreground); }
+
+/* ---------- Cable ---------- */
+.an-places { display: flex; flex-direction: column; }
+.an-places > div { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 0.57em; align-items: center; min-height: 2.6em; border-top: 1px solid var(--border); line-height: 1.3; }
+.an-places svg { width: 1.3em; height: 1.3em; color: var(--warning); }
+.an-places span { color: var(--muted-foreground); }
+
+/* ---------- Saved traces ---------- */
+.an-traces { grid-template-rows: auto minmax(0, 1fr) !important; grid-auto-rows: auto; }
+.an-row2 { display: flex; align-items: center; border-bottom: 1px solid var(--border); }
+.an-row2 .dt-item { flex: 1 1 auto; border-bottom: 0; }
+.an-tick { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.71em; height: 1.71em; border: 2px solid var(--dt-edge); border-radius: var(--radius-chip); }
+.an-tick.an-on { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.an-tick svg { width: 1.14em; height: 1.14em; stroke-width: 3; }
+.an-look { grid-template-rows: auto minmax(0, 1fr) auto !important; grid-auto-rows: auto; }
+
+/* ---------- Calibration ---------- */
+.an-cal { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: minmax(0, 1fr); }
+.an-use { display: flex; align-items: center; gap: 0.86em; }
+.an-use .dt-select { flex: 1 1 auto; }
+.an-guiding { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); padding: 0.86em 1em; }
+.an-pic { min-height: 0; display: flex; border: 1px solid var(--dt-edge); border-radius: var(--radius); background: var(--dt-panel-face); padding: 0.57em; }
+.an-pic svg { width: 100%; height: 100%; }
+.an-pic text { font-size: 15px; font-weight: 600; fill: var(--muted-foreground); }
+.an-pic .an-name { font-size: 24px; font-weight: 800; fill: var(--foreground); letter-spacing: 0.04em; }
+.an-pic .an-ohm { font-size: 17px; font-weight: 800; fill: var(--background); }
+.an-body { fill: color-mix(in oklab, var(--foreground) 9%, var(--card)); stroke: var(--dt-edge); stroke-width: 2; }
+.an-screen { fill: var(--background); stroke: var(--dt-edge); stroke-width: 1.5; }
+.an-trace { fill: none; stroke: var(--info); stroke-width: 3; }
+.an-metal { fill: color-mix(in oklab, var(--warning) 45%, var(--card)); stroke: color-mix(in oklab, var(--warning) 75%, var(--foreground)); stroke-width: 2; }
+.an-line2 { fill: none; stroke: color-mix(in oklab, var(--warning) 75%, var(--foreground)); stroke-width: 1.5; opacity: 0.6; }
+.an-hole { fill: var(--background); stroke: color-mix(in oklab, var(--warning) 75%, var(--foreground)); stroke-width: 2; }
+.an-face { fill: color-mix(in oklab, var(--warning) 45%, var(--card)); stroke: color-mix(in oklab, var(--warning) 75%, var(--foreground)); stroke-width: 2; }
+.an-gap { fill: var(--background); }
+.an-solid { fill: color-mix(in oklab, var(--warning) 70%, var(--card)); }
+.an-res { fill: none; stroke: var(--info); stroke-width: 3; }
+.an-tag { fill: var(--foreground); }
+.an-coax { fill: none; stroke: color-mix(in oklab, var(--foreground) 55%, var(--card)); stroke-width: 12; stroke-linecap: round; }
+.an-arrow { stroke: var(--primary); stroke-width: 4; }
+.an-guide { min-height: 0; display: flex; flex-direction: column; gap: 0.86em; overflow: hidden auto; }
+.an-guide > * { flex-shrink: 0; }
+.an-guide .dt-help { margin: 0; }
+.an-guide .an-bar { height: 0.71em; }
+.an-guide .an-bar[hidden] { display: none; }
+.an-dots { display: flex; flex-wrap: wrap; gap: 0.43em 1.14em; }
+.an-dots span { display: inline-flex; align-items: center; gap: 0.43em; color: var(--muted-foreground); font-weight: 600; }
+.an-dots i { display: inline-flex; align-items: center; justify-content: center; width: 1.86em; height: 1.86em; border-radius: var(--radius-chip); border: 1px solid var(--dt-edge); font-style: normal; }
+.an-dots svg { width: 1.14em; height: 1.14em; stroke-width: 3; }
+.an-dots .an-now { color: var(--foreground); }
+.an-dots .an-now i { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.an-dots .an-done i { background: color-mix(in oklab, var(--success) 22%, transparent); border-color: var(--success); color: var(--success); }
+
+/* At a desk (benchkit/touch/desk.css). */
+@media (max-width: 800px) {
+  .dt-desk :is(.an-cols, .an-sweep-cols, .an-two-cards, .an-safe) { grid-template: none / minmax(0, 1fr); }
+  .dt-desk .an-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dt-desk .an-plot { height: 19em; }
+  .dt-desk .an-cal { grid-template: none / minmax(0, 1fr); }
+  .dt-desk .dt-page:has(> .an-cal), .dt-desk .dt-page.an-cal { grid-template: none / minmax(0, 1fr); }
+}

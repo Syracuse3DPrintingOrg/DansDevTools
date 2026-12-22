@@ -1,0 +1,524 @@
+#!/usr/bin/env python3
+"""Fly a bench tool out to a Raspberry Pi (or any Debian box), check on it, or land it again.
+
+    ddt [--catalog DIR] list
+    ddt [--catalog DIR] fly <tool> <user@host> [-i identity]     install or update, then start
+    ddt [--catalog DIR] stage <tool> <user@host> [-i identity]   install or update, left stopped
+    ddt [--catalog DIR] start <tool> <user@host> [-i identity]   start (stops tools that hold the same claims)
+    ddt [--catalog DIR] stop <tool> <user@host> [-i identity]
+    ddt [--catalog DIR] status <tool> <user@host> [-i identity]
+    ddt [--catalog DIR] land <tool> <user@host> [-i identity] [--purge]
+    ddt [--catalog DIR] allow-writes <tool> <user@host>           let a tool write and transmit (Dev devices)
+    ddt [--catalog DIR] deny-writes <tool> <user@host>            back to read only
+    ddt [--catalog DIR] secret <tool> <user@host> <name>          save a secret for the tool, read from stdin
+    ddt screen <user@host> --rotate 0|90|180|270                   turn the kiosk screen and its touch
+    ddt [--catalog DIR] publish <tool>|--all [--from git|local]   send tools to the console
+    ddt [--catalog DIR] build <tool>                               compile ESP32 firmware and send it
+    ddt [--catalog DIR] check [--report]                           compare published builds with their repositories
+    ddt [--catalog DIR] sync [--outdated]                          report to the console, publish what it asks for
+    ddt [--catalog DIR] share-check <tool>|--all                   list site data in bundles before sharing them
+    ddt hardware [--addons FILE] [--markdown]                      adapters by protocol and tester
+
+Tools come from DDT's own catalog (tools/ beside this command) and the site's
+catalog: --catalog, else DDT_CATALOG, else the current folder if it has a
+tools/ folder. A site tool with the same name as a built-in one replaces it.
+The login needs passwordless sudo. A tool with an MCP endpoint takes its key
+from DDT_TOOL_KEY; only the key's SHA-256 is written to the device. publish,
+build, check and sync talk to the console at DDT_CONSOLE with the key in
+DDT_PUBLISH_KEY.
+
+Tools from other repositories are read from the folder beside the catalog
+(fly and stage, so uncommitted work can be tried), or fetched from git_url at
+ref (publish, so only committed work is sent). --from changes either.
+"""
+
+import argparse
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from ddtlib import bundle, flight, hardware, login, manifest, module  # noqa: E402
+from ddtlib.catalog import Catalog  # noqa: E402
+
+CATALOG = Catalog([])
+
+
+def tool_named(name: str) -> dict:
+    tool = CATALOG.find(name)
+    if tool is None:
+        where = ", ".join(str(root) for _, root in CATALOG.roots)
+        sys.exit(f"No tool named {name} in {where}. Try: ddt list")
+    return tool
+
+
+def pi_tool(name: str) -> dict:
+    tool = tool_named(name)
+    if tool["kind"] != "pi":
+        sys.exit(f"{name} is ESP32 firmware: use ddt build {name}, then flash it from the console")
+    return tool
+
+
+def step(text: str) -> None:
+    print(f"  {text}", flush=True)
+
+
+def host_of(args) -> flight.Host:
+    return flight.Host(args.host, args.identity)
+
+
+def stop_conflicts(host: flight.Host, tool: dict) -> None:
+    others = [t for t in CATALOG.tools() if t["kind"] == "pi"]
+    holders = flight.conflicts(tool, others, shared_screen=bool(flight.home_tool(host, tool["name"])))
+    if not holders:
+        return
+    facts = flight.inspect(host, holders)
+    for other in holders:
+        if flight.tool_state(other, facts) in ("running", "partial"):
+            step(f"Stopping {other['name']}, which holds {', '.join(sorted(set(tool['claims']) & set(other['claims'])))}")
+            flight.stop(host, other)
+
+
+def fly(args, start: bool = True) -> None:
+    tool = pi_tool(args.tool)
+    host = host_of(args)
+    print(("Flying" if start else "Staging") + f" {tool['name']} to {args.host}")
+    data, meta = bundle.pi_bundle(tool, tool["root"], mode=args.source)
+    if start:
+        stop_conflicts(host, tool)
+    flight.install(host, tool, data, meta, start=start, key=os.environ.get("DDT_TOOL_KEY", ""), log=step)
+
+
+def start(args) -> None:
+    tool = pi_tool(args.tool)
+    host = host_of(args)
+    stop_conflicts(host, tool)
+    flight.start(host, tool, log=step)
+
+
+def stop(args) -> None:
+    flight.stop(host_of(args), pi_tool(args.tool), log=step)
+
+
+def status(args) -> None:
+    tool = pi_tool(args.tool)
+    host = host_of(args)
+    facts = flight.inspect(host, [tool])
+    print(f"{tool['name']}: {flight.tool_state(tool, facts)}")
+    for unit in tool["units"]:
+        u = facts["units"].get(unit, {})
+        print(f"  {unit:<36} {u.get('active', '?'):<10} {u.get('enabled', '?')}")
+    record = facts["installed"].get(tool["name"])
+    if record:
+        print(f"  installed {record.get('installed')} from {record.get('repo')} {record.get('commit')}"
+              + (" (with uncommitted changes)" if record.get("dirty") else ""))
+    print(host.run(f"sudo journalctl -u {tool['start'][0]} -n 15 --no-pager", check=False))
+
+
+def land(args) -> None:
+    flight.remove(host_of(args), pi_tool(args.tool), purge=args.purge, log=step)
+
+
+def writes(args, on: bool) -> None:
+    tool = pi_tool(args.tool)
+    flight.set_writes(host_of(args), tool, on, by=os.environ.get("USER", "ddt"), log=step)
+
+
+def secret(args) -> None:
+    tool = pi_tool(args.tool)
+    if sys.stdin.isatty():
+        sys.exit("Pipe the secret in, for example from your secret store: ... | ddt secret <tool> <host> <name>")
+    value = sys.stdin.read(8193)
+    flight.put_secret(host_of(args), tool, args.name, value, log=step)
+
+
+def screen(args) -> None:
+    flight.set_screen(host_of(args), args.rotate, log=step)
+
+
+def setup(args) -> None:
+    flight.setup(host_of(args), log=step)
+
+
+def built_in_boards(args) -> None:
+    host = host_of(args)
+    if args.remove:
+        flight.unmark_built_in(host, args.remove, log=step)
+        return
+    if args.port:
+        flight.mark_built_in(host, args.port, args.name, args.tool, "ddt built-in", log=step)
+        return
+    facts = flight.inspect(host, [])
+    if facts["built_in_error"]:
+        sys.exit(facts["built_in_error"])
+    here = {p.get("built_in"): p["name"] for p in facts["ports"] if p.get("built_in")}
+    for b in facts["built_in"]:
+        print(f"{b['id']}  {b['name']}" + (f", for {b['title']}" if b["tool"] else "") + f"  ({here.get(b['id'], 'not plugged in')})")
+    for p in facts["ports"]:
+        if not p.get("built_in"):
+            print(f"{'':8}  /dev/serial/by-id/{p['name']}" if p["path"].startswith("/dev/serial") else f"{'':8}  {p['path']}")
+
+
+def flash_usb(args) -> None:
+    flight.flash_usb(host_of(args), args.port, Path(args.image).read_bytes(), baud=args.baud, log=step)
+
+
+def console_request(method: str, path: str, body: bytes, content_type: str, extra: dict | None = None) -> dict:
+    base = os.environ.get("DDT_CONSOLE", "").rstrip("/")
+    key = os.environ.get("DDT_PUBLISH_KEY", "")
+    if not base:
+        sys.exit("DDT_CONSOLE is not set: the console's address, for example https://ddt.example.com")
+    if not key:
+        sys.exit("DDT_PUBLISH_KEY is not set: the console's publish key")
+    req = urllib.request.Request(base + path, data=body, method=method,
+                                 headers={"Authorization": f"Bearer {key}", "Content-Type": content_type,
+                                          "User-Agent": "ddt", **(extra or {})})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as res:
+            return json.loads(res.read() or b"{}")
+    except urllib.error.HTTPError as err:
+        sys.exit(f"The console refused {path}: {err.code} {err.read().decode(errors='replace')[:300]}")
+    except urllib.error.URLError as err:
+        sys.exit(f"Could not reach the console at {base}: {err.reason}")
+
+
+def send(tool: dict, data: bytes, meta: dict) -> dict:
+    name = tool["name"]
+    text = CATALOG.manifest_path(name).read_bytes()
+    console_request("PUT", f"/ddt/api/v1/tools/{name}", text, "application/toml",
+                    {"X-DDT-Catalog": tool.get("catalog", "")[:60]})
+    query = urllib.parse.urlencode({k: str(v) for k, v in meta.items() if k != "size"})
+    result = console_request("PUT", f"/ddt/api/v1/tools/{name}/bundle?{query}", data, "application/octet-stream")
+    dirty = " with uncommitted changes" if meta.get("dirty") else ""
+    where = f" from {meta['remote']} {meta['ref']}" if meta.get("from") == "git" else ""
+    print(f"Published {name}: {meta['repo']} {meta['commit']}{dirty}{where}, {max(1, len(data) // 1024)} KB "
+          f"(build {result.get('id', '?')})")
+    return result
+
+
+def publish_one(name: str, mode: str) -> bool:
+    tool = tool_named(name)
+    try:
+        if tool["kind"] == "esp32":
+            data, meta = bundle.firmware_bytes(tool, tool["root"])
+        else:
+            data, meta = bundle.pi_bundle(tool, tool["root"], mode=mode)
+    except bundle.BundleError as err:
+        print(f"Skipped {name}: {err}")
+        return False
+    findings = bundle.site_data(data) if tool["kind"] == "pi" else []
+    if findings:
+        print(f"  {name}: {len(findings)} site-specific lines in the bundle (ddt share-check {name} lists them)")
+    send(tool, data, meta)
+    return True
+
+
+def share_check(args) -> None:
+    """List what in each Pi bundle ties it to one site, so it can be cleaned before it is shared."""
+    names = [t["name"] for t in CATALOG.tools() if t["kind"] == "pi"] if args.all else [args.tool]
+    if not args.all and not args.tool:
+        sys.exit("Name a tool, or give --all")
+    dirty = 0
+    for name in names:
+        tool = tool_named(name)
+        try:
+            data, _ = bundle.pi_bundle(tool, tool["root"], mode=args.source)
+        except bundle.BundleError as err:
+            print(f"{name}: could not build: {err}")
+            continue
+        findings = bundle.site_data(data)
+        print(f"{name}: {'clean' if not findings else f'{len(findings)} site-specific lines'}")
+        for line in findings[: None if args.verbose else 10]:
+            print(f"  {line}")
+        if len(findings) > 10 and not args.verbose:
+            print(f"  ... and {len(findings) - 10} more (--verbose)")
+        dirty += bool(findings)
+    if dirty:
+        sys.exit(1)
+
+
+def publish(args) -> None:
+    if not args.all and not args.tool:
+        sys.exit("Name a tool, or give --all")
+    names = [t["name"] for t in CATALOG.tools()] if args.all else [args.tool]
+    failed = [n for n in names if not publish_one(n, args.source)]
+    if failed and not args.all:
+        sys.exit(1)
+
+
+def remote_of(tool: dict) -> dict | None:
+    table = tool.get("source") or tool.get("firmware")
+    if table and table.get("git_url"):
+        return {"remote": table["git_url"], "ref": table["ref"]}
+    return None
+
+
+def upstream_rows(report: bool) -> list[dict]:
+    """Each tool: its repository's head now, and the commit of the build the console has."""
+    published = {t["name"]: t for t in console_request("GET", "/ddt/api/v1/tools", b"", "application/json")
+                 .get("tools", [])}
+    rows = []
+    for tool in CATALOG.tools():
+        name = tool["name"]
+        remote = remote_of(tool)
+        built = (published.get(name) or {}).get("build") or {}
+        row = {"tool": name, "catalog": tool["catalog"], "published": built.get("commit", ""),
+               "remote": remote["remote"] if remote else "", "ref": remote["ref"] if remote else "", "head": "",
+               "error": ""}
+        if tool.get("source") is None and tool["kind"] == "pi":
+            # A catalog tool: its repository is the catalog itself.
+            origin = bundle._git(tool["root"], "remote", "get-url", "origin")
+            branch = bundle._git(tool["root"], "rev-parse", "--abbrev-ref", "HEAD") or "main"
+            if origin and manifest.git_url_ok(origin):
+                row.update({"remote": origin, "ref": branch})
+        if row["remote"]:
+            row["head"] = bundle.remote_head(row["remote"], row["ref"])
+            if not row["head"]:
+                row["error"] = f"could not read {row['ref']} at {row['remote']}"
+        else:
+            row["error"] = "no git_url: the repository is only a local folder"
+        if row["head"] and row["published"]:
+            row["state"] = "current" if row["head"].startswith(row["published"]) else "outdated"
+        elif row["head"]:
+            row["state"] = "unpublished"
+        else:
+            row["state"] = "unknown"
+        rows.append(row)
+        if report:
+            body = json.dumps({k: row[k] for k in ("remote", "ref", "head", "error")}).encode()
+            console_request("PUT", f"/ddt/api/v1/tools/{name}/upstream", body, "application/json")
+    return rows
+
+
+def check(args) -> None:
+    rows = upstream_rows(args.report)
+    for row in rows:
+        detail = row["error"] or f"{row['ref']} at {row['head'][:12]}"
+        print(f"{row['tool']:<18} {row['state']:<12} published {row['published'] or '-':<13} {detail}")
+
+
+def sync(args) -> None:
+    """Report every repository's head to the console, then publish what the console asked for."""
+    rows = upstream_rows(report=True)
+    wanted = console_request("GET", "/ddt/api/v1/requests", b"", "application/json").get("requests", [])
+    names = {r["tool"]: r for r in wanted if r.get("action") == "publish"}
+    if args.outdated:
+        for row in rows:
+            if row["state"] in ("outdated", "unpublished"):
+                names.setdefault(row["tool"], {"id": None, "tool": row["tool"]})
+    for name, req in sorted(names.items()):
+        ok = CATALOG.find(name) is not None and publish_one(name, "git" if args.source == "auto" else args.source)
+        if req.get("id"):
+            note = "published" if ok else "could not be published: see the sync log"
+            console_request("POST", f"/ddt/api/v1/requests/{req['id']}",
+                            json.dumps({"state": "done" if ok else "failed", "note": note}).encode(),
+                            "application/json")
+    if not names:
+        print("Nothing to publish")
+
+
+def hardware_cmd(args) -> None:
+    hw = hardware.load()
+    library = None
+    if args.addons:
+        library = json.loads(Path(args.addons).read_text())
+    if args.markdown:
+        print(hardware.markdown(hw, library))
+        return
+    m = hardware.matrix(hw, library)
+    for row in m["rows"]:
+        print(row["title"])
+        for tid, items in row["cells"].items():
+            names = ", ".join(a["title"] + ("" if a["stocked"] in (None, True) else " (not stocked)") for a in items)
+            print(f"  {m['testers'][tid]['title']}: {names or 'none'}")
+
+
+def build(args) -> None:
+    tool = tool_named(args.tool)
+    if tool["kind"] != "esp32":
+        sys.exit(f"{args.tool} is a Pi tool: use ddt publish {args.tool}")
+    print(f"Compiling {tool['firmware']['config']} (minutes the first time)")
+    data, meta = bundle.build_firmware(tool, CATALOG, esphome=args.esphome)
+    send(tool, data, meta)
+
+
+def new_module(args) -> None:
+    root = Path(args.dir or os.environ.get("DDT_CATALOG") or ".").resolve()
+    if root == Path(__file__).resolve().parent:
+        root = Path(args.dir).resolve() if args.dir else root.parent / "my-modules"
+    dest = module.create(root, args.name, args.title, args.port, args.author, {t["port"] for t in CATALOG.tools() if t["port"]})
+    tool = manifest.load(dest / "tool.toml")
+    print(f"Made {dest}, on port {tool['port']}")
+    print(f"  Try it here:      cd {dest} && uv run python -m {args.name.replace('-', '_')}")
+    print(f"  Check it:         ddt --catalog {root} check-module {args.name}")
+    print(f"  Put it on a Pi:   ddt --catalog {root} fly {args.name} ddt-deploy@<device>")
+    print(f"  Share it:         ddt --catalog {root} pack {args.name}")
+
+
+def check_module(args) -> None:
+    if not args.all and not args.tool:
+        sys.exit("Name a module, or give --all")
+    everything, bad = CATALOG.tools(), False
+    for tool in everything if args.all else [tool_named(args.tool)]:
+        wrong, better = module.check(tool, tool["root"], everything, args.source)
+        bad = bad or bool(wrong)
+        print(f"{tool['name']} {tool['version'] or '(no version)'}: " + ("ready" if not wrong else f"{len(wrong)} to fix"))
+        for line in wrong:
+            print(f"  Fix: {line}")
+        for line in better:
+            print(f"  Better: {line}")
+    if bad:
+        sys.exit(1)
+
+
+def pack_module(args) -> None:
+    tool = pi_tool(args.tool)
+    wrong, _ = module.check(tool, tool["root"], CATALOG.tools(), args.source)
+    if wrong and not args.anyway:
+        sys.exit("Not packed:\n  " + "\n  ".join(wrong) + "\nFix these, or give --anyway for a module that stays with you")
+    out = Path(args.output or f"{tool['name']}-{tool['version'] or '0'}{module.SUFFIX}")
+    out.write_bytes(module.pack(tool, tool["root"], args.source))
+    print(f"Packed {out} ({max(1, out.stat().st_size // 1024)} KB). Add it on the console's Tools page with Add Module.")
+
+
+def join(args) -> None:
+    print(login.paste(Path(args.public_key).read_text().strip()))
+
+
+def list_tools(args) -> None:
+    for tool in CATALOG.tools():
+        where = f"port {tool['port']}" if tool["port"] else "ESP32"
+        print(f"{tool['name']:<18} {where:<10} {tool['catalog']:<16} {tool['description']}")
+        for acc in tool["accessories"]:
+            print(f"{'':<18} needs {acc['name']}")
+
+
+def main() -> None:
+    global CATALOG
+    parser = argparse.ArgumentParser(prog="ddt", description=__doc__.splitlines()[0])
+    parser.add_argument("--catalog", default=os.environ.get("DDT_CATALOG", ""),
+                        help="the site's catalog: a folder holding tools/<name>/tool.toml (default: DDT_CATALOG or .)")
+    parser.add_argument("--no-builtin", action="store_true", help="leave out DDT's own built-in tools")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("list", help="the tools in the catalog").set_defaults(func=list_tools)
+    for name, func, text in (("fly", fly, "install or update a tool on a device and start it"),
+                             ("stage", lambda a: fly(a, start=False), "install or update a tool, left stopped"),
+                             ("start", start, "start an installed tool"),
+                             ("stop", stop, "stop a tool and keep it installed"),
+                             ("status", status, "service state, install record and recent log"),
+                             ("land", land, "remove a tool from a device")):
+        p = sub.add_parser(name, help=text)
+        p.add_argument("tool")
+        p.add_argument("host", help="ssh login, for example pi@bench-pi.local")
+        p.add_argument("-i", "--identity", help="ssh private key file")
+        if name == "land":
+            p.add_argument("--purge", action="store_true", help="also remove the tool's data, key, secrets and user")
+        if name in ("fly", "stage"):
+            p.add_argument("--from", dest="source", default="auto", choices=bundle.MODES,
+                           help="for a tool from another repository: its local folder, or git_url (default: auto)")
+        p.set_defaults(func=func)
+    for name, on, text in (("allow-writes", True, "let the tool write and transmit (Dev devices only)"),
+                           ("deny-writes", False, "make the tool read only again")):
+        p = sub.add_parser(name, help=text)
+        p.add_argument("tool")
+        p.add_argument("host")
+        p.add_argument("-i", "--identity")
+        p.set_defaults(func=lambda a, on=on: writes(a, on))
+    p = sub.add_parser("screen", help="turn a device's kiosk screen and its touch input")
+    p.add_argument("host")
+    p.add_argument("-i", "--identity")
+    p.add_argument("--rotate", type=int, required=True, choices=(0, 90, 180, 270),
+                   help="degrees clockwise: 180 for a screen mounted upside down")
+    p.set_defaults(func=screen)
+    p = sub.add_parser("setup", help="make a device a flashing station: programmers, serial access, probe rules")
+    p.add_argument("host")
+    p.add_argument("-i", "--identity")
+    p.set_defaults(func=setup)
+    p = sub.add_parser("flash-usb", help="write an ESP32 app image to a board on a device's USB serial port")
+    p.add_argument("host")
+    p.add_argument("port", help="for example /dev/ttyUSB0 or /dev/serial/by-id/...")
+    p.add_argument("image", help="the app image (firmware.ota.bin or firmware.bin)")
+    p.add_argument("-i", "--identity")
+    p.add_argument("--baud", type=int, default=460800)
+    p.set_defaults(func=flash_usb)
+    p = sub.add_parser("built-in", help="list the boards built into a tester, mark one, or take a mark off: nothing writes to a marked board")
+    p.add_argument("host")
+    p.add_argument("port", nargs="?", default="", help="mark the board on this port, for example /dev/serial/by-id/...")
+    p.add_argument("--name", default="", help="what to call it")
+    p.add_argument("--tool", default="", help="the tool it is for, which may still write to it")
+    p.add_argument("--remove", metavar="ID", default="", help="take the mark off")
+    p.add_argument("-i", "--identity")
+    p.set_defaults(func=built_in_boards)
+    p = sub.add_parser("secret", help="save one of a tool's secrets on a device, read from stdin")
+    p.add_argument("tool")
+    p.add_argument("host")
+    p.add_argument("name")
+    p.add_argument("-i", "--identity")
+    p.set_defaults(func=secret)
+    p = sub.add_parser("publish", help="send tools to the console")
+    p.add_argument("tool", nargs="?")
+    p.add_argument("--all", action="store_true")
+    p.add_argument("--from", dest="source", default="git", choices=bundle.MODES,
+                   help="for a tool from another repository: git_url (default, falls back to the folder when "
+                        "there is no git_url) or the local folder")
+    p.set_defaults(func=publish)
+    p = sub.add_parser("share-check", help="list LAN addresses, home folders, keys and emails in tool bundles")
+    p.add_argument("tool", nargs="?")
+    p.add_argument("--all", action="store_true")
+    p.add_argument("--verbose", action="store_true")
+    p.add_argument("--from", dest="source", default="auto", choices=bundle.MODES)
+    p.set_defaults(func=share_check)
+    p = sub.add_parser("check", help="compare each published build with its repository's head")
+    p.add_argument("--report", action="store_true", help="also tell the console what was found")
+    p.set_defaults(func=check)
+    p = sub.add_parser("sync", help="report repository heads to the console and publish what it asks for")
+    p.add_argument("--outdated", action="store_true", help="also publish every tool whose repository moved on")
+    p.add_argument("--from", dest="source", default="auto", choices=bundle.MODES)
+    p.set_defaults(func=sync)
+    p = sub.add_parser("new", help="start a module of your own from a working example")
+    p.add_argument("name", help="lower case letters, digits and dashes, for example soil-probe")
+    p.add_argument("--title", default="", help="its name on the pages")
+    p.add_argument("--author", default="", help="who makes it")
+    p.add_argument("--port", type=int, help="the port of its page (default: the first free one from 9100)")
+    p.add_argument("--dir", help="the catalog to make it in (default: DDT_CATALOG, or my-modules beside DDT)")
+    p.set_defaults(func=new_module)
+    p = sub.add_parser("check-module", help="say what a module lacks before it is installed or shared")
+    p.add_argument("tool", nargs="?")
+    p.add_argument("--all", action="store_true")
+    p.add_argument("--from", dest="source", default="auto", choices=bundle.MODES)
+    p.set_defaults(func=check_module)
+    p = sub.add_parser("pack", help="put a module in one file, for the console's Add Module page")
+    p.add_argument("tool")
+    p.add_argument("-o", "--output")
+    p.add_argument("--anyway", action="store_true", help="pack it with what check-module found still in it")
+    p.add_argument("--from", dest="source", default="auto", choices=bundle.MODES)
+    p.set_defaults(func=pack_module)
+    p = sub.add_parser("join", help="print the command that lets a console or this computer into a device")
+    p.add_argument("public_key", help="the .pub file of the key to let in")
+    p.set_defaults(func=join)
+    p = sub.add_parser("hardware", help="which adapter to use for each protocol on each tester")
+    p.add_argument("--addons", help="an add-on library as JSON (a catalog's seed/addons.json) to mark what is stocked")
+    p.add_argument("--markdown", action="store_true")
+    p.set_defaults(func=hardware_cmd)
+    p = sub.add_parser("build", help="compile ESP32 firmware and send it to the console")
+    p.add_argument("tool")
+    p.add_argument("--esphome", default="esphome", help="the esphome command (default: esphome on PATH)")
+    p.set_defaults(func=build)
+    args = parser.parse_args()
+    site = Path(args.catalog) if args.catalog else (Path(".") if (Path(".") / "tools").is_dir() else None)
+    if site is not None and not (site / "tools").is_dir():
+        sys.exit(f"{site.resolve()} has no tools/ folder. Give --catalog or set DDT_CATALOG.")
+    CATALOG = Catalog.with_builtin(site, builtin=not args.no_builtin)
+    try:
+        args.func(args)
+    except (flight.FlightError, bundle.BundleError, module.ModuleError, manifest.ManifestError, hardware.HardwareError) as err:
+        sys.exit(str(err))
+
+
+if __name__ == "__main__":
+    main()

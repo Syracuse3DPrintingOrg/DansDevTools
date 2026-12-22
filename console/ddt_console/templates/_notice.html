@@ -1,0 +1,1 @@
+{% for kind, text in notice %}{% if kind == "h" %}<h2>{{ text }}</h2>{% elif kind == "ul" %}<ul>{% for x in text %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}<p>{{ text }}</p>{% endif %}{% endfor %}

@@ -1,0 +1,36 @@
+[Unit]
+Description=Antenna Analyzer (DDT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ddt-antenna
+# USB serial ports belong to dialout.
+SupplementaryGroups=dialout
+WorkingDirectory=/opt/ddt/antenna
+Environment=ANTENNA_STATE_DIR=/var/lib/antenna
+EnvironmentFile=-/etc/ddt/antenna.env
+ExecStart=/opt/ddt/antenna/.venv/bin/python -m antenna_analyzer --host 0.0.0.0 --port 8920
+Restart=on-failure
+RestartSec=3
+# The analyzer gets its own screen back before the tool goes.
+TimeoutStopSec=15
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# No PrivateDevices: the analyzer comes and goes as /dev/ttyACM*, which a private /dev would hide. The group above is
+# the limit.
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+StateDirectory=antenna
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target

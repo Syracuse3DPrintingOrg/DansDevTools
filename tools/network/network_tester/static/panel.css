@@ -1,0 +1,162 @@
+/* Network Tester: layout only. Colours, type and controls come from the touch kit. */
+.nt-check { grid-template-rows: auto minmax(0, 1fr); }
+.nt-hero { flex-direction: row; align-items: center; gap: 1.14em; padding: 0.71em 1.14em; min-height: 6.9em; }
+.nt-hero > .nt-mark { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 4.8em; height: 4.8em; border-radius: var(--radius-ctl); color: var(--dt-tone); background: color-mix(in oklab, var(--dt-tone) 14%, transparent); }
+.nt-mark svg { width: 2.8em; height: 2.8em; }
+.nt-said { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.29em; }
+.nt-said > b { font-size: 1.71em; line-height: 1.2; font-weight: 700; }
+.nt-said > span { font-size: 1.07em; line-height: 1.35; }
+.nt-said > small { color: var(--muted-foreground); font-size: 0.93em; }
+.nt-said > b:empty, .nt-said > span:empty, .nt-said > small:empty { display: none; }
+.nt-side { flex: none; display: flex; flex-direction: column; gap: var(--dt-gap); width: 16em; }
+.nt-side .nt-go { min-height: 4.6em; font-size: 1.07em; }
+.nt-side .nt-go span { font-size: 1.29em; font-weight: 700; }
+.nt-steps { display: grid; grid-auto-rows: minmax(3.6em, 1fr); overflow: hidden auto; padding: 0; gap: 0; }
+.nt-steps .dt-item { height: 100%; min-height: 0; }
+.nt-steps .dt-item .dt-text b { font-size: 1.07em; }
+.nt-steps .dt-item .dt-text small { font-size: 0.93em; }
+.nt-steps .dt-item-value { font-size: 1.14em !important; font-weight: 650; }
+.nt-steps .dt-bad, .nt-list .dt-bad { color: inherit; }
+.nt-spinner .dt-item-icon svg, .nt-mark.nt-spinner svg { animation: nt-turn 1.4s linear infinite; }
+.nt-wait { opacity: 0.55; }
+@keyframes nt-turn { to { transform: rotate(-360deg); } }
+
+/* UIBroker's rule for inputs (four :not in a row) outranks the kit's .dt-input, which leaves boxes lower than a
+   finger needs and the search text under its icon. The same values as the kit's, said louder. */
+.dt input.dt-input:not(#nt):not(#nt) { min-height: var(--dt-hit); padding: 0 0.71em; font-size: 1em; }
+.dt .dt-search > input.dt-input:not(#nt):not(#nt) { padding-left: 2.6em; }
+
+/* A name and its value, one a line */
+.nt-facts { display: grid; grid-template-columns: minmax(8em, max-content) minmax(0, 1fr); margin: 0; }
+.nt-facts dt, .nt-facts dd { margin: 0; padding: 0.5em 0; border-bottom: 1px solid var(--border); }
+.nt-facts dt { color: var(--muted-foreground); padding-right: 1.4em; }
+.nt-facts dd { overflow-wrap: anywhere; font-weight: 550; -webkit-user-select: text; user-select: text; }
+.nt-facts > :nth-last-child(-n + 2) { border-bottom: 0; }
+.nt-facts.nt-wide { grid-template-columns: repeat(2, minmax(8em, max-content) minmax(0, 1fr)); }
+.nt-facts.nt-wide dd:nth-of-type(odd) { padding-right: 1.4em; }
+.nt-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--dt-gap); align-items: start; }
+.nt-stack { display: grid; gap: var(--dt-gap); min-width: 0; align-content: start; }
+.nt-note { border-left: 0.29em solid var(--dt-tone); padding: 0.71em 0.86em; background: color-mix(in oklab, var(--dt-tone) 9%, transparent); border-radius: var(--radius-ctl); display: flex; flex-direction: column; gap: 0.21em; }
+.nt-note b { font-size: 1.14em; line-height: 1.35; }
+.nt-why { margin: 0; padding: 0 0 0 1.1em; display: grid; gap: 0.29em; }
+
+/* Devices */
+.nt-devices { grid-template-rows: auto minmax(0, 1fr); }
+.nt-bar { display: flex; align-items: center; gap: var(--dt-gap); min-width: 0; }
+.nt-bar > .nt-said { gap: 0.07em; }
+.nt-bar > .nt-said > b { font-size: 1.43em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nt-bar > .dt-search { width: 14em; flex: none; }
+.nt-bar > .dt-seg { flex: none; }
+.nt-bar > .dt-seg > .dt-btn { flex: 1 0 auto; }
+.nt-bar > .dt-btn { flex: none; }
+.nt-list { position: relative; }
+.nt-list .dt-item .dt-item-value { min-width: 8.4em; text-align: right; }
+.nt-list .nt-gone { opacity: 0.6; }
+.nt-progress { height: 0.29em; background: color-mix(in oklab, var(--foreground) 10%, transparent); overflow: hidden; flex: none; }
+.nt-progress i { display: block; height: 100%; width: 0; background: var(--primary); transition: width 0.4s; }
+.nt-progress.nt-any i { width: 30%; animation: nt-slide 1.3s ease-in-out infinite alternate; }
+@keyframes nt-slide { to { transform: translateX(233%); } }
+.nt-qr { display: flex; gap: 1.4em; align-items: center; }
+.nt-qr img { width: 15em; height: 15em; background: #fff; border-radius: var(--radius-ctl); flex: none; }
+.nt-qr b { font-size: 1.43em; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+.nt-port { display: grid; grid-template-columns: 4.4em minmax(0, 1fr) auto; align-items: center; gap: 0.71em; padding: 0.29em 0; border-bottom: 1px solid var(--border); min-height: 3.14em; }
+.nt-port:last-child { border-bottom: 0; }
+
+/* Port */
+.nt-portpage .nt-side { width: 16.5em; }
+.nt-portpage { grid-template-rows: auto minmax(0, 1fr); }
+.nt-portpage > .nt-two { align-items: stretch; min-height: 0; }
+.nt-portpage .nt-stack { grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
+.nt-hero.nt-big .nt-said > b { font-size: 2.43em; overflow-wrap: anywhere; }
+.nt-hero.nt-big .nt-said > span { font-size: 1.21em; }
+.nt-tags { display: flex; flex-wrap: wrap; gap: 0.43em; }
+.nt-tags .dt-chip { font-size: 1em; }
+
+/* Speed and Path */
+.nt-speed { grid-template-rows: auto minmax(0, 1fr); }
+.nt-view { position: relative; min-height: 0; display: grid; gap: var(--dt-gap); }
+.nt-view[hidden] { display: none; }
+.nt-ping { grid-template-rows: auto minmax(0, 1fr) auto; }
+.nt-ping .dt-panel-body { padding: 0.43em 0; overflow: hidden; }
+.nt-stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--dt-gap); }
+.nt-stat { padding: 0.57em 0.86em; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.14em 0.71em; align-items: baseline; border-top: 0.21em solid var(--dt-tone); }
+.nt-stat > b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nt-stat > .dt-read { font-size: 1.43em; }
+.nt-stat > small { grid-column: 1 / -1; color: var(--muted-foreground); }
+.nt-tone-info { --dt-tone: var(--info); }
+.nt-tone-warning { --dt-tone: var(--warning); }
+.nt-tone-success { --dt-tone: var(--success); }
+.nt-tone-heat { --dt-tone: var(--heat); }
+.nt-path { grid-template-rows: auto minmax(0, 1fr); }
+.nt-path .nt-said > b { white-space: normal; font-size: 1.21em; }
+.nt-hops { padding: 0; gap: 0; }
+.nt-hop { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) 9.5em 5.4em 5.4em 5.4em; gap: 0.71em; align-items: center; padding: 0.29em 0.86em; min-height: 3.14em; border-bottom: 1px solid var(--border); }
+.nt-hop > :nth-child(n + 4) { text-align: right; }
+.nt-hop.nt-headrow { position: sticky; top: 0; z-index: 1; background: var(--card); min-height: 2.29em; }
+.nt-hop.nt-here { background: color-mix(in oklab, var(--warning) 14%, transparent); }
+.nt-hop .dt-text { display: flex; flex-direction: column; min-width: 0; }
+.nt-hop .dt-text b, .nt-hop .dt-text small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nt-hop .dt-text small { color: var(--muted-foreground); font-size: 0.86em; }
+.nt-loss { display: grid; grid-template-columns: minmax(0, 1fr) 3.2em; gap: 0.43em; align-items: center; }
+.nt-loss i { display: block; height: 0.57em; border-radius: var(--radius-ctl); background: color-mix(in oklab, var(--foreground) 10%, transparent); overflow: hidden; }
+.nt-loss.nt-calm { --dt-tone: var(--muted-foreground); }
+.nt-loss i > i { background: var(--dt-tone); border-radius: 0; }
+.nt-loss span { text-align: right; }
+.nt-fast { grid-template-rows: auto auto; align-content: start; overflow: hidden auto; }
+.nt-gauges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--dt-gap); }
+.nt-gauge { padding: 0.86em 1em; display: flex; flex-direction: column; gap: 0.29em; }
+.nt-gauge.nt-lit { border-color: var(--primary); }
+.nt-gauge small { color: var(--muted-foreground); }
+.nt-addr { font-size: 1.14em; -webkit-user-select: text; user-select: text; overflow-wrap: anywhere; }
+
+/* Lookups */
+.nt-lookups { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(8em, 15.4em); align-content: start; }
+.nt-lookup { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.nt-lookup .dt-panel { align-self: start; }
+.nt-records { display: grid; }
+.nt-record { display: grid; grid-template-columns: 5.4em minmax(0, 1fr) auto; gap: 0.71em; padding: 0.5em 0; border-bottom: 1px solid var(--border); align-items: baseline; }
+.nt-record:last-child { border-bottom: 0; }
+.nt-record .dt-num { overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+.nt-record small { color: var(--muted-foreground); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-spinner .dt-item-icon svg, .nt-mark.nt-spinner svg, .nt-progress.nt-any i { animation: none; }
+}
+
+/* At a desk (benchkit/touch/desk.css). */
+.dt-split > .dt-layer .nt-two { grid-template-columns: minmax(0, 1fr); }
+.dt-split > .dt-layer .nt-hero { flex-wrap: wrap; }
+.dt-desk .nt-steps { grid-auto-rows: minmax(3.6em, max-content); align-content: start; }
+
+/* AutoTest, Test Ports, Performance, Switches, Capture (pro.js) */
+.nt-fill { grid-template-rows: minmax(0, 1fr); flex: 1 1 auto; min-height: 0; }
+.nt-lab, .nt-perf { align-content: start; grid-auto-rows: max-content; }
+.nt-lab .dt-btns, .nt-perf .dt-btns { flex-wrap: wrap; }
+.nt-chart .dt-panel-body { height: 15em; padding: 0.43em 0; overflow: hidden; }
+.nt-size { display: grid; grid-template-columns: 4em minmax(0, 1fr) 7em 9em; gap: 0.86em; align-items: center; min-height: 2.4em; }
+.nt-size > i, .nt-shares > div > i { display: block; height: 0.57em; background: color-mix(in oklab, var(--foreground) 10%, transparent); border-radius: var(--radius-ctl); overflow: hidden; }
+.nt-size i > i, .nt-shares i > i { display: block; height: 100%; background: var(--primary); }
+.nt-size > span { text-align: right; }
+.nt-size > small { color: var(--muted-foreground); }
+.nt-shares { display: grid; gap: 0.57em; }
+.nt-shares > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.21em 0.71em; }
+.nt-shares span { overflow-wrap: anywhere; }
+.nt-shares > div > i { grid-column: 1 / -1; height: 0.36em; }
+.nt-packetpage { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--dt-gap); }
+.nt-packets { padding: 0; gap: 0; display: block; }
+.nt-packet { display: grid; grid-template-columns: 4em 6em 11em 11em 7em 4em minmax(0, 1fr); gap: 0.71em; align-items: center; width: 100%; min-height: 2.6em; padding: 0.21em 0.86em; border: 0; border-bottom: 1px solid var(--border); background: none; color: inherit; font: inherit; text-align: left; }
+.nt-packet > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nt-packet.nt-headrow { position: sticky; top: 0; background: var(--card); z-index: 1; }
+.nt-hex { margin: 0; overflow: auto; font-size: 0.93em; -webkit-user-select: text; user-select: text; }
+.nt-map { overflow: auto; height: 100%; }
+.nt-map svg { min-width: 100%; min-height: 100%; }
+.nt-map line { stroke: var(--muted-foreground); stroke-width: 2; }
+.nt-map line.nt-bad { stroke: var(--destructive); stroke-width: 4; }
+.nt-map rect { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+.nt-map g.nt-read rect { stroke: var(--primary); }
+.nt-map g.nt-warned rect { stroke: var(--warning); stroke-width: 3; }
+.nt-map g.nt-read { cursor: pointer; }
+.nt-map text { fill: var(--foreground); text-anchor: middle; font-size: 13px; font-weight: 600; }
+.nt-map text.nt-end { text-anchor: start; }
+.nt-map text.nt-sub, .nt-map text.nt-end { fill: var(--muted-foreground); font-size: 11px; font-weight: 400; }
+.dt-split > .dt-layer .nt-facts.nt-wide { grid-template-columns: minmax(8em, max-content) minmax(0, 1fr); }

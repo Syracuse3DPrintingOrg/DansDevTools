@@ -1,0 +1,679 @@
+# Testers, protocols and the adapters that connect them.
+#
+# One file, read by the console's Hardware page, `ddt hardware`, and the bus
+# and power monitors. It holds no site data: what a site has in its drawers is
+# its add-on library, where each add-on names the adapter it is (`adapter`).
+#
+# An adapter fits a tester when the way it connects (`connects`) is one of the
+# tester's interfaces, unless it lists `testers` itself. Adapters marked
+# `onboard` are part of the tester and need nothing extra. Entries with
+# `device = true` are meters, supplies and plugs: what is read, not how.
+#
+# Facts here come from the parts' datasheets and vendor pages. Anything not yet
+# tried on a bench says so in its note.
+
+format = "ddt-hardware/1"
+
+# Testers -------------------------------------------------------------------
+
+[testers.pi5]
+title = "Raspberry Pi 5"
+kind = "pi"
+interfaces = ["usb", "gpio-uart", "gpio-i2c", "gpio-spi", "gpio-1wire", "pi-hat", "network"]
+notes = "Two USB 3 and two USB 2 ports. UART0 on GPIO 14 and 15 is free once the console is moved off it (raspi-config)."
+
+[testers.pi4]
+title = "Raspberry Pi 4"
+kind = "pi"
+interfaces = ["usb", "gpio-uart", "gpio-i2c", "gpio-spi", "gpio-1wire", "pi-hat", "network"]
+
+[testers.cm5]
+title = "Compute Module 5 on its IO board"
+kind = "pi"
+interfaces = ["usb", "gpio-uart", "gpio-i2c", "gpio-spi", "gpio-1wire", "pi-hat", "network"]
+
+[testers.pi-zero-2w]
+title = "Raspberry Pi Zero 2 W"
+kind = "pi"
+interfaces = ["usb", "gpio-uart", "gpio-i2c", "gpio-spi", "gpio-1wire", "pi-hat", "network"]
+notes = "One micro USB OTG port: a USB hub is needed for more than one adapter. Wi-Fi only."
+
+[testers.linux-pc]
+title = "Linux PC or VM with USB"
+kind = "pi"
+interfaces = ["usb", "network"]
+notes = "Any Debian machine DDT can reach over SSH. USB adapters only: no GPIO bus pins."
+
+[testers.esp32]
+title = "ESP32 board (ESP32, S2, C3)"
+kind = "esp32"
+interfaces = ["esp-uart", "esp-i2c", "esp-spi", "esp-1wire", "esp-twai", "network"]
+notes = "Runs ESPHome firmware, not the Pi tools. Readings reach the power monitor over MQTT, Home Assistant or its web server."
+
+[testers.esp32-s3]
+title = "ESP32-S3 board (DevKit, Feather)"
+kind = "esp32"
+interfaces = ["esp-uart", "esp-i2c", "esp-spi", "esp-1wire", "esp-twai", "esp-usb", "network"]
+notes = "The Feather has a STEMMA QT port for I2C sensors."
+
+[testers.esp32-s3-rs485-can]
+title = "Industrial ESP32-S3 board with RS-485 and CAN (Waveshare ESP32-S3-RS485-CAN)"
+kind = "esp32"
+interfaces = ["esp-uart", "esp-i2c", "esp-twai", "network", "onboard-rs485", "onboard-can"]
+notes = "Isolated RS-485 and CAN transceivers on board. The RS-485 direction pin is GPIO 47 (per the vendor's wiki; check the board in hand)."
+
+# Protocols -----------------------------------------------------------------
+
+[protocols.rs232]
+title = "RS-232"
+group = "Serial"
+tool = "bus-monitor"
+notes = "Plus and minus 3 to 15 V. Never wire it to a 3.3 V UART pin directly."
+
+[protocols.rs485]
+title = "RS-485 (two-wire, half duplex)"
+group = "Serial"
+tool = "bus-monitor"
+notes = "A, B and ground. Listening needs only A, B and ground; leave the bus's supply wire off. Terminate the two ends of a long bus with 120 ohm."
+
+[protocols.rs422]
+title = "RS-422 and four-wire RS-485"
+group = "Serial"
+tool = "bus-monitor"
+
+[protocols.uart]
+title = "UART (TTL, 3.3 or 5 V)"
+group = "Serial"
+tool = "bus-monitor"
+notes = "Tap a target's TX through a 1 kOhm resistor with a common ground. Check the voltage first: 5 V into a Pi pin damages it."
+
+[protocols.modbus-rtu]
+title = "Modbus RTU"
+group = "Industrial"
+over = "rs485"
+tool = "bus-monitor"
+notes = "Also read and polled by the power monitor for meters, supplies and charge controllers."
+
+[protocols.modbus-tcp]
+title = "Modbus TCP"
+group = "Industrial"
+over = "network"
+tool = "bus-monitor"
+
+[protocols.sunspec]
+title = "SunSpec (Modbus TCP or RTU)"
+group = "Power"
+over = "modbus-tcp"
+tool = "power-monitor"
+notes = "Inverters from SMA, Fronius, SolarEdge, Enphase gateways and others."
+
+[protocols.ve-direct]
+title = "Victron VE.Direct"
+group = "Power"
+over = "uart"
+tool = "power-monitor"
+notes = "19200 8N1, 3.3 or 5 V TTL depending on the product. Victron's VE.Direct to USB cable is isolated."
+
+[protocols.nmea0183]
+title = "NMEA 0183"
+group = "Serial"
+over = "rs422"
+tool = "bus-monitor"
+notes = "4800 baud (38400 for AIS). Usually RS-422; many GPS modules speak it on a 3.3 V UART."
+
+[protocols.dmx512]
+title = "DMX512"
+group = "Serial"
+over = "rs485"
+tool = "bus-monitor"
+notes = "250000 baud 8N2. A USB RS-485 adapter must support that rate (FTDI and CH340 do)."
+
+[protocols.sdi12]
+title = "SDI-12"
+group = "Serial"
+tool = "bus-monitor"
+notes = "1200 baud 7E1 on one 5 V data line, inverted. Needs a level-shifting adapter, not a plain UART."
+
+[protocols.tcp]
+title = "TCP and UDP streams"
+group = "Network"
+over = "network"
+tool = "bus-monitor"
+
+[protocols.mqtt]
+title = "MQTT"
+group = "Network"
+over = "network"
+tool = "bus-monitor"
+notes = "Also a source for the power monitor."
+
+[protocols.i2c]
+title = "I2C and SMBus"
+group = "Board"
+tool = "bus-monitor"
+notes = "The Pi is the bus controller: it scans and reads registers. It cannot listen in on another controller's bus; use a logic analyzer for that."
+
+[protocols.spi]
+title = "SPI"
+group = "Board"
+tool = "bus-monitor"
+notes = "The Pi is the controller: it can read a device's registers. To watch another controller's traffic, use a logic analyzer."
+
+[protocols.one-wire]
+title = "1-Wire"
+group = "Board"
+tool = "bus-monitor"
+notes = "The Pi's w1-gpio overlay (GPIO 4 by default) with a 4.7 kOhm pull-up, or a DS2484 on I2C."
+
+[protocols.can]
+title = "CAN 2.0"
+group = "Vehicle and machine"
+tool = "bus-monitor"
+notes = "SocketCAN on the Pi. Listen-only mode is used unless writes are on."
+
+[protocols.can-fd]
+title = "CAN FD"
+group = "Vehicle and machine"
+tool = "bus-monitor"
+
+[protocols.j1939]
+title = "SAE J1939"
+group = "Vehicle and machine"
+over = "can"
+tool = "bus-monitor"
+notes = "250 or 500 kbit/s, 29-bit identifiers. Fault codes (DM1) are decoded."
+
+[protocols.obd2]
+title = "OBD-II"
+group = "Vehicle and machine"
+over = "can"
+tool = "bus-monitor"
+notes = "ISO 15765 over CAN at 500 kbit/s on pins 6 and 14 of the vehicle's socket. Reading PIDs and codes needs writes on (it sends requests)."
+
+[protocols.canopen]
+title = "CANopen"
+group = "Vehicle and machine"
+over = "can"
+tool = "bus-monitor"
+
+[protocols.lin]
+title = "LIN"
+group = "Vehicle and machine"
+over = "uart"
+tool = "bus-monitor"
+notes = "A 12 V single-wire bus: needs a LIN transceiver in front of a UART."
+
+[protocols.logic]
+title = "Logic capture (any of the above, passively)"
+group = "Board"
+tool = "bus-monitor"
+notes = "sigrok-cli and its protocol decoders, run as a separate program."
+
+[protocols.ina2xx]
+title = "INA219, INA226, INA228, INA237, INA238 power monitors"
+group = "Power"
+over = "i2c"
+tool = "power-monitor"
+
+[protocols.ct-clamp]
+title = "Current clamps (CT)"
+group = "Power"
+tool = "power-monitor"
+
+[protocols.smart-plug]
+title = "Smart plugs and relays with metering (Shelly, Tasmota, ESPHome, Kasa)"
+group = "Power"
+over = "network"
+tool = "power-monitor"
+
+[protocols.home-assistant]
+title = "Home Assistant sensors"
+group = "Power"
+over = "network"
+tool = "power-monitor"
+notes = "Read only, through the REST API with a long-lived token."
+
+[protocols.iotawatt]
+title = "IoTaWatt"
+group = "Power"
+over = "network"
+tool = "power-monitor"
+
+[protocols.nut]
+title = "UPS through NUT"
+group = "Power"
+over = "network"
+tool = "power-monitor"
+
+[protocols.scpi]
+title = "SCPI bench instruments"
+group = "Power"
+tool = "power-monitor"
+notes = "Owon SPE, Korad KA3005P and similar supplies on USB serial or LAN."
+
+# Adapters ------------------------------------------------------------------
+# Onboard: part of the tester, nothing to plug in.
+
+[adapters.network]
+title = "Ethernet or Wi-Fi on the tester"
+connects = "network"
+onboard = true
+protocols = ["modbus-tcp", "sunspec", "tcp", "mqtt", "smart-plug", "home-assistant", "iotawatt", "nut", "scpi"]
+
+[adapters.pi-uart]
+title = "Pi UART on GPIO 14 and 15 (3.3 V)"
+connects = "gpio-uart"
+onboard = true
+protocols = ["uart", "ve-direct", "nmea0183"]
+notes = "3.3 V only. Disable the serial console first."
+
+[adapters.pi-i2c]
+title = "Pi I2C on GPIO 2 and 3"
+connects = "gpio-i2c"
+onboard = true
+protocols = ["i2c", "ina2xx"]
+notes = "Turn I2C on with raspi-config. The tool's user is added to the i2c group."
+
+[adapters.pi-spi]
+title = "Pi SPI0 on GPIO 8 to 11"
+connects = "gpio-spi"
+onboard = true
+protocols = ["spi"]
+
+[adapters.pi-1wire]
+title = "Pi 1-Wire (w1-gpio overlay)"
+connects = "gpio-1wire"
+onboard = true
+protocols = ["one-wire"]
+notes = "dtoverlay=w1-gpio in config.txt, a 4.7 kOhm pull-up to 3.3 V."
+
+[adapters.esp-uart]
+title = "ESP32 UART pins"
+connects = "esp-uart"
+onboard = true
+protocols = ["uart", "ve-direct", "nmea0183"]
+
+[adapters.esp-i2c]
+title = "ESP32 I2C pins (STEMMA QT on a Feather)"
+connects = "esp-i2c"
+onboard = true
+protocols = ["i2c", "ina2xx"]
+
+[adapters.esp-spi]
+title = "ESP32 SPI pins"
+connects = "esp-spi"
+onboard = true
+protocols = ["spi"]
+
+[adapters.esp-1wire]
+title = "ESP32 1-Wire (ESPHome one_wire)"
+connects = "esp-1wire"
+onboard = true
+protocols = ["one-wire"]
+
+[adapters.esp32-s3-rs485-can-board]
+title = "RS-485 and CAN transceivers on the industrial ESP32-S3 board"
+connects = "onboard-rs485"
+onboard = true
+testers = ["esp32-s3-rs485-can"]
+protocols = ["rs485", "modbus-rtu", "dmx512", "can", "j1939", "obd2", "canopen"]
+
+# USB serial and RS-485.
+
+[adapters.usb-rs485-ftdi]
+title = "USB to RS-485 adapter (FT232RL with SP485EEN)"
+usb = "0403:6001"
+connects = "usb"
+protocols = ["rs485", "modbus-rtu", "dmx512", "nmea0183"]
+popular = true
+notes = "Set the FTDI latency timer to 1 ms for buses that take turns quickly (the bus monitor does this when it can)."
+
+[adapters.usb-rs485-ch340]
+title = "USB to RS-485 dongle (CH340 with MAX485)"
+usb = "1a86:7523"
+connects = "usb"
+protocols = ["rs485", "modbus-rtu", "dmx512"]
+popular = true
+notes = "The cheap blue stick. No isolation; fine on the bench."
+
+[adapters.usb-rs232-485-ttl-isolated]
+title = "Isolated USB to RS-232, RS-485 and TTL (Waveshare, FT232RNL)"
+usb = "0403:6001"
+connects = "usb"
+protocols = ["rs232", "rs485", "rs422", "uart", "modbus-rtu", "nmea0183", "dmx512"]
+popular = true
+notes = "Galvanic isolation: the safe choice on equipment with its own mains supply."
+
+[adapters.usb-rs232-ftdi]
+title = "USB to RS-232 cable with DB9 (FTDI FT232R)"
+usb = "0403:6001"
+connects = "usb"
+protocols = ["rs232", "nmea0183"]
+popular = true
+
+[adapters.usb-rs232-pl2303]
+title = "USB to RS-232 cable (Prolific PL2303)"
+usb = "067b:2303"
+connects = "usb"
+protocols = ["rs232", "nmea0183"]
+notes = "Many sold are counterfeit chips that newer drivers refuse. Prefer FTDI."
+
+[adapters.max485-ttl]
+title = "MAX485 TTL to RS-485 module"
+connects = "gpio-uart"
+testers = ["pi5", "pi4", "cm5", "pi-zero-2w", "esp32", "esp32-s3"]
+protocols = ["rs485", "modbus-rtu", "dmx512"]
+popular = true
+notes = "A 5 V part with DE and RE pins to drive. On 3.3 V boards prefer a MAX3485 module, or power it at 5 V and level shift RO."
+
+[adapters.max3485-auto]
+title = "Auto-direction 3.3 V TTL to RS-485 module (MAX3485 or SP3485)"
+connects = "gpio-uart"
+testers = ["pi5", "pi4", "cm5", "pi-zero-2w", "esp32", "esp32-s3"]
+protocols = ["rs485", "modbus-rtu", "dmx512"]
+popular = true
+notes = "No direction pin to drive: the module switches by itself. The easiest RS-485 for an ESP32."
+
+[adapters.max3232-ttl]
+title = "MAX3232 TTL to RS-232 module (DB9)"
+connects = "gpio-uart"
+testers = ["pi5", "pi4", "cm5", "pi-zero-2w", "esp32", "esp32-s3"]
+protocols = ["rs232", "nmea0183"]
+popular = true
+
+[adapters.usb-ttl-ftdi]
+title = "USB to TTL serial (FTDI FT232, 3.3 or 5 V jumper)"
+usb = "0403:6001"
+connects = "usb"
+protocols = ["uart", "ve-direct", "nmea0183"]
+popular = true
+
+[adapters.usb-ttl-cp2102]
+title = "USB to TTL serial (Silicon Labs CP2102)"
+usb = "10c4:ea60"
+connects = "usb"
+protocols = ["uart", "ve-direct", "nmea0183"]
+popular = true
+
+[adapters.usb-ttl-ch340]
+title = "USB to TTL serial (CH340, also the ESP32-CAM-MB programmer)"
+usb = "1a86:7523"
+connects = "usb"
+protocols = ["uart", "ve-direct"]
+popular = true
+
+[adapters.vedirect-usb]
+title = "Victron VE.Direct to USB cable"
+usb = "0403:6015"
+connects = "usb"
+protocols = ["ve-direct"]
+popular = true
+notes = "Isolated, and the right connector. An FTDI TTL adapter on 3.3 V works as well with the plug pinned out by hand."
+
+[adapters.sdi12-usb]
+title = "USB SDI-12 adapter (for example Liudr SDI-12 USB)"
+connects = "usb"
+protocols = ["sdi12"]
+notes = "Shows as a USB serial port speaking text commands."
+
+[adapters.lin-transceiver]
+title = "LIN transceiver module (TJA1021 or MCP2003) on a UART"
+connects = "gpio-uart"
+testers = ["pi5", "pi4", "cm5", "esp32", "esp32-s3"]
+protocols = ["lin"]
+notes = "Needs the bus's 12 V. Untested here."
+
+[adapters.rs485-eth-gateway]
+title = "RS-485 to Ethernet gateway (Modbus TCP to RTU)"
+connects = "network"
+protocols = ["modbus-rtu", "modbus-tcp"]
+popular = true
+notes = "Puts an RS-485 bus on the LAN, so any tester can read it as Modbus TCP."
+
+# CAN.
+
+[adapters.rs485-can-hat]
+title = "RS-485 and CAN HAT for the Pi (Waveshare, MCP2515 and SP3485)"
+connects = "pi-hat"
+protocols = ["rs485", "modbus-rtu", "can", "j1939", "obd2", "canopen", "dmx512"]
+popular = true
+notes = "dtoverlay=mcp2515-can0 with the HAT's crystal (12 MHz on most) and interrupt pin."
+
+[adapters.can-fd-hat]
+title = "2-channel CAN FD HAT (Waveshare, MCP2518FD)"
+connects = "pi-hat"
+protocols = ["can", "can-fd", "j1939", "obd2", "canopen"]
+popular = true
+
+[adapters.usb-can-gsusb]
+title = "USB to CAN adapter, candleLight or CANable firmware (gs_usb)"
+usb = "1d50:606f"
+connects = "usb"
+protocols = ["can", "can-fd", "j1939", "obd2", "canopen"]
+popular = true
+notes = "Shows up as a SocketCAN interface with no driver to install. CAN FD on the CANable 2.0 only."
+
+[adapters.usb-can-weact]
+title = "WeAct USB to CAN V2"
+connects = "usb"
+protocols = ["can", "can-fd", "j1939", "obd2", "canopen"]
+notes = "Whether it speaks gs_usb or SLCAN depends on its firmware: check before buying for a Pi."
+
+[adapters.mcp2515-module]
+title = "MCP2515 and TJA1050 CAN module on SPI"
+connects = "gpio-spi"
+testers = ["pi5", "pi4", "cm5", "pi-zero-2w"]
+protocols = ["can", "j1939", "obd2", "canopen"]
+notes = "The TJA1050 wants 5 V; the MCP2515 then needs level shifting to a Pi's 3.3 V pins."
+
+[adapters.sn65hvd230]
+title = "SN65HVD230 3.3 V CAN transceiver"
+connects = "esp-twai"
+protocols = ["can", "j1939", "obd2", "canopen"]
+popular = true
+notes = "Pairs with the ESP32's built-in CAN controller (TWAI)."
+
+[adapters.obd2-cable]
+title = "OBD-II socket to DB9 or open-end cable"
+connects = "usb"
+protocols = ["obd2"]
+notes = "Not an interface by itself: carries CAN-H (pin 6), CAN-L (pin 14) and ground to a CAN adapter."
+
+# I2C, SPI, 1-Wire and capture.
+
+[adapters.pi-stemma-qt]
+title = "STEMMA QT / Qwiic breakout for the Pi (Adafruit)"
+connects = "gpio-i2c"
+protocols = ["i2c", "ina2xx"]
+notes = "Plug and play I2C for STEMMA QT sensors such as the INA238 breakout."
+
+[adapters.usb-i2c-mcp2221]
+title = "USB to I2C bridge (MCP2221A)"
+usb = "04d8:00dd"
+connects = "usb"
+protocols = ["i2c", "ina2xx", "uart"]
+popular = true
+notes = "Gives a PC an I2C bus. Its I2C side is not exposed as /dev/i2c on Linux without a kernel driver; the bus monitor uses it through hidapi only when that is installed."
+
+[adapters.usb-i2c-cp2112]
+title = "USB to SMBus bridge (CP2112)"
+usb = "10c4:ea90"
+connects = "usb"
+protocols = ["i2c", "ina2xx"]
+notes = "The hid-cp2112 kernel driver gives it a /dev/i2c-N."
+
+[adapters.ch341a]
+title = "CH341A USB programmer (SPI and I2C)"
+usb = "1a86:5512"
+connects = "usb"
+protocols = ["spi", "i2c"]
+notes = "For flash chips with flashrom. 5 V on its I/O unless modded."
+
+[adapters.level-shifter]
+title = "Bidirectional level shifter (TXS0108E or BSS138)"
+connects = "gpio-i2c"
+testers = ["pi5", "pi4", "cm5", "pi-zero-2w", "esp32", "esp32-s3"]
+protocols = ["uart", "i2c", "spi"]
+notes = "For 5 V targets. The TXS0108E dislikes I2C's pull-ups; use a BSS138 board for I2C."
+
+[adapters.ds18b20]
+title = "DS18B20 temperature probe with 4.7 kOhm pull-up"
+connects = "gpio-1wire"
+testers = ["pi5", "pi4", "cm5", "pi-zero-2w", "esp32", "esp32-s3"]
+protocols = ["one-wire"]
+popular = true
+
+[adapters.ds2484]
+title = "DS2484 I2C to 1-Wire bridge"
+connects = "gpio-i2c"
+protocols = ["one-wire"]
+notes = "Linux has a ds2482 driver that covers it; the bus monitor reads /sys/bus/w1."
+
+[adapters.usb-logic-fx2]
+title = "USB logic analyzer, 8 channels 24 MHz (FX2, fx2lafw)"
+usb = "0925:3881"
+connects = "usb"
+protocols = ["logic", "uart", "i2c", "spi", "can", "one-wire", "rs232", "rs485", "lin", "dmx512"]
+popular = true
+notes = "Passive: watches a bus without joining it. Through a transceiver for RS-485, RS-232 and CAN. sigrok's fx2lafw firmware loads at plug-in."
+
+# Power sources and the devices the power monitor reads. `device = true` marks a thing
+# being measured rather than an interface: it is listed beside the matrix, not in it.
+
+[adapters.ina238-breakout]
+title = "INA238 power monitor breakout (Adafruit 6349 or a board with the chip)"
+connects = "gpio-i2c"
+testers = ["pi5", "pi4", "cm5", "pi-zero-2w", "esp32", "esp32-s3", "esp32-s3-rs485-can"]
+protocols = ["ina2xx"]
+popular = true
+notes = "Up to 85 V, 15 mOhm shunt for 10 A on Adafruit's board. VIN on its header is the logic supply, not the measured rail: the rail goes on VBUS and VIN+."
+
+[adapters.ina226-breakout]
+title = "INA226 power monitor breakout"
+connects = "gpio-i2c"
+testers = ["pi5", "pi4", "cm5", "pi-zero-2w", "esp32", "esp32-s3", "esp32-s3-rs485-can"]
+protocols = ["ina2xx"]
+popular = true
+notes = "36 V, usually a 0.1 Ohm shunt (0.8 A). Fit a smaller shunt for more current."
+
+[adapters.ina219-breakout]
+title = "INA219 power monitor breakout"
+connects = "gpio-i2c"
+testers = ["pi5", "pi4", "cm5", "pi-zero-2w", "esp32", "esp32-s3", "esp32-s3-rs485-can"]
+protocols = ["ina2xx"]
+popular = true
+notes = "26 V, 0.1 Ohm shunt for 3.2 A."
+
+[adapters.ads1115-ct]
+title = "ADS1115 ADC with an SCT-013 current clamp (voltage-output model)"
+connects = "gpio-i2c"
+testers = ["pi5", "pi4", "cm5", "pi-zero-2w"]
+protocols = ["ct-clamp", "i2c"]
+popular = true
+notes = "Buy the SCT-013 with a built-in burden (it says 1V on it, for example 30A/1V). Bias the clamp to mid-rail. The ADS1115's 860 samples a second gives a usable RMS, not a power analyser."
+
+[adapters.pzem-004t]
+title = "PZEM-004T v3 AC meter with its split-core CT"
+device = true
+connects = "gpio-uart"
+testers = ["pi5", "pi4", "cm5", "pi-zero-2w", "esp32", "esp32-s3"]
+protocols = ["modbus-rtu", "ct-clamp"]
+popular = true
+notes = "Modbus RTU at 9600 8N1 on 5 V TTL. Its mains side is live: keep it in a closed box. A USB TTL adapter works too."
+
+[adapters.pzem-017]
+title = "PZEM-017 DC meter with external shunt"
+device = true
+connects = "gpio-uart"
+testers = ["pi5", "pi4", "cm5", "pi-zero-2w", "esp32", "esp32-s3", "esp32-s3-rs485-can"]
+protocols = ["modbus-rtu"]
+notes = "RS-485, 9600 8N2. Up to 300 V DC."
+
+[adapters.eastron-sdm]
+title = "Eastron SDM120 or SDM630 DIN-rail meter"
+device = true
+connects = "usb"
+protocols = ["modbus-rtu"]
+notes = "RS-485 Modbus; reach it with any RS-485 adapter above. Listed so the meter itself shows on the matrix."
+
+[adapters.shelly-pm]
+title = "Shelly Plus 1PM, Plug S or other metering Shelly"
+device = true
+connects = "network"
+protocols = ["smart-plug", "mqtt", "home-assistant"]
+popular = true
+
+[adapters.sonoff-s31]
+title = "Sonoff S31 plug (ESPHome or Tasmota)"
+device = true
+connects = "network"
+protocols = ["smart-plug", "mqtt", "home-assistant"]
+popular = true
+
+[adapters.kasa-plug]
+title = "TP-Link Kasa KP115 or HS110 plug"
+device = true
+connects = "network"
+protocols = ["smart-plug", "home-assistant"]
+notes = "Older firmware answers the local protocol on port 9999. Newer firmware needs the cloud login (KLAP), which the power monitor does not do: read those through Home Assistant."
+
+[adapters.zigbee-ct-meter]
+title = "Zigbee energy meter with CT clamp (Tuya)"
+device = true
+connects = "network"
+protocols = ["home-assistant", "mqtt"]
+notes = "Only through Zigbee2MQTT or Home Assistant."
+
+[adapters.iotawatt]
+title = "IoTaWatt panel monitor"
+device = true
+connects = "network"
+protocols = ["iotawatt", "home-assistant"]
+
+[adapters.ups-usb]
+title = "UPS on USB, read through NUT"
+device = true
+connects = "usb"
+protocols = ["nut"]
+
+[adapters.riden-rd60xx]
+title = "Riden RD6006, RD6012 or RD6018 bench supply"
+device = true
+connects = "usb"
+protocols = ["modbus-rtu"]
+popular = true
+notes = "Modbus RTU over its USB port (CH340) or the TTL header. The register map comes from community libraries, not Riden."
+
+[adapters.dps5005]
+title = "DPS5005 or DPS5015 programmable supply module"
+device = true
+connects = "usb"
+protocols = ["modbus-rtu"]
+notes = "The communication version only, with its USB or Bluetooth board."
+
+[adapters.korad-ka3005p]
+title = "Korad KA3005P (and its Tenma and RS Pro twins)"
+device = true
+connects = "usb"
+protocols = ["scpi"]
+notes = "A small command set close to SCPI over USB serial, 9600 baud."
+
+[adapters.owon-spe]
+title = "Owon SPE series supply"
+device = true
+connects = "usb"
+protocols = ["scpi"]
+notes = "SCPI over USB serial, 115200 baud."
+
+[adapters.epever-cable]
+title = "EPEver RJ45 to USB cable (CC-USB-RS485)"
+connects = "usb"
+protocols = ["modbus-rtu"]
+popular = true
+notes = "For EPEver Tracer and Triron charge controllers: Modbus RTU at 115200."
+
+[adapters.renogy-rs232]
+title = "Renogy RJ12 RS-232 cable for Wanderer and Rover controllers"
+connects = "usb"
+protocols = ["rs232", "modbus-rtu"]
+notes = "Modbus RTU over RS-232 at 9600. The BT-1 Bluetooth module uses the same port."

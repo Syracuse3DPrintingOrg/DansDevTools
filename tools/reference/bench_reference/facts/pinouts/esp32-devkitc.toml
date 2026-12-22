@@ -1,0 +1,51 @@
+title = "ESP32-DevKitC V4"
+group = "Boards"
+words = "esp32 devkit devkitc wroom 38 pin espressif"
+says = "3.3 V logic. Free for anything: 4, 13, 14, 16 to 19, 21 to 23, 25 to 27, 32 and 33."
+view = "From above, with the antenna at the top and USB at the bottom"
+flip = "From underneath the board"
+shape = "board"
+usb = "bottom"
+antenna = "top"
+columns = ["3V3 EN 36 39 34 35 32 33 25 26 27 14 12 GND1 13 9 10 11 5V", "GND2 23 22 1 3 21 GND3 19 18 5 17 16 4 0 2 15 8 7 6"]
+notes = [
+  "GPIO12 must be low at power up, or most modules do not start: nothing may pull it up.",
+  "GPIO0 low at reset starts the download mode. GPIO2 must be low or free for it.",
+  "GPIO34, 35, 36 and 39 are inputs only and have no pull-ups.",
+  "GPIO6 to 11 belong to the flash. Do not use them.",
+  "ADC2 pins (0, 2, 4, 12 to 15, 25 to 27) cannot be read as analog while Wi-Fi is on.",
+  "On modules with extra memory (WROVER) GPIO16 and 17 are taken too.",
+]
+pins = [
+  ["3V3", "3.3 V", "v3", "Supply"], ["EN", "EN", "ctl", "Low resets the chip"], ["36", "GPIO36", "adc", "VP, ADC1, input only"], ["39", "GPIO39", "adc", "VN, ADC1, input only"], ["34", "GPIO34", "adc", "ADC1, input only"], ["35", "GPIO35", "adc", "ADC1, input only"],
+  ["32", "GPIO32", "io", "ADC1, touch"], ["33", "GPIO33", "io", "ADC1, touch"], ["25", "GPIO25", "io", "DAC 1, ADC2"], ["26", "GPIO26", "io", "DAC 2, ADC2"], ["27", "GPIO27", "io", "ADC2, touch"], ["14", "GPIO14", "io", "HSPI CLK, ADC2"], ["12", "GPIO12", "care", "Must be low at power up. HSPI MISO"],
+  ["GND1", "GND", "gnd", ""], ["13", "GPIO13", "io", "HSPI MOSI, ADC2"], ["9", "GPIO9", "nc", "Flash: do not use"], ["10", "GPIO10", "nc", "Flash: do not use"], ["11", "GPIO11", "nc", "Flash: do not use"], ["5V", "5 V", "power", "Supply out, or in when USB is not plugged in"],
+  ["GND2", "GND", "gnd", ""], ["23", "GPIO23", "bus", "VSPI MOSI"], ["22", "GPIO22", "bus", "I2C SCL"], ["1", "GPIO1", "bus", "U0TXD, to the USB chip"], ["3", "GPIO3", "bus", "U0RXD, from the USB chip"], ["21", "GPIO21", "bus", "I2C SDA"], ["GND3", "GND", "gnd", ""],
+  ["19", "GPIO19", "bus", "VSPI MISO"], ["18", "GPIO18", "bus", "VSPI CLK"], ["5", "GPIO5", "care", "Boot pin, pulled up: sets SDIO timing only. VSPI CS"], ["17", "GPIO17", "io", "U2TXD"], ["16", "GPIO16", "io", "U2RXD"], ["4", "GPIO4", "io", "ADC2, touch"], ["0", "GPIO0", "care", "Boot button: low at reset starts the download mode"],
+  ["2", "GPIO2", "care", "Boot pin: low or free to download"], ["15", "GPIO15", "care", "Boot pin: low hides the boot messages"], ["8", "GPIO8", "nc", "Flash: do not use"], ["7", "GPIO7", "nc", "Flash: do not use"], ["6", "GPIO6", "nc", "Flash: do not use"],
+]
+
+[[sources]]
+name = "Espressif, ESP32-DevKitC V4 user guide"
+url = "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html"
+face = "Board from above with the antenna at the top, header tables J2 (left) and J3 (right)"
+
+[[sources]]
+name = "Espressif KiCad library, ESP32-DevKitC footprint"
+url = "https://github.com/espressif/kicad-libraries/blob/main/footprints/Espressif.pretty/ESP32-DevKitC.kicad_mod"
+face = "Pads from above with the antenna at the top, each one named"
+
+[[sources]]
+name = "Espressif, esptool boot mode selection"
+url = "https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html"
+face = "Text on GPIO0, 2, 12 and 15"
+
+[[sources]]
+name = "Espressif, ESP32 datasheet"
+url = "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+face = "Boot pin table and pin functions"
+
+[[sources]]
+name = "Espressif, ESP-IDF GPIO reference"
+url = "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html"
+face = "Text on input only, flash and ADC2 pins"

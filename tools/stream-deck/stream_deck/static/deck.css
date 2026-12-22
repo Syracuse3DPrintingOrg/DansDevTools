@@ -1,0 +1,42 @@
+/* Layout only: colours and the frame come from UIBroker and the DDT touch kit. The keys themselves are pictures the
+   service draws, the same as on the deck. */
+.sd-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 23em); gap: 0.86em; min-height: 0; height: 100%; }
+.sd-deck { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 0.71em; }
+.sd-bar { display: flex; align-items: center; gap: 0.57em; }
+.sd-place { flex: 1 1 auto; min-width: 0; justify-content: flex-start; text-align: left; }
+.sd-place img { width: 2em; height: 2em; border-radius: var(--radius); }
+.sd-place span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sd-place small { color: var(--muted-foreground); font-weight: 400; margin-left: 0.57em; }
+.sd-hold { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; container-type: size; }
+/* As large as fits, whatever the deck's shape. */
+.sd-keys { --w: min(100cqw, 100cqh * var(--c) / var(--r)); width: var(--w); display: grid; gap: calc(var(--w) / var(--c) * 0.09); grid-template-columns: repeat(var(--c), minmax(0, 1fr)); }
+.sd-key { position: relative; aspect-ratio: 1; min-width: 0; padding: 0; overflow: hidden; border: 1px solid var(--dt-edge); border-radius: var(--radius); background: oklch(0 0 0); cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
+.sd-key img, .sd-tile img { width: 100%; height: 100%; display: block; pointer-events: none; -webkit-user-drag: none; }
+.sd-key.sd-empty { background: none; border-style: dashed; }
+.sd-key.sd-empty svg { width: 28%; height: 28%; color: var(--muted-foreground); opacity: 0.55; }
+.sd-key.sd-on, .sd-key.sd-over { outline: 3px solid var(--primary); outline-offset: 2px; }
+.sd-key.sd-from img { opacity: 0.25; }
+.sd-ghost { position: fixed; z-index: 95; pointer-events: none; border-radius: var(--radius); box-shadow: var(--shadow-lg); transform: translate(-50%, -50%) scale(1.06); }
+.sd-hint { margin: 0; text-align: center; color: var(--muted-foreground); }
+.sd-side { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 0.71em; }
+.sd-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 0.71em; padding: 0.29em; margin: 0 -0.29em; }
+.sd-scroll > * { flex: none; }
+.sd-side h3 { margin: 0.29em 0 0; }
+.sd-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5em; }
+.sd-tile { aspect-ratio: 1; padding: 0; overflow: hidden; border: 1px solid var(--dt-edge); border-radius: var(--radius); background: oklch(0 0 0); cursor: pointer; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.sd-tile:active { outline: 2px solid var(--primary); }
+.sd-head { display: flex; align-items: center; gap: 0.86em; }
+.sd-head img { flex: none; width: 5.71em; height: 5.71em; border-radius: var(--radius); }
+.sd-head div { min-width: 0; display: flex; flex-direction: column; gap: 0.21em; }
+.sd-head b { font-size: 1.14em; overflow-wrap: anywhere; }
+.sd-head span { color: var(--muted-foreground); line-height: 1.35; }
+.sd-tones { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.43em; }
+.sd-tone { min-height: 3.14em; border: 1px solid var(--dt-edge); border-radius: var(--radius); cursor: pointer; color: oklch(1 0 0); display: flex; align-items: center; justify-content: center; }
+.sd-tone.sd-auto { background: var(--card); color: var(--foreground); font-size: 0.86em; }
+.sd-tone[aria-pressed="true"] { outline: 3px solid var(--primary); outline-offset: 1px; }
+.sd-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.6em, 1fr)); gap: 0.5em; }
+@media (max-width: 720px) {
+  .sd-page { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(22em, 1fr); height: auto; }
+  .sd-hold { container-type: inline-size; }
+  .sd-keys { --w: 100cqw; }
+}

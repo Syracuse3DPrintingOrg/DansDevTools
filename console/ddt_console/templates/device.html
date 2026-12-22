@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% import "_ui.html" as ui %}
+{% set nav = "overview" %}
+{% block title %}{{ d.name }}{% endblock %}
+{% block body %}
+{% set f = d.facts or {} %}
+{% set can_change = runs_tools(d) and not d.production and d.ssh_user %}
+{% set strip = device_strip() %}
+<nav class="switcher" aria-label="Devices">
+  {% for x in strip %}<a class="btn chip" href="/ddt/devices/{{ x.slug }}"{% if x.slug == d.slug %} aria-current="page"{% endif %}><span class="dot {{ "is-on" if x.online else "is-off" }}"></span>{{ x.name }}<span class="sr-only">{{ ", online" if x.online else ", offline" }}</span></a>{% endfor %}
+</nav>
+<div class="device-bar">
+  <span class="logo own" aria-hidden="true">{{ ui.icon("chip" if d.kind == "esp32" else ("server" if d.kind == "server" else "pi")) }}</span>
+  <div class="device-id">
+    <h1>{{ d.name }}</h1>
+    <div class="device-meta">{{ ui.online(d) }}{% if d.production %} {{ ui.role(d) }}{% endif %} <span>{{ KINDS[d.kind] }}</span> <span class="mono">{{ d.address }}</span>
+      <span class="hint">{% if not d.online %}{% if d.last_seen %}Last seen {{ d.last_seen|ago }}{% else %}Never seen{% endif %}{% elif d.facts_at %}Read {{ d.facts_at|ago }}{% endif %}</span></div>
+  </div>
+  {% if has_launcher and d.online %}<dl class="vitals" id="vitals" hidden><div><dt>CPU</dt><dd data-v="cpu"></dd></div><div><dt>Temp</dt><dd data-v="temp"></dd></div><div><dt>Memory free</dt><dd data-v="memory"></dd></div><div><dt>Storage free</dt><dd data-v="disk"></dd></div></dl>{% endif %}
+  {% if can_change %}<div class="actions"><form method="post" action="/ddt/devices/{{ d.slug }}/jobs" class="inline"><input type="hidden" name="action" value="inspect"><button class="btn">{{ ui.icon("refresh") }}Refresh</button></form></div>{% endif %}
+</div>
+<nav class="tabs" aria-label="{{ d.name }}">
+  {% for key, label in tabs %}<a href="/ddt/devices/{{ d.slug }}?tab={{ key }}"{% if tab == key %} aria-current="page"{% endif %}>{{ label }}{% if key == "io" and f.reboot %} <span class="badge badge-warning">Restart</span>{% endif %}{% if key == "tools" and outdated %} <span class="badge badge-info">{{ outdated|length }}</span>{% endif %}</a>{% endfor %}
+</nav>
+<div class="stack">
+{% if d.production %}<div class="alert alert-warning"><strong>Production.</strong> The console checks that it answers and never deploys to it.</div>{% endif %}
+{% if d.facts_error %}<div class="alert alert-danger"><strong>Last inspection failed.</strong> {{ d.facts_error }}</div>{% endif %}
+{% if tab == "overview" %}{% include "_home.html" %}
+{% elif tab == "screen" %}
+<section class="card screen-card">
+  <div class="card-header">
+    <span class="hint">{% if d.production %}Production: view only.{% else %}View Only by default. Drive sends your clicks and typing to the device.{% endif %}</span>
+    {% if has_launcher and not d.production %}
+    <form method="post" action="/ddt/devices/{{ d.slug }}/show" class="row-form" id="show">
+      <label class="sr-only" for="show-tool">Show on the screen</label>
+      <select id="show-tool" name="tool"><option value="">Home Screen</option>{% for i in installed if i.state in ("running", "partial") and not i.tool.home %}<option value="{{ i.tool.name }}">{{ i.tool.title }}</option>{% endfor %}</select>
+      <button class="btn btn-sm">Show</button>
+    </form>{% endif %}
+    <a class="btn btn-sm" href="/ddt/devices/{{ d.slug }}/screen" target="_blank" rel="noopener">Open in a Window</a></div>
+  <iframe class="screen-frame" src="/ddt/devices/{{ d.slug }}/screen?embed=1" title="{{ d.name }} screen" allow="fullscreen; clipboard-write"></iframe>
+</section>
+{% elif tab == "files" %}{% include "_files.html" %}
+{% elif tab == "tools" %}{% include "_device_tools.html" %}
+{% elif tab == "system" %}{% include "_system.html" %}
+{% elif tab == "io" %}
+{% include "_io.html" %}
+{% elif tab == "history" %}
+<section>
+{% set recent = history %}
+{% include "_jobs.html" %}
+</section>
+{% else %}
+<section class="card">
+  <div class="card-header"><h2>Configuration</h2><a class="btn btn-sm" href="/ddt/devices/{{ d.slug }}/edit">Edit</a></div>
+  <dl class="facts">
+    <dt>Screen</dt><dd>{{ d.config.screen or "None (headless)" }}{% if d.config.screen %}, rotation {{ d.config.rotation }}°{% endif %}</dd>
+    <dt>Other hardware</dt><dd>{% for a in d.config.accessories or [] %}<div>{{ a }}</div>{% else %}<span class="hint">None listed</span>{% endfor %}</dd>
+    <dt>Features</dt><dd>{{ (d.features|sort)|join(", ") or "" }}</dd>
+    <dt>Board</dt><dd>{{ d.config.board or "" }}</dd>
+    <dt>Location</dt><dd>{{ d.config.location or "" }}</dd>
+    <dt>In use for</dt><dd>{{ d.config.purpose or "" }}</dd>
+    {% if d.kind != "esp32" %}<dt>SSH</dt><dd>{% if d.ssh_user %}<span class="mono">{{ d.ssh_user }}@{{ d.address }}:{{ d.ssh_port }}</span>, key {{ d.ssh_key }}{% else %}Not set{% endif %}</dd>{% endif %}
+    {% if d.kind == "esp32" %}<dt>OTA</dt><dd>Port {{ d.ota_port }}{% if d.ota_secret %}, password {{ d.ota_secret }}{% endif %}{% if d.ota_noise_secret %}, encryption key {{ d.ota_noise_secret }}{% endif %}</dd>{% endif %}
+    <dt>Notes</dt><dd class="pre">{{ d.config.notes or "" }}</dd>
+  </dl>
+</section>
+
+{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="/ddt/static/home.js?v={{ asset_version }}" defer></script>{% endblock %}

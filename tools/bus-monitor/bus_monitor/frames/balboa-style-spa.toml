@@ -1,0 +1,63 @@
+format = "bus-monitor-frame/1"
+id = "balboa-style-spa"
+title = "Balboa-style spa bus"
+notes = """
+Spa packs of the Balboa BP family and their panels share one RS-485 pair at
+115200 8N1. Each frame is 7E, a length byte, a channel, a kind byte (AF or
+BF), a message type, its arguments, a CRC-8 and 7E again. The length counts
+from the length byte to the CRC. The CRC-8 covers the same bytes, with
+polynomial 0x07, initial value 0x02 and a final XOR of 0x02.
+
+The message names and the status fields come from public notes on these
+packs. Check the field offsets against a pack on the bench before relying
+on them; a temperature of 255 means the pack has not read the water yet.
+"""
+
+[framing]
+start = "7E"
+end = "7E"
+length_offset = 1
+length_size = 1
+length_adjust = 2
+max_length = 128
+
+[checksum]
+type = "crc8"
+from = 1
+to = -2
+at = -2
+poly = 0x07
+init = 0x02
+xor_out = 0x02
+
+[[fields]]
+name = "channel"
+offset = 2
+type = "u8"
+
+[[fields]]
+name = "type"
+offset = 4
+type = "u8"
+enum = { 0x00 = "New client clear to send", 0x01 = "Channel assignment request", 0x02 = "Channel assignment", 0x03 = "Channel assignment acknowledged", 0x06 = "Clear to send", 0x07 = "Nothing to send", 0x11 = "Toggle item request", 0x13 = "Status update", 0x20 = "Set temperature request", 0x21 = "Set time request", 0x22 = "Settings request" }
+
+[[messages]]
+name = "Status update"
+match = { offset = 4, value = 0x13 }
+
+[[messages.fields]]
+name = "water_temperature"
+offset = 7
+type = "u8"
+missing = 255
+description = "In the pack's display unit (Fahrenheit, or Celsius times two)."
+
+[[messages.fields]]
+name = "hour"
+offset = 8
+type = "u8"
+
+[[messages.fields]]
+name = "minute"
+offset = 9
+type = "u8"

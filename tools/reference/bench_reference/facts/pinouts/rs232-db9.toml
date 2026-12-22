@@ -1,0 +1,38 @@
+title = "RS-232 on DB9"
+group = "Serial"
+words = "rs232 rs-232 db9 de9 com port serial null modem"
+says = "On a computer 2 receives, 3 sends, 5 is ground."
+view = "Looking at the computer's plug, with its pins (male)"
+flip = "Looking into the cable's socket (female), or at the wire side of the male"
+shape = "dsub"
+rows = ["1 2 3 4 5", "6 7 8 9"]
+shift = [0, 0.5]
+notes = [
+  "The names are the computer's (DTE). A modem or a device wired as DCE uses the same numbers, and sends on 2.",
+  "Null modem cables cross 2 with 3, and 7 with 8, and join 4 to 6 and 1 of the other side.",
+  "A line idles at \u22123 to \u221215 V. Between 3 V and \u22123 V is not a valid level.",
+]
+pins = [
+  ["1", "DCD", "ctl", "In: carrier detect"], ["2", "RXD", "bus", "In: the computer receives"], ["3", "TXD", "bus", "Out: the computer sends"], ["4", "DTR", "ctl", "Out: terminal ready"], ["5", "GND", "gnd", "Signal ground"],
+  ["6", "DSR", "ctl", "In: data set ready"], ["7", "RTS", "ctl", "Out: request to send"], ["8", "CTS", "ctl", "In: clear to send"], ["9", "RI", "ctl", "In: ring indicator"],
+]
+
+[[sources]]
+name = "Connective Peripherals, USB to Serial Converters Manual"
+url = "https://cdn.shopify.com/s/files/1/0434/1376/6295/files/USB_to_Serial_Converters_Manual_6b7a2e72-b154-4498-9f45-b1ce2068b1db.pdf"
+face = "Table 14: DB9 male as a computer port (DTE), to TIA/EIA-574"
+
+[[sources]]
+name = "PinoutGuide, Serial (PC 9)"
+url = "https://pinoutguide.com/SerialPorts/Serial9_pinout.shtml"
+face = "Table of pins, and the male connector from the front"
+
+[[sources]]
+name = "Wikipedia, Null modem"
+url = "https://en.wikipedia.org/wiki/Null_modem"
+face = "Table of null modem wiring, DB9 and DB25"
+
+[[sources]]
+name = "Wikipedia, RS-232"
+url = "https://en.wikipedia.org/wiki/RS-232"
+face = "Voltage levels"

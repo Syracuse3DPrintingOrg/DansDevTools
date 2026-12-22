@@ -1,0 +1,560 @@
+# The projects DDT is built on. The About page and THIRD_PARTY.md are made from this file and packages.json:
+# after a change run python3 scripts/credits.py. What is included in this repository names its licence text.
+
+[groups]
+included = "Included in DDT"
+data = "Data included in DDT"
+programs = "Programs installed on a device"
+services = "Online services, used when a tool asks them"
+works = "Projects DDT works with or learned from"
+
+[[project]]
+name = "UIBroker"
+group = "included"
+license = "MIT"
+for = "Themes, page layout and components of every page"
+text = "licenses/uibroker.txt"
+
+[[project]]
+name = "tweakcn"
+group = "included"
+license = "Apache-2.0"
+url = "https://github.com/jnsahaj/tweakcn"
+for = "Some of the colour themes, adapted by UIBroker (see NOTICES.md beside uibroker.css)"
+text = "licenses/tweakcn.txt"
+
+[[project]]
+name = "tanstack-start-dashboard"
+group = "included"
+license = "MIT"
+url = "https://github.com/Kiranism/tanstack-start-dashboard"
+for = "Some of the colour themes, adapted by UIBroker"
+text = "licenses/tanstack-start-dashboard.txt"
+
+[[project]]
+name = "noVNC"
+group = "included"
+license = "MPL-2.0"
+url = "https://github.com/novnc/noVNC"
+for = "A device's screen in the console, unchanged"
+text = "licenses/novnc.txt"
+
+[[project]]
+name = "pako"
+group = "included"
+license = "MIT AND Zlib"
+url = "https://github.com/nodeca/pako"
+for = "Compression inside noVNC"
+text = "licenses/pako.txt"
+
+[[project]]
+name = "uPlot"
+group = "included"
+license = "MIT"
+url = "https://github.com/leeoniya/uPlot"
+for = "Charts in the tools"
+text = "licenses/uplot.txt"
+
+[[project]]
+name = "MapLibre GL JS"
+group = "included"
+license = "BSD-3-Clause"
+url = "https://github.com/maplibre/maplibre-gl-js"
+for = "The map in Map"
+text = "licenses/maplibre-gl.txt"
+
+[[project]]
+name = "PMTiles"
+group = "included"
+license = "BSD-3-Clause"
+url = "https://github.com/protomaps/PMTiles"
+for = "Reading offline maps in Map"
+text = "licenses/pmtiles.txt"
+
+[[project]]
+name = "Noto Sans"
+group = "included"
+license = "OFL-1.1"
+url = "https://github.com/notofonts"
+for = "Lettering on the map"
+text = "licenses/noto-sans.txt"
+
+[[project]]
+name = "Inter"
+group = "included"
+license = "OFL-1.1"
+url = "https://github.com/rsms/inter"
+for = "Lettering on Stream Deck keys"
+text = "licenses/inter.txt"
+
+[[project]]
+name = "Lucide"
+group = "included"
+license = "ISC"
+url = "https://github.com/lucide-icons/lucide"
+for = "Icons on Stream Deck keys"
+text = "licenses/lucide.txt"
+
+[[project]]
+name = "OpenStreetMap"
+group = "data"
+license = "ODbL-1.0"
+url = "https://www.openstreetmap.org/copyright"
+for = "The base map in Map, by the OpenStreetMap contributors, cut from Protomaps' builds"
+
+[[project]]
+name = "Protomaps"
+group = "data"
+license = "ODbL-1.0 (data)"
+url = "https://github.com/protomaps/basemaps"
+for = "The builds of OpenStreetMap the base map is cut from"
+
+[[project]]
+name = "GeoNames"
+group = "data"
+license = "CC-BY-4.0"
+url = "https://www.geonames.org"
+for = "Towns to search in Map"
+
+[[project]]
+name = "Federal Communications Commission"
+group = "data"
+license = "Public domain"
+url = "https://www.fcc.gov/media"
+for = "Radio and TV stations in Map"
+
+[[project]]
+name = "IEEE Registration Authority"
+group = "data"
+license = "Public listing"
+url = "https://standards-oui.ieee.org"
+for = "Who made a network device, in Network Tester"
+
+[[project]]
+name = "usb.ids"
+group = "data"
+license = "BSD-3-Clause"
+url = "http://www.linux-usb.org/usb-ids.html"
+for = "Names of USB devices in USB and Drives"
+text = "licenses/usb-ids.txt"
+
+[[project]]
+name = "Flipper-IRDB"
+group = "data"
+license = "CC0-1.0"
+url = "https://github.com/Lucaslhm/Flipper-IRDB"
+for = "The remotes that come with Infrared Remotes (only what was added under CC0)"
+
+[[project]]
+name = "OBDex"
+group = "data"
+license = "CC0-1.0"
+url = "https://github.com/foerbsnavi/OBDex"
+for = "Names and causes of trouble codes in Vehicle"
+
+[[project]]
+name = "NHTSA vPIC"
+group = "data"
+license = "Public domain"
+url = "https://vpic.nhtsa.dot.gov/api/"
+for = "Makers and plants in a VIN, in Vehicle"
+
+[[project]]
+name = "opendbc"
+group = "data"
+license = "MIT"
+url = "https://github.com/commaai/opendbc"
+for = "Where makes put their modules, in Vehicle. Its signal names are fetched when asked for"
+text = "licenses/opendbc.txt"
+
+[[project]]
+name = "ESPHome"
+group = "programs"
+license = "MIT AND GPL-3.0-only"
+url = "https://github.com/esphome/esphome"
+for = "Updates ESP32 boards over the air (its uploader, which is MIT, runs in the console)"
+
+[[project]]
+name = "esptool"
+group = "programs"
+license = "GPL-2.0-or-later"
+url = "https://github.com/espressif/esptool"
+for = "Writes ESP32 and ESP8266 boards"
+
+[[project]]
+name = "mpremote (MicroPython)"
+group = "programs"
+license = "MIT"
+url = "https://github.com/micropython/micropython"
+for = "Talks to MicroPython boards"
+
+[[project]]
+name = "AVRDUDE"
+group = "programs"
+license = "GPL-2.0-or-later"
+url = "https://github.com/avrdudes/avrdude"
+for = "Writes AVR boards"
+
+[[project]]
+name = "OpenOCD"
+group = "programs"
+license = "GPL-2.0-or-later"
+url = "https://openocd.org"
+for = "SWD and JTAG"
+
+[[project]]
+name = "dfu-util"
+group = "programs"
+license = "GPL-2.0-or-later"
+url = "https://dfu-util.sourceforge.net"
+for = "Boards in USB DFU mode"
+
+[[project]]
+name = "stm32flash"
+group = "programs"
+license = "GPL-2.0-or-later"
+url = "https://sourceforge.net/projects/stm32flash/"
+for = "The STM32 serial bootloader"
+
+[[project]]
+name = "picotool"
+group = "programs"
+license = "BSD-3-Clause"
+url = "https://github.com/raspberrypi/picotool"
+for = "RP2040 and RP2350 boards"
+
+[[project]]
+name = "flashrom"
+group = "programs"
+license = "GPL-2.0-or-later"
+url = "https://github.com/flashrom/flashrom"
+for = "SPI flash chips"
+
+[[project]]
+name = "picocom"
+group = "programs"
+license = "GPL-2.0-or-later"
+url = "https://github.com/npat-efault/picocom"
+for = "A serial console"
+
+[[project]]
+name = "i2c-tools"
+group = "programs"
+license = "GPL-2.0-or-later"
+url = "https://i2c.wiki.kernel.org/index.php/I2C_Tools"
+for = "I2C checks"
+
+[[project]]
+name = "can-utils"
+group = "programs"
+license = "GPL-2.0-only OR BSD-3-Clause"
+url = "https://github.com/linux-can/can-utils"
+for = "CAN checks"
+
+[[project]]
+name = "usbutils"
+group = "programs"
+license = "GPL-2.0-or-later"
+url = "https://github.com/gregkh/usbutils"
+for = "lsusb"
+
+[[project]]
+name = "sigrok-cli and libsigrok"
+group = "programs"
+license = "GPL-3.0-or-later"
+url = "https://sigrok.org"
+for = "Logic analyzers and protocol decoders in Pins and Buses"
+
+[[project]]
+name = "fx2lafw"
+group = "programs"
+license = "GPL-2.0-or-later"
+url = "https://sigrok.org/wiki/Fx2lafw"
+for = "Firmware for USB logic analyzers and oscilloscopes"
+
+[[project]]
+name = "Tesseract"
+group = "programs"
+license = "Apache-2.0"
+url = "https://github.com/tesseract-ocr/tesseract"
+for = "Reads markings in Inspection Camera"
+
+[[project]]
+name = "iPerf3"
+group = "programs"
+license = "BSD-3-Clause"
+url = "https://github.com/esnet/iperf"
+for = "Speed between two devices in Network Tester"
+
+[[project]]
+name = "tcpdump"
+group = "programs"
+license = "BSD-3-Clause"
+url = "https://www.tcpdump.org"
+for = "Capture in Network Tester"
+
+[[project]]
+name = "ethtool"
+group = "programs"
+license = "GPL-2.0-only"
+url = "https://mirrors.edge.kernel.org/pub/software/network/ethtool/"
+for = "Link details in Network Tester"
+
+[[project]]
+name = "iproute2"
+group = "programs"
+license = "GPL-2.0-only"
+url = "https://wiki.linuxfoundation.org/networking/iproute2"
+for = "Test ports in Network Tester"
+
+[[project]]
+name = "wpa_supplicant"
+group = "programs"
+license = "BSD-3-Clause"
+url = "https://w1.fi/wpa_supplicant/"
+for = "802.1X in Network Tester"
+
+[[project]]
+name = "XZ Utils"
+group = "programs"
+license = "0BSD AND LGPL-2.1-or-later"
+url = "https://tukaani.org/xz/"
+for = "Unpacks images in USB and Drives"
+
+[[project]]
+name = "Zstandard"
+group = "programs"
+license = "BSD-3-Clause OR GPL-2.0-only"
+url = "https://github.com/facebook/zstd"
+for = "Unpacks images in USB and Drives"
+
+[[project]]
+name = "pigz"
+group = "programs"
+license = "Zlib"
+url = "https://zlib.net/pigz/"
+for = "Packs backups in USB and Drives"
+
+[[project]]
+name = "dosfstools"
+group = "programs"
+license = "GPL-3.0-or-later"
+url = "https://github.com/dosfstools/dosfstools"
+for = "Formats drives in USB and Drives"
+
+[[project]]
+name = "exfatprogs"
+group = "programs"
+license = "GPL-2.0-or-later"
+url = "https://github.com/exfatprogs/exfatprogs"
+for = "Formats drives in USB and Drives"
+
+[[project]]
+name = "smartmontools"
+group = "programs"
+license = "GPL-2.0-or-later"
+url = "https://www.smartmontools.org"
+for = "The health of a disk in USB and Drives"
+
+[[project]]
+name = "HIDAPI"
+group = "programs"
+license = "BSD-3-Clause OR GPL-3.0-only"
+url = "https://github.com/libusb/hidapi"
+for = "Talks to a Stream Deck"
+
+[[project]]
+name = "DejaVu Fonts"
+group = "programs"
+license = "Bitstream-Vera"
+url = "https://dejavu-fonts.github.io"
+for = "Symbols on Stream Deck keys"
+
+[[project]]
+name = "Chromium"
+group = "programs"
+license = "BSD-3-Clause"
+url = "https://www.chromium.org"
+for = "Shows the tools on a device's own screen"
+
+[[project]]
+name = "Cage"
+group = "programs"
+license = "MIT"
+url = "https://github.com/cage-kiosk/cage"
+for = "Runs the browser full screen"
+
+[[project]]
+name = "seatd"
+group = "programs"
+license = "MIT"
+url = "https://sr.ht/~kennylevinsen/seatd/"
+for = "Gives Cage the screen"
+
+[[project]]
+name = "wayvnc"
+group = "programs"
+license = "ISC"
+url = "https://github.com/any1/wayvnc"
+for = "The device's screen in the console"
+
+[[project]]
+name = "wlr-randr"
+group = "programs"
+license = "MIT"
+url = "https://sr.ht/~emersion/wlr-randr/"
+for = "Turns the screen"
+
+[[project]]
+name = "uv"
+group = "programs"
+license = "MIT OR Apache-2.0"
+url = "https://github.com/astral-sh/uv"
+for = "Installs each tool's Python packages"
+
+[[project]]
+name = "National Weather Service"
+group = "services"
+license = "Public domain"
+url = "https://www.weather.gov"
+for = "Forecast and warnings in Map"
+
+[[project]]
+name = "Iowa Environmental Mesonet"
+group = "services"
+license = "Public domain, credit asked for"
+url = "https://mesonet.agron.iastate.edu"
+for = "Radar in the United States in Map"
+
+[[project]]
+name = "RainViewer"
+group = "services"
+license = "Personal and educational use only"
+url = "https://www.rainviewer.com/api.html"
+for = "Radar elsewhere in Map"
+
+[[project]]
+name = "Open-Meteo"
+group = "services"
+license = "CC-BY-4.0, non-commercial use only"
+url = "https://open-meteo.com"
+for = "Forecast elsewhere in Map"
+
+[[project]]
+name = "adsb.lol"
+group = "services"
+license = "ODbL-1.0"
+url = "https://adsb.lol"
+for = "Aircraft in Map"
+
+[[project]]
+name = "CelesTrak"
+group = "services"
+license = "Free to use"
+url = "https://celestrak.org"
+for = "Satellite orbits in Map"
+
+[[project]]
+name = "NOAA Space Weather Prediction Center"
+group = "services"
+license = "Public domain"
+url = "https://www.swpc.noaa.gov"
+for = "Radio conditions in Map"
+
+[[project]]
+name = "USGS Earthquake Hazards Program"
+group = "services"
+license = "Public domain"
+url = "https://earthquake.usgs.gov"
+for = "Earthquakes in Map"
+
+[[project]]
+name = "Home Assistant"
+group = "works"
+license = "Apache-2.0"
+url = "https://github.com/home-assistant/core"
+for = "Workbench, Media, Power Monitor and the Home Assistant screen"
+
+[[project]]
+name = "Tasmota"
+group = "works"
+license = "GPL-3.0-only"
+url = "https://github.com/arendst/Tasmota"
+for = "Smart Devices and Board Programmer. Its list of I2C devices was a source for the reference table"
+
+[[project]]
+name = "WLED"
+group = "works"
+license = "EUPL-1.2"
+url = "https://github.com/wled/WLED"
+for = "Smart Devices and Board Programmer"
+
+[[project]]
+name = "Bambuddy"
+group = "works"
+license = "AGPL-3.0-only"
+url = "https://github.com/maziggy/bambuddy"
+for = "The Bambuddy screen shows a server you run"
+
+[[project]]
+name = "IoTaWatt"
+group = "works"
+license = "GPL-3.0-only"
+url = "https://github.com/boblemaire/IoTaWatt"
+for = "Power Monitor"
+
+[[project]]
+name = "NanoVNA, NanoVNA-H and tinySA firmware"
+group = "works"
+license = "GPL-3.0"
+url = "https://github.com/ttrftech/NanoVNA"
+for = "Antenna Analyzer follows their serial commands"
+
+[[project]]
+name = "canable2-fw and candleLight"
+group = "works"
+license = "MIT and GPL"
+url = "https://github.com/normaldotcom/canable2-fw"
+for = "Vehicle and Bus Monitor follow their serial and USB commands"
+
+[[project]]
+name = "IRremoteESP8266"
+group = "works"
+license = "LGPL-2.1"
+url = "https://github.com/crankyoldgit/IRremoteESP8266"
+for = "The names Tasmota has for infrared protocols"
+
+[[project]]
+name = "BodgeHub Modbus profiles"
+group = "works"
+license = "MIT"
+for = "The layout of DDT's register maps, and a source for the Riden map"
+
+[[project]]
+name = "KiCad libraries"
+group = "works"
+license = "CC-BY-SA-4.0 with an exception for designs"
+url = "https://gitlab.com/kicad/libraries"
+for = "A source to check pinouts against in Bench Reference"
+
+[[project]]
+name = "Adafruit I2C address list"
+group = "works"
+license = "MIT"
+url = "https://github.com/adafruit/I2C_Addresses"
+for = "A source for the address table in Bench Reference"
+
+[[project]]
+name = "Raspberry Pi Imager"
+group = "works"
+license = "Apache-2.0"
+url = "https://github.com/raspberrypi/rpi-imager"
+for = "Its list of systems, and the first-start files in USB and Drives"
+
+[[project]]
+name = "Wireshark"
+group = "works"
+license = "GPL-2.0-or-later"
+url = "https://www.wireshark.org"
+for = "Opens what Network Tester captures"
+

@@ -1,0 +1,29 @@
+# DDT on a Docker host. deploy.sh copies this file to the app's folder next to
+# .env (TAG, DDT_BIND, DDT_PORT_HOST), ddt.env (the app's settings, see
+# ddt.env.example), data/ and secrets/.
+
+services:
+  ddt:
+    image: ddt:${TAG:-local}
+    container_name: ddt
+    restart: unless-stopped
+    env_file: ddt.env
+    user: "99:100"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    volumes:
+      - ./data:/data
+      # The SSH key, OTA passwords and the publish key's hash. Read-only.
+      - ./secrets:/secrets:ro
+    # With DDT_AUTH=proxy the console asks nobody to sign in: publish it only where
+    # the sign-in proxy or tunnel reaches it. Loopback unless DDT_BIND says otherwise.
+    ports:
+      - "${DDT_BIND:-127.0.0.1}:${DDT_PORT_HOST:-8795}:8000"
+    labels:
+      com.centurylinklabs.watchtower.enable: "false"

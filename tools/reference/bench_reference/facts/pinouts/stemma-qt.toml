@@ -1,0 +1,32 @@
+title = "STEMMA QT and Qwiic"
+group = "Small Connectors"
+words = "stemma qt qwiic i2c jst sh 1.0 adafruit sparkfun easyc"
+says = "Ground, 3.3 V, SDA, SCL: black, red, blue, yellow."
+view = "Looking into the board's socket, with the board underneath"
+flip = "Looking at the plug's end, held the same way up"
+shape = "jst"
+rows = ["1 2 3 4"]
+pitch = 1.0
+notes = ["JST SH, 1.0 mm between pins.", "On an upright socket the solder tails go at the bottom of this view.", "Qwiic is always 3.3 V. STEMMA QT boards take 3 to 5 V, so a chain with a Qwiic board in it must be 3.3 V."]
+pins = [["1", "GND", "gnd", "", "black"], ["2", "V+", "v3", "3.3 V on Qwiic, 3 to 5 V on STEMMA QT", "red"], ["3", "SDA", "bus", "I2C data", "blue"], ["4", "SCL", "bus", "I2C clock", "yellow"]]
+colours = ["Wire"]
+
+[[sources]]
+name = "JST, SH connector datasheet"
+url = "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf"
+face = "Page 3, into the side entry socket with the board underneath: 1 at the left"
+
+[[sources]]
+name = "Adafruit, SHT40 board file"
+url = "https://github.com/adafruit/Adafruit-SHT40-PCB"
+face = "Board from above, 1 GND, 2 supply, 3 SDA, 4 SCL"
+
+[[sources]]
+name = "Adafruit, What is STEMMA QT"
+url = "https://learn.adafruit.com/introducing-adafruit-stemma-qt"
+face = "Text on colours and voltages"
+
+[[sources]]
+name = "SparkFun, Qwiic"
+url = "https://www.sparkfun.com/qwiic"
+face = "Text: GND, 3.3 V, SDA, SCL and the wire colours"

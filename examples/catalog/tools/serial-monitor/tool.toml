@@ -1,0 +1,25 @@
+name = "serial-monitor"
+title = "Serial bus monitor"
+description = "Listens on a USB RS485 adapter and shows what arrives"
+port = 8095
+health = "/healthz"
+health_says = "ok"
+claims = ["screen", "usb-serial"]
+needs = ["screen"]
+
+[[accessories]]
+name = "USB RS485 adapter (FTDI)"
+usb = "0403:6001"
+
+[source]
+repo = "bus-project"
+install = "./install.sh"
+units = ["busmon.service", "busmon-kiosk.service", "busmon-firmware.service"]
+start = ["busmon.service", "busmon-kiosk.service"]
+
+[[source.files]]
+from = "bench/pi"
+
+[[source.files]]
+from = "tools/busmon.py"
+to = "busmon.py"

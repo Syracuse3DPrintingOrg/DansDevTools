@@ -1,0 +1,17 @@
+title = "Power over Ethernet"
+group = "Network"
+words = "poe 802.3af at bt poe+ poe++ class watts power switch injector"
+says = "At the device: 12.95 W for af, 25.5 W for at (PoE+), up to 71.3 W for bt."
+columns = ["Class", "Standard", "Switch gives", "Device gets", "Pairs"]
+notes = ["At the switch: 44 to 57 V for af, 50 to 57 V for at and Type 3, 52 to 57 V for Type 4.", "Passive PoE (24 or 48 V, no handshake) is always live and can damage gear that is not made for it."]
+rows = [
+  ["0", "802.3af, Type 1", "15.4 W", "12.95 W", "2"], ["1", "802.3af, Type 1", "4 W", "3.84 W", "2"], ["2", "802.3af, Type 1", "7 W", "6.49 W", "2"], ["3", "802.3af, Type 1", "15.4 W", "12.95 W", "2"], ["4", "802.3at, Type 2 (PoE+)", "30 W", "25.5 W", "2"], ["5", "802.3bt, Type 3", "45 W", "40 W", "4"], ["6", "802.3bt, Type 3", "60 W", "51 W", "4"], ["7", "802.3bt, Type 4", "75 W", "62 W", "4"], ["8", "802.3bt, Type 4", "90 W", "71.3 W", "4"],
+]
+
+[[sources]]
+name = "Wikipedia, Power over Ethernet (IEEE 802.3 tables)"
+url = "https://en.wikipedia.org/wiki/Power_over_Ethernet"
+
+[[sources]]
+name = "Ethernet Alliance, Overview of 802.3bt"
+url = "https://ethernetalliance.org/wp-content/uploads/2018/04/WP_EA_Overview8023bt_FINAL.pdf"

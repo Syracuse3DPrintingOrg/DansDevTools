@@ -1,0 +1,220 @@
+/* DDT's own layout, on UIBroker tokens only. Components come from base.css.
+   The look follows the touch kit of a device's own screen (benchkit/touch and
+   the launcher): the bar in the theme's primary colour, chips, and tiles with
+   a tool's logo, its name and what it says of itself. */
+
+.shell {
+  --face-edge: color-mix(in oklab, var(--foreground) 16%, var(--border));
+  --face: linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 4%, var(--card)), var(--card));
+  --face-shade: inset 0 1px 0 color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+/* The glass and material finishes bring their own surfaces. */
+[data-finish^="glass"] .shell, [data-finish="material"] .shell { --face: var(--card); --face-shade: none; }
+
+/* Shell: one bar on top, as on the device, and no sidebar. */
+.app.shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "head" "main" "foot"; }
+/* Pages use the whole window: a wider one fits more tiles in a row. */
+.shell .app-main { width: 100%; padding-inline: clamp(1rem, 1.5vw, 2.5rem); }
+.foot { grid-area: foot; padding: 0.75rem 1.25rem; text-align: right; }
+.app-header.bar { min-height: 3.5rem; padding-block: 0; gap: 0.5rem; background: var(--primary); color: var(--primary-foreground); border-bottom: 0; }
+.bar-brand { font-size: 1.25rem; font-weight: 700; color: inherit; text-decoration: none; margin-right: 0.75rem; }
+.bar-nav { display: flex; gap: 0.125rem; min-width: 0; overflow-x: auto; align-self: stretch; }
+.bar-nav a { display: flex; align-items: center; padding: 0 0.875rem; color: inherit; text-decoration: none; white-space: nowrap;
+  border-block: 3px solid transparent; opacity: 0.82; }
+.bar-nav a:hover { opacity: 1; }
+.bar-nav a[aria-current="page"] { opacity: 1; font-weight: 600; border-bottom-color: currentColor; }
+.bar-btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: var(--radius-ctl);
+  background: transparent; color: inherit; cursor: pointer; }
+.bar-btn:hover { background: color-mix(in oklab, currentColor 14%, transparent); }
+.bar-btn .icon { width: 1.375rem; height: 1.375rem; }
+.bar :focus-visible { outline-color: currentColor; outline-offset: -3px; }
+
+/* Menus: a summary and the box under it. */
+details.menu { position: relative; }
+details.menu > summary { list-style: none; cursor: pointer; }
+details.menu > summary::-webkit-details-marker { display: none; }
+.menu-box { position: absolute; right: 0; top: calc(100% + 0.25rem); z-index: 20; min-width: 13rem; padding: 0.375rem; border: 1px solid var(--border);
+  border-radius: var(--radius); background: var(--popover); color: var(--popover-foreground); box-shadow: var(--shadow-lg); }
+.menu-item { display: block; width: 100%; padding: 0.5rem 0.625rem; border: 0; border-radius: var(--radius-ctl); background: none; color: inherit;
+  font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.menu-item:hover, .menu-item:focus-visible { background: var(--accent); color: var(--accent-foreground); }
+.menu-box.theme-controls { display: grid; gap: 0.625rem; width: 15rem; padding: 0.875rem; }
+.menu-box.theme-controls .hint { margin: 0; }
+
+/* Surfaces shared with the device's screen */
+.face { position: relative; border: 1px solid var(--face-edge); border-radius: var(--radius); background: var(--face); box-shadow: var(--face-shade);
+  color: var(--card-foreground); }
+.face-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.125rem; }
+.face-text b { font-size: 1.0625rem; font-weight: 700; line-height: 1.2; }
+.face-text small { font-size: 0.8125rem; line-height: 1.35; color: var(--muted-foreground); display: -webkit-box; -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.logo { flex: none; width: 3.25rem; height: 3.25rem; border-radius: var(--radius); }
+.logo.small { width: 2.25rem; height: 2.25rem; }
+.logo.tiny { width: 1.625rem; height: 1.625rem; }
+.logo.own { display: grid; place-items: center; background: color-mix(in oklab, var(--foreground) 12%, var(--background)); color: var(--foreground); }
+.logo.own .icon { width: 55%; height: 55%; }
+.label { margin: 0 0 0.5rem; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.chip { height: 2.25rem; color: var(--muted-foreground); background: var(--face); border-color: var(--face-edge); }
+.chip[aria-current="page"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.chip .dot { width: 0.5rem; height: 0.5rem; }
+.dot.is-on { background: var(--success); }
+.dot.is-off { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted-foreground); }
+.chip[aria-current="page"] .dot { background: currentColor; }
+.chip[aria-current="page"] .dot.is-off { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+/* As specific as base.css is about text inputs, which fill their row there. */
+input.filter:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]) { width: 12rem; }
+
+/* Devices: a tile each, with its running tools' logos. */
+.device-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 0.75rem; }
+.device-card { display: flex; flex-direction: column; gap: 0.75rem; padding: 0.875rem; }
+.device-card-head { display: flex; align-items: center; gap: 0.875rem; color: inherit; text-decoration: none; }
+.device-card > .actions { margin-top: auto; }
+.device-card.is-off .logo { opacity: 0.45; }
+.device-card.is-off b { color: var(--muted-foreground); }
+.device-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-size: 0.875rem; }
+.logo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; }
+.logo-row a { display: flex; }
+
+/* One device: who it is, its vitals, its pages. */
+.switcher { position: relative; display: flex; gap: 0.375rem; overflow-x: auto; margin-bottom: 1rem; }
+.switcher .chip { height: 2rem; flex: none; }
+.device-bar { display: flex; align-items: center; gap: 0.875rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.device-id { flex: 1 1 18rem; min-width: 0; }
+.device-id h1 { margin: 0 0 0.125rem; line-height: 1.2; }
+.vitals { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0; }
+.vitals dt { font-size: 0.75rem; color: var(--muted-foreground); }
+.vitals dd { margin: 0; font-size: 1.0625rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* The current tab's line hangs 1px below the row, which some browsers answer with a scrollbar. */
+.tabs { overflow-y: hidden; }
+.tabs a { padding-block: 0.625rem; }
+.tabs a[aria-current="page"] { font-weight: 600; border-bottom-width: 3px; }
+
+.in-use { margin: 0; max-width: none; }
+.in-use b { margin-right: 0.5rem; }
+
+/* A device's Home: the launcher's sections, and what the device says beside them. */
+.home { display: grid; grid-template-columns: minmax(0, 1fr) clamp(19rem, 17vw, 27rem); gap: 1.25rem; align-items: start; }
+.home-side { display: grid; gap: 0.75rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-bottom: 1rem; }
+.chips .filter { margin-left: auto; min-height: 2.25rem; }
+/* As on the device, short sections share a row: each takes as many columns as it has tiles, of as many as fit. */
+.home-main { container: home / inline-size; }
+.home-sections { --cols: 1; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-flow: row dense; gap: 1.125rem 0.625rem; }
+@container home (min-width: 32.625rem) { .home-sections { --cols: 2; } }
+@container home (min-width: 49.25rem) { .home-sections { --cols: 3; } }
+@container home (min-width: 65.875rem) { .home-sections { --cols: 4; } }
+@container home (min-width: 82.5rem) { .home-sections { --cols: 5; } }
+@container home (min-width: 99.125rem) { .home-sections { --cols: 6; } }
+@container home (min-width: 115.75rem) { .home-sections { --cols: 7; } }
+@container home (min-width: 132.375rem) { .home-sections { --cols: 8; } }
+.home-section { display: grid; grid-template-columns: subgrid; grid-column: span min(var(--n), var(--cols)); align-content: start; min-width: 0; scroll-margin-top: 4.5rem; }
+.home-section[data-n="1"] { --n: 1; }
+.home-section[data-n="2"] { --n: 2; }
+.home-section[data-n="3"] { --n: 3; }
+.home-section[data-n="4"] { --n: 4; }
+.home-section[data-n="5"] { --n: 5; }
+.home-section[data-n="6"] { --n: 6; }
+.home-section[data-n="7"] { --n: 7; }
+.home-section[data-n="8"] { --n: 8; }
+.home-section > * { grid-column: 1 / -1; }
+.tiles { display: grid; grid-template-columns: subgrid; gap: 0.625rem; }
+.app-tile { display: flex; align-items: stretch; min-height: 4.875rem; }
+.app-tile:hover { border-color: var(--ring); }
+.app-link { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem 0 0.625rem 0.75rem; color: inherit; text-decoration: none; }
+.app-tile.is-off .logo { opacity: 0.4; filter: grayscale(0.8); }
+.app-tile.is-off b { color: var(--muted-foreground); }
+.mark { position: absolute; top: 0.5rem; right: 0.625rem; font-style: normal; font-size: 0.75rem; font-weight: 700; line-height: 1; }
+.mark-warn, .mark-bad { min-width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--warning); color: var(--background); text-align: center; }
+.mark-bad { background: var(--destructive); }
+.mark-warn:not(:empty), .mark-bad:not(:empty) { min-width: 1.25rem; height: 1.25rem; line-height: 1.25rem; border-radius: var(--radius-chip); }
+.tile-menu { flex: none; display: flex; align-items: flex-end; }
+.tile-menu > summary { display: grid; place-items: center; width: 2.25rem; height: 2.75rem; color: var(--muted-foreground); }
+.tile-menu > summary:hover { color: var(--foreground); }
+.side-list { display: grid; gap: 0.625rem; }
+.side-row { display: grid; gap: 0.125rem; padding-left: 0.625rem; border-left: 3px solid var(--border); overflow-wrap: anywhere; }
+.side-row b { font-weight: 600; }
+.side-row small { font-size: 0.8125rem; }
+.side-row .actions { margin-top: 0.25rem; }
+.tone-ok { border-left-color: var(--success); }
+.tone-warn { border-left-color: var(--warning); }
+.tone-bad { border-left-color: var(--destructive); }
+
+/* Tables and rows */
+.tool-cell { display: flex; align-items: flex-start; gap: 0.75rem; min-width: 0; }
+.tool-cell > div { min-width: 0; }
+.tool-table { table-layout: fixed; }
+.tool-table th:first-child { width: 52%; }
+.table-wrap > .table { min-width: 36rem; }
+.thumb { flex: none; display: grid; place-items: center; width: 4rem; height: 2.5rem; object-fit: cover; border: 1px solid var(--border); border-radius: var(--radius-ctl);
+  background: var(--muted); color: var(--muted-foreground); }
+@media (min-width: 900px) { .table td.actions-cell .actions { flex-wrap: nowrap; } }
+.table.matrix td { vertical-align: top; min-width: 10rem; }
+.table.matrix td:first-child { min-width: 14rem; }
+.table.matrix td div + div { margin-top: 0.25rem; }
+
+/* Small things */
+.page-header h1 .badge { vertical-align: middle; font-size: 0.75rem; }
+form.inline { display: inline; }
+.danger-zone { max-width: 40rem; margin-top: 1.5rem; }
+.warn { color: var(--warning); }
+.pre { white-space: pre-wrap; }
+ul.plain { list-style: none; padding: 0; margin: 0; }
+ul.plain li { padding: 0.125rem 0; }
+h3 { margin-top: 1rem; }
+pre.log { max-height: 65vh; overflow: auto; white-space: pre-wrap; margin: 0; }
+.btn .icon { width: 1rem; height: 1rem; }
+.row-form { display: flex; align-items: center; gap: 0.625rem; flex-wrap: wrap; }
+.row-form label { font-weight: 500; }
+.row-form select { width: auto; min-width: 9rem; }
+.row-form + .hint { margin-top: 0.75rem; }
+
+/* Search */
+dialog.search { width: min(40rem, calc(100vw - 2rem)); margin-top: 10vh; padding: 0.75rem; }
+.search-list { max-height: 60vh; overflow-y: auto; margin-top: 0.5rem; }
+.search-list .hint { margin: 0.75rem; }
+.search-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem; border-radius: var(--radius-ctl); color: inherit; text-decoration: none; }
+.search-row:hover, .search-row.is-at { background: var(--accent); color: var(--accent-foreground); }
+.search-row small { -webkit-line-clamp: 1; line-clamp: 1; }
+
+/* A tool, or a device's screen, under a slim bar */
+body.viewer { margin: 0; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.app-header.view-bar { flex: none; min-height: var(--header-height); padding: 0.375rem 0.75rem; background: var(--card); color: var(--card-foreground); }
+body.viewer iframe { flex: 1 1 auto; display: block; width: 100%; min-height: 0; border: 0; }
+.view-bar .bar-btn { width: 2.125rem; height: 2.125rem; }
+.view-note { padding: 1.5rem; }
+.seg-links { display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius-ctl); overflow: hidden; }
+.seg-links a { padding: 0.25rem 0.75rem; font-size: 0.8125rem; color: var(--muted-foreground); text-decoration: none; }
+.seg-links a[aria-current="page"] { background: var(--primary); color: var(--primary-foreground); }
+.screen-stage { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; background: var(--muted); }
+.screen-stage #screen { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.screen-stage #screen.driving { outline: 2px solid var(--warning); outline-offset: -2px; }
+.screen-note { margin: 0; padding: 0.4rem 1rem; max-width: none; }
+.screen-card .card-header { flex-wrap: wrap; }
+.screen-card .card-header > .hint { flex: 1 1 14rem; }
+.screen-frame { display: block; width: 100%; height: min(74vh, 50rem); border: 1px solid var(--border); border-radius: var(--radius-ctl); background: var(--muted); }
+
+@media (max-width: 1100px) {
+  .home { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .app-header.bar { padding: 0 0.75rem; }
+  .bar-nav { order: 9; flex: 1 0 100%; min-height: 2.75rem; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; }
+  .chips .btn { flex: none; }
+  .chips input.filter:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]) { order: -1; width: 8rem; flex: none; margin: 0; }
+}
+
+/* Signing in, the notice and Add Device */
+.gate { max-width: 26rem; margin: 8vh auto 0; }
+.gate h1 { margin-top: 0; }
+.prose { max-width: 52rem; }
+.prose h2 { margin: 1rem 0 0.5rem; font-size: 1.0625rem; }
+.prose h2:first-child { margin-top: 0; }
+.prose li + li { margin-top: 0.375rem; }
+.pick-text { display: block; font-weight: 400; }
+pre.log { overflow-x: auto; }
+.foot a { color: inherit; }
+.tool-table td:nth-child(3) { overflow-wrap: anywhere; }
+.device-grid + .hint, .gate .form + .hint, .form + .table-wrap, .prose pre.log + p, .prose .form + p { margin-top: 0.875rem; }
+.card > pre.log + .btn { margin-top: 0.625rem; }
+.prose pre.log { margin-bottom: 0.625rem; }

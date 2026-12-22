@@ -1,0 +1,6 @@
+# Vendored and generated files keep the bytes they came with.
+ddt_map/static/vendor/** -text
+ddt_map/static/fonts/** -text
+ddt_map/bundled/** -text
+*.pmtiles binary
+*.pbf binary

@@ -1,0 +1,63 @@
+{% if d.kind == "esp32" or runs_tools(d) %}
+<section>
+<div class="card-header"><h2 class="label">Installed</h2>
+<div class="actions">{% if installed %}<input class="filter" type="search" data-filter="[data-find]" placeholder="Filter" aria-label="Filter tools">{% endif %}
+{% if outdated and can_change %}<details class="confirm"><summary class="btn btn-sm">Update All ({{ outdated|length }})</summary><form method="post" action="/ddt/devices/{{ d.slug }}/update-all" class="inline"><button class="btn btn-sm btn-primary">Update {{ outdated|length }} Tools</button></form></details>{% endif %}</div></div>
+{% if installed %}
+<div class="table-wrap">
+<table class="table">
+<thead><tr><th>Tool</th><th>State</th><th>Installed</th><th>Accessories</th><th></th></tr></thead>
+<tbody>
+{% for i in installed %}
+<tr data-find="{{ (i.tool.title ~ ' ' ~ i.tool.description)|lower }}">
+  <td><div class="tool-cell">{{ ui.logo(i.tool, "logo small") }}<div><a href="/ddt/tools/{{ i.tool.name }}">{{ i.tool.title }}</a><div class="hint">{% if i.record and i.record.version %}Version {{ i.record.version }}{% if i.tool.port %}, port {{ i.tool.port }}{% endif %}{% elif i.tool.port %}Port {{ i.tool.port }}{% endif %}</div></div></div></td>
+  <td>{{ ui.health(i) }}{% if i.health %}<div class="hint">{{ i.health.detail }}, {{ i.health.checked|ago }}</div>{% endif %}</td>
+  <td>{% if i.record %}{% if i.record.commit != "unknown" %}<span class="mono">{{ i.record.commit }}</span>{% endif %}{% if i.record.dirty %} <span class="badge badge-warning">Uncommitted</span>{% endif %}{% if i.newer %} <span class="badge badge-info">Update available</span>{% endif %}<div class="hint">{{ i.record.installed|ago }}</div>{% else %}<span class="hint">Not by the console</span>{% endif %}</td>
+  <td>{% include "_accessories.html" %}</td>
+  <td class="actions-cell">{% include "_actions.html" %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% elif runs_tools(d) and not f %}
+<div class="empty">Not read yet.</div>
+{% else %}
+<div class="empty">None installed. Pick one below.</div>
+{% endif %}
+</section>
+
+<section>
+<h2 class="label">{{ "Firmware" if d.kind == "esp32" else "Available Tools" }}</h2>
+{% if available %}
+<div class="table-wrap">
+<table class="table">
+<thead><tr><th>Tool</th><th>Latest build</th><th>Accessories</th><th></th></tr></thead>
+<tbody>
+{% for i in available %}
+<tr>
+  <td><div class="tool-cell">{{ ui.logo(i.tool, "logo small") }}<div><a href="/ddt/tools/{{ i.tool.name }}">{{ i.tool.title }}</a><div class="hint">{{ i.tool.description }}</div></div></div></td>
+  <td>{% set b = builds.get(i.tool.name) %}{% if b %}{{ i.tool.version }}{% if b.meta.commit != "unknown" %} <span class="mono">{{ b.meta.commit }}</span>{% endif %}<div class="hint">{{ b.created|ago }}</div>{% else %}<span class="hint">Not published</span>{% endif %}</td>
+  <td>{% include "_accessories.html" %}</td>
+  <td class="actions-cell">{% include "_actions.html" %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}<div class="empty">Nothing else to install.</div>{% endif %}
+</section>
+{% endif %}
+
+<section>
+<h2 class="label">Add-ons</h2>
+{% if attached %}
+<div class="table-wrap">
+<table class="table">
+<thead><tr><th>Add-on</th><th>Category</th><th>USB ID</th><th>Plugged in</th></tr></thead>
+<tbody>{% for a in attached %}<tr><td><a href="/ddt/addons/{{ a.id }}">{{ a.name }}</a></td><td>{{ ADDON_KINDS.get(a.category, a.category) }}</td><td>{% if a.usb %}<code>{{ a.usb }}</code>{% endif %}</td>
+<td>{% if a.usb and f %}{% if a.usb in (f.usb or [])|map(attribute="id")|list %}<span class="badge badge-success">Yes</span>{% else %}<span class="badge badge-warning">Not seen</span>{% endif %}{% endif %}</td></tr>{% endfor %}</tbody>
+</table>
+</div>
+{% else %}<div class="empty">None attached. Attach one from <a href="/ddt/addons">Add-ons</a>.</div>{% endif %}
+</section>

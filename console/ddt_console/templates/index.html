@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% import "_ui.html" as ui %}
+{% set nav = "overview" %}
+{% block title %}Devices{% endblock %}
+{% block body %}
+<div class="page-header">
+  <div><h1>Devices</h1><p class="hint">Open a device for its tools, its screen, its files and its settings.</p></div>
+  <div class="actions"><a class="btn btn-primary" href="/ddt/setup">Add Device</a></div>
+</div>
+<div class="stack">
+{% if devices %}
+<div class="device-grid">
+{% for s in devices %}{% set d = s.device %}{% set f = d.facts or {} %}
+<article class="face device-card{% if not d.online %} is-off{% endif %}">
+  <a class="device-card-head" href="/ddt/devices/{{ d.slug }}">
+    <span class="logo own" aria-hidden="true">{{ ui.icon("chip" if d.kind == "esp32" else ("server" if d.kind == "server" else "pi")) }}</span>
+    <span class="face-text"><b>{{ d.name }}</b><small>{{ KINDS[d.kind] }}, <span class="mono">{{ d.address }}</span></small></span>
+  </a>
+  <div class="device-meta">{{ ui.online(d) }}{% if d.production %} {{ ui.role(d) }}{% endif %}
+    {% if s.failing %}<a class="badge badge-danger" href="/ddt/devices/{{ d.slug }}?tab=tools">{{ s.failing|length }} failing</a>{% endif %}
+    <span class="hint">{% if not d.online %}{% if d.last_seen %}Last seen {{ d.last_seen|ago }}{% else %}Never seen{% endif %}{% elif s.running %}{{ s.running|length }} running{% if f.temp %}, {{ "%.0f"|format(f.temp|int / 1000) }} °C{% endif %}{% elif d.config.purpose %}{{ d.config.purpose }}{% elif runs_tools(d) or d.kind == "esp32" %}Idle{% endif %}</span></div>
+  {% set shown = s.running|rejectattr("home", "true")|list if s.running else [] %}
+  {% if shown and d.online %}
+  <div class="logo-row">
+    {% for t in shown[:9] %}<a href="/ddt/view/{{ d.slug }}/{{ t.name }}" title="{{ t.title }}" aria-label="Open {{ t.title }}">{{ ui.logo(t, "logo small") }}</a>{% endfor %}
+    {% if shown|length > 9 %}<a class="btn btn-sm btn-ghost" href="/ddt/devices/{{ d.slug }}">{{ shown|length - 9 }} more</a>{% endif %}
+  </div>
+  {% endif %}
+  <div class="actions">
+    <a class="btn btn-sm" href="/ddt/devices/{{ d.slug }}">Open</a>
+    {% if runs_tools(d) and d.ssh_user and d.online %}<a class="btn btn-sm" href="/ddt/devices/{{ d.slug }}?tab=screen">Screen</a>{% endif %}
+    {% if d.config.web_url %}<a class="btn btn-sm" href="{{ d.config.web_url }}" target="_blank" rel="noopener">Web Page</a>{% endif %}
+  </div>
+</article>
+{% endfor %}
+</div>
+{% else %}
+<div class="empty">No devices yet.<br><a class="btn" href="/ddt/setup">Add Device</a></div>
+{% endif %}
+<section>
+  <div class="card-header"><h2 class="label">Recent Activity</h2><a class="btn btn-sm" href="/ddt/activity">All Activity</a></div>
+  {% include "_jobs.html" %}
+</section>
+</div>
+{% endblock %}

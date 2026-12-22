@@ -1,0 +1,33 @@
+[Unit]
+Description=Vehicle, a scan tool for cars (DDT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ddt-vehicle
+# An ELM327 plug and a CANable as it ships are serial ports, which belong to dialout.
+SupplementaryGroups=dialout
+WorkingDirectory=/opt/ddt/vehicle
+Environment=VEHICLE_STATE_DIR=/var/lib/vehicle
+EnvironmentFile=-/etc/ddt/vehicle.env
+ExecStart=/opt/ddt/vehicle/.venv/bin/python -m vehicle --host 0.0.0.0 --port 8950
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# No PrivateDevices: adapters come and go as /dev/ttyUSB* and /dev/ttyACM*, which a private /dev would hide.
+StateDirectory=vehicle
+StateDirectoryMode=0700
+# CAP_NET_ADMIN is for one thing, "ip link set can0 up type can bitrate ...", without which a CAN adapter stays
+# off. The tool forks a helper that keeps it and only switches CAN interfaces on and off (canlink.py), then gives
+# it up in the process that answers web requests.
+CapabilityBoundingSet=CAP_NET_ADMIN
+AmbientCapabilities=CAP_NET_ADMIN
+# AF_CAN: the adapter. AF_NETLINK: ip.
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_CAN AF_NETLINK
+MemoryMax=192M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,187 @@
+/* USB and Drives: layout only, in em, on UIBroker's tokens. The look is the touch kit's. */
+
+.ud-stack { align-content: start; grid-auto-rows: max-content; }
+.dt-page.ud-stack:not(.dt-scroll) { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
+div.ud-stack { display: grid; gap: var(--dt-gap); }
+
+/* The answer of a page */
+.ud-answer { display: flex; align-items: center; gap: 0.86em; padding: 0.43em 0.29em; min-height: 3.6em; }
+.ud-answer > div { display: flex; flex-direction: column; min-width: 0; }
+.ud-answer b { font-size: 1.43em; font-weight: 700; line-height: 1.2; }
+.ud-answer.dt-bad b { color: var(--destructive); }
+.ud-answer span:not(.dt-item-icon) { color: var(--muted-foreground); line-height: 1.35; }
+
+/* The USB page: the sockets on the left, what is in them on the right */
+.ud-usb { grid-template: auto minmax(0, 1fr) / minmax(0, 9fr) minmax(0, 11fr); }
+.ud-usb > :first-child { grid-column: 1 / -1; }
+.ud-usb.ud-plain { grid-template-columns: minmax(0, 1fr); }
+.ud-usb .dt-panel-body:has(> .dt-list), .ud-files .dt-panel-body, .ud-log .dt-panel-body, .ud-stack > .dt-panel > .dt-panel-body { padding: 0.29em; }
+
+.ud-pic { flex: 1 1 auto; min-height: 13em; }
+.ud-pic > .ud-board { height: 100%; }
+.ud-board { display: grid; grid-template-rows: repeat(2, minmax(6.2em, 1fr)); gap: 0.57em; }
+.ud-net { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.43em; border: 1px dashed var(--dt-edge); border-radius: var(--radius-ctl); color: var(--muted-foreground); font-size: 0.86em; }
+.ud-net svg { width: 2em; height: 2em; }
+.ud-socket {
+  --mouth: var(--muted-foreground);
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.14em; min-width: 0; padding: 0.43em;
+  border: 1px solid var(--dt-edge); border-radius: var(--radius-ctl); background: var(--dt-raise); cursor: pointer; text-align: center;
+}
+.ud-socket:active { background: var(--accent); }
+.ud-blue { --mouth: var(--info); }
+.ud-mouth { position: relative; flex: none; width: 5.2em; height: 1.9em; margin-bottom: 0.14em; border: 2px solid color-mix(in oklab, var(--foreground) 45%, transparent); border-radius: 2px; background: var(--background); }
+.ud-mouth > i { position: absolute; left: 12%; right: 12%; top: 18%; height: 34%; border-radius: 1px; background: var(--mouth); opacity: 0.75; }
+.ud-full .ud-mouth { background: color-mix(in oklab, var(--dt-tone) 30%, var(--background)); border-color: var(--dt-tone); }
+.ud-socket b, .ud-socket small { max-width: 100%; }
+.ud-socket b { font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ud-socket small { color: var(--muted-foreground); font-size: 0.86em; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.ud-socket.dt-warn small, .ud-socket.dt-bad small { color: var(--dt-tone); font-weight: 600; }
+.ud-socket:not(.ud-full):not(.ud-lit) b { color: var(--muted-foreground); }
+.ud-lit { border-color: var(--dt-tone); box-shadow: 0 0 0 2px var(--dt-tone); }
+.ud-under { display: flex; flex-direction: column; gap: 0.71em; }
+.ud-under .dt-btn { flex: none; }
+.ud-under .dt-grow { line-height: 1.3; }
+.ud-power { display: flex; flex-direction: column; gap: 0.43em; }
+.ud-power > div:first-child { display: flex; justify-content: space-between; }
+.ud-power small { color: var(--muted-foreground); }
+
+/* Rows that are choices */
+.ud-choice {
+  display: flex; align-items: center; gap: 0.86em; width: 100%; min-height: 4.6em; padding: 0.43em 1em 0.43em 0.71em; text-align: left; cursor: pointer;
+  border: 1px solid var(--dt-edge); border-radius: var(--radius); background: var(--dt-panel-face);
+}
+.ud-choice[hidden] { display: none; }
+.ud-choice:active { background: var(--accent); }
+.ud-choice .dt-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.07em; }
+.ud-choice b { font-size: 1.07em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ud-choice small { color: var(--muted-foreground); font-size: 0.86em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ud-choice > svg { width: 1.43em; height: 1.43em; color: var(--muted-foreground); }
+
+.ud-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--dt-gap); }
+
+.ud-kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--dt-gap); }
+.ud-kind { display: flex; flex-direction: column; align-items: flex-start; gap: 0.43em; padding: 0.86em; text-align: left; cursor: pointer; border: 1px solid var(--dt-edge); border-radius: var(--radius); background: var(--dt-panel-face); }
+.ud-kind b { font-size: 1.07em; }
+.ud-kind small { flex: 1 1 auto; color: var(--muted-foreground); font-size: 0.93em; line-height: 1.4; }
+.ud-kind[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); background: color-mix(in oklab, var(--primary) 9%, var(--card)); }
+.ud-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.29em 0.71em; font-size: 0.93em; }
+.ud-tags .dt-chip { font-style: normal; }
+
+/* What will be lost, and the button to hold */
+.ud-arm { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--dt-gap) 1em; }
+.ud-arm > .dt-help { grid-column: 1 / -1; max-width: none; display: flex; align-items: center; gap: 0.57em; margin: 0; padding: 0.86em; border: 1px dashed var(--dt-edge); border-radius: var(--radius); }
+.ud-arm > .dt-help svg { width: 1.43em; height: 1.43em; }
+.ud-victim { display: flex; align-items: center; gap: 0.86em; min-width: 0; padding: 0.57em 0.86em; border: 1px solid var(--dt-edge); border-left: 0.29em solid var(--dt-tone); border-radius: var(--radius-ctl); background: color-mix(in oklab, var(--dt-tone) 8%, var(--card)); }
+.ud-victim svg { width: 1.71em; height: 1.71em; color: var(--dt-tone); }
+.ud-victim > div { display: flex; flex-direction: column; min-width: 0; }
+.ud-victim span { color: var(--muted-foreground); }
+.ud-arm > .dt-btn { min-height: 4.14em; min-width: 17em; font-size: 1.07em; }
+
+.ud-going { display: grid; gap: var(--dt-gap); }
+.ud-going[hidden] { display: none; }
+.ud-go { border: 1px solid var(--dt-edge); border-radius: var(--radius); background: var(--dt-panel-face); overflow: hidden; }
+.ud-go > .dt-item { border-bottom: 0; }
+.ud-go > .dt-bar { border-radius: 0; }
+
+/* A drive, and the end of a piece of work: one large word */
+.ud-hero { display: flex; align-items: center; gap: 1.29em; padding: 0.86em 1.14em; border: 1px solid var(--dt-tone); border-radius: var(--radius); background: color-mix(in oklab, var(--dt-tone) 11%, var(--card)); }
+.ud-hero:not(.dt-ok):not(.dt-warn):not(.dt-bad) { --dt-tone: var(--muted-foreground); }
+.ud-word { font-size: 2.57em; font-weight: 800; letter-spacing: 0.01em; line-height: 1.05; white-space: nowrap; color: var(--dt-tone); }
+.ud-hero > div { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.21em; }
+.ud-hero > div b { font-size: 1.14em; }
+.ud-hero > div span { color: var(--muted-foreground); line-height: 1.4; }
+.ud-acts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--dt-gap); }
+.ud-acts .dt-btn { flex-direction: column; min-height: 4.86em; padding: 0.43em; }
+.ud-acts .dt-btn svg { width: 1.57em; height: 1.57em; }
+.ud-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--dt-gap); align-items: start; }
+
+.ud-facts { display: flex; flex-direction: column; }
+.ud-facts > div { display: flex; justify-content: space-between; gap: 1em; padding: 0.36em 0; border-bottom: 1px solid var(--border); }
+.ud-facts > div:last-child { border-bottom: 0; }
+.ud-facts span { color: var(--muted-foreground); }
+.ud-facts b { font-weight: 600; text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.ud-face { display: flex; flex-direction: column; padding: 0.43em 0; border-bottom: 1px solid var(--border); }
+.ud-face:last-child { border-bottom: 0; }
+.ud-face small { color: var(--muted-foreground); }
+.ud-note { display: flex; gap: 0.71em; padding: 0.71em 0.86em; border: 1px solid var(--dt-edge); border-left: 0.29em solid var(--dt-tone); border-radius: var(--radius-ctl); background: var(--dt-raise); }
+.ud-note svg { width: 1.43em; height: 1.43em; color: var(--dt-tone); }
+.ud-note > div { display: flex; flex-direction: column; gap: 0.14em; min-width: 0; }
+.ud-note span { color: var(--muted-foreground); line-height: 1.4; }
+
+.ud-parts { display: flex; gap: 2px; height: 1.71em; border-radius: var(--radius-ctl); overflow: hidden; background: var(--muted); }
+.ud-parts > i { flex: 1 1 0; }
+.ud-p0 { background: var(--info); }
+.ud-p1 { background: var(--success); }
+.ud-p2 { background: var(--warning); }
+.ud-p3 { background: var(--heat); }
+.ud-key { flex: none; width: 0.86em; height: 0.86em; border-radius: 2px; }
+
+.ud-desc { display: flex; flex-wrap: wrap; gap: 0.14em 1em; padding: 0.43em 0.57em; border-bottom: 1px solid var(--border); }
+.ud-desc b { flex: 1 0 100%; }
+.ud-desc span { color: var(--muted-foreground); font-size: 0.93em; }
+.ud-desc code { flex: 1 0 100%; font-size: 0.86em; overflow-wrap: anywhere; color: var(--muted-foreground); }
+.ud-d1 { margin-left: 1.14em; }
+.ud-d2 { margin-left: 2.29em; }
+
+/* Files and lists that fill the page */
+.dt-layer-body.ud-files { grid-auto-rows: max-content; align-content: stretch; }
+.ud-files { grid-template-rows: auto minmax(0, 1fr) auto; }
+.ud-files:has(> .dt-help) { grid-template-rows: auto auto minmax(0, 1fr); }
+.ud-files > .dt-help { margin: 0; }
+.ud-crumbs { display: flex; align-items: center; gap: 0.43em; }
+.ud-crumbs .dt-btn[disabled] { opacity: 1; background: transparent; }
+.ud-free { white-space: nowrap; padding-right: 0.57em; }
+.ud-pickbar { display: flex; align-items: center; gap: var(--dt-gap); }
+.ud-pickbar .dt-seg { flex: none; }
+.ud-pickbar .dt-seg > .dt-btn { flex: 1 0 auto; }
+.ud-pickbar .dt-search { flex: 1 1 auto; }
+.ud-log { grid-template-rows: auto minmax(0, 1fr); }
+.ud-log .dt-seg { min-width: 22em; }
+
+/* One piece of work */
+.dt-layer-body.ud-job { grid-auto-rows: max-content; grid-template-rows: auto minmax(0, 1fr) auto; }
+.ud-now { display: flex; align-items: center; gap: 1.29em; padding: 0.57em 0.86em; border: 1px solid var(--dt-edge); border-radius: var(--radius); background: var(--dt-panel-face); }
+.ud-pct { font-size: 3.43em; font-weight: 650; line-height: 1; min-width: 2.6em; text-align: right; }
+.ud-pct small { font-size: 0.43em; margin-left: 0.14em; color: var(--muted-foreground); }
+.ud-what { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.29em; }
+.ud-what b { font-size: 1.21em; }
+.ud-what span { color: var(--muted-foreground); }
+.ud-curve { min-height: 9em; }
+.ud-curve[hidden] { display: none; }
+.ud-strip { display: flex; align-items: center; gap: 0.86em; }
+.ud-strip > span { flex: none; min-width: 9em; color: var(--muted-foreground); font-size: 0.93em; }
+.ud-strip > div { position: relative; flex: 1 1 auto; height: 0.86em; border-radius: 2px; background: color-mix(in oklab, var(--success) 30%, var(--muted)); overflow: hidden; }
+.ud-strip i { position: absolute; top: 0; bottom: 0; min-width: 3px; background: var(--destructive); }
+.ud-foot { display: flex; flex-direction: column; gap: var(--dt-gap); }
+.ud-foot .dt-help { margin: 0; }
+.ud-steps { display: flex; flex-wrap: wrap; gap: 0.29em 1.14em; }
+.ud-steps span { display: inline-flex; align-items: center; gap: 0.36em; color: var(--muted-foreground); font-size: 0.93em; }
+.ud-steps svg { width: 1.14em; height: 1.14em; color: var(--dt-tone); }
+.ud-classes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--dt-gap); }
+.ud-classes > div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.29em; padding: 0.71em 0.86em; border: 1px solid var(--dt-edge); border-radius: var(--radius); background: var(--dt-panel-face); }
+.ud-classes b { font-size: 1.21em; }
+.ud-classes small { grid-column: 1 / -1; color: var(--muted-foreground); line-height: 1.35; }
+.ud-keys { padding: 0.57em 0.29em; border-bottom: 1px solid var(--border); }
+.ud-keys[hidden] { display: none; }
+.ud-lookup { overflow: hidden; }
+.ud-save { position: sticky; bottom: calc(-1 * var(--dt-gap)); padding: var(--dt-gap) 0; background: var(--background); }
+
+/* A desk's narrow window: one under the other */
+@media (max-width: 760px) {
+  .ud-usb, .ud-two, .ud-pair { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .ud-usb { overflow: hidden auto; grid-auto-rows: max-content; }
+  .ud-usb > .dt-panel { min-height: 20em; }
+  .ud-kinds, .ud-classes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ud-acts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ud-arm { grid-template-columns: minmax(0, 1fr); }
+  .ud-hero, .ud-pickbar { flex-wrap: wrap; }
+}
+
+/* At a desk (benchkit/touch/desk.css). */
+.dt-desk .ud-board { grid-template-rows: repeat(2, minmax(6.2em, 12em)); align-content: start; }
+.dt-split > .dt-layer .ud-two { grid-template-columns: minmax(0, 1fr); }
+.dt-split > .dt-layer .ud-acts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dt-split > .dt-layer .ud-hero { flex-wrap: wrap; }
+/* With one device open beside it, the list of them is what is left to show. */
+.dt-split > .dt-main .ud-usb { grid-template-columns: minmax(0, 1fr); }
+.dt-split > .dt-main .ud-usb > .dt-panel:has(.ud-board) { display: none; }

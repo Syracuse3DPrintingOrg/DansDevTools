@@ -1,0 +1,21 @@
+name = "usb"
+version = "0.1.1"
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/tools/usb"
+title = "USB and Drives"
+description = "What is plugged in and whether it is any good: USB devices and cables, a tester for cards and sticks, and images onto and off them"
+port = 8880
+health = "/healthz"
+health_says = "ok"
+kiosk = "/panel"
+summary = "/api/summary"
+category = "Measure"
+apt = ["xz-utils", "zstd", "pigz", "dosfstools", "exfatprogs", "smartmontools"]
+writes = "Lets the page change drives plugged into USB, each time after holding a button that names the drive: test it (which erases it), write an image to it, copy another onto it, erase and format it, and copy files and backups onto it. The disk this device runs from, its own card slot and anything that is not on USB can never be chosen. Without it the tool shows what is plugged in, checks drives without changing them, looks inside, backs a drive up to this device and ejects."
+notes = "A small root service (ddt-usb-helper) is the only part that opens a drive, and it decides for itself, every time, whether that drive may be touched. Images and backups are kept in /var/lib/usb/images: 512 MB of the device's storage is always left free. Image lists come from Raspberry Pi, Home Assistant, Debian and Ubuntu, and SSH keys from GitHub when asked for. /panel?demo=1 shows it on made-up drives."
+
+[[accessories]]
+name = "USB stick, card reader or disk"
+usb_class = "08"
+note = "Tests it, looks inside, writes an image to it or copies it."

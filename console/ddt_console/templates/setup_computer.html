@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% set nav = "overview" %}
+{% block title %}Add {{ "Raspberry Pi" if kind == "pi" else "Server" }}{% endblock %}
+{% block body %}
+<div class="page-header"><div><h1>Add {{ "Raspberry Pi" if kind == "pi" else "Server or PC" }}</h1><p class="hint">Let the console in, check the connection, then pick the tools.</p></div>
+<div class="actions"><a class="btn btn-ghost" href="/ddt/setup">Back</a></div></div>
+{% if error %}<div class="alert alert-danger">{{ error }}
+  {% if changed %}<form method="post" action="/ddt/setup/computer/check" class="inline"><input type="hidden" name="address" value="{{ address }}"><input type="hidden" name="ssh_user" value="{{ user }}"><input type="hidden" name="ssh_port" value="{{ port }}"><input type="hidden" name="kind" value="{{ kind }}"><input type="hidden" name="forget" value="1"><button class="btn btn-sm">Forget Host Key and Check Again</button></form>{% endif %}</div>{% endif %}
+<div class="stack">
+{% if not facts %}
+{% if kind == "pi" %}
+<section class="card prose">
+  <h2>1. Prepare the Card</h2>
+  <p>Skip this for a Pi that runs already.</p>
+  <ol>
+    <li>Open <a href="https://www.raspberrypi.com/software/" target="_blank" rel="noopener noreferrer">Raspberry Pi Imager</a> and choose your Pi.</li>
+    <li>For the system, choose <b>Raspberry Pi OS (other)</b>, then <b>Raspberry Pi OS Lite (64-bit)</b>. The tools bring their own screen, so it needs no desktop.</li>
+    <li>In its settings, give the Pi a hostname, a user with a password, and your Wi-Fi, and turn SSH on.</li>
+    <li>Write the card, put it in the Pi, and give it a few minutes for the first start.</li>
+  </ol>
+</section>
+{% endif %}
+<section class="card prose">
+  <h2>{{ "2" if kind == "pi" else "1" }}. Let the Console In</h2>
+  <p>Sign in to the {{ "Pi" if kind == "pi" else "machine" }} with SSH or at its keyboard, and paste this:</p>
+  {% if paste %}<pre class="log" id="paste">{{ paste }}</pre>
+  <p><button class="btn btn-sm" type="button" data-copy="#paste">Copy</button></p>
+  <p class="hint">It makes a login called ddt-deploy that only this console's key opens. Installing tools takes administrator rights, so that login has them. To take it away again: <code>{{ undo }}</code></p>
+  {% else %}<div class="alert alert-danger">The console's SSH key cannot be read. See <a href="/ddt/settings">Settings</a>.</div>{% endif %}
+</section>
+{% endif %}
+<section class="card">
+  <div class="card-header"><h2>{{ "3" if kind == "pi" and not facts else ("2" if not facts else "") }}{{ ". " if not facts }}Connection</h2>{% if facts %}<span class="badge badge-{{ "success" if ready else "danger" }}">{{ "Ready" if ready else "Not ready" }}</span>{% endif %}</div>
+  <form method="post" action="/ddt/setup/computer/check" class="form">
+    <input type="hidden" name="kind" value="{{ kind }}">
+    <label>Address <input name="address" value="{{ address }}" required maxlength="253" placeholder="192.0.2.10 or bench-pi.local"></label>
+    <details{% if user != "ddt-deploy" or port|string != "22" %} open{% endif %}><summary>Login and port</summary>
+    <label>Login <input name="ssh_user" value="{{ user }}" required maxlength="32"></label>
+    <label>SSH port <input name="ssh_port" value="{{ port }}" inputmode="numeric" maxlength="5"></label></details>
+    <div class="form-actions"><button class="btn{% if not facts or not ready %} btn-primary{% endif %}">{{ "Check Again" if facts else "Check Connection" }}</button></div>
+  </form>
+  {% if facts %}
+  <div class="table-wrap"><table class="table">
+  <thead><tr><th>Check</th><th>Result</th><th></th></tr></thead>
+  <tbody>{% for c in facts.checks %}<tr><td>{{ c.name }}</td><td>{{ c.says }}{% if c.fix %}<div class="hint">{{ c.fix }}</div>{% endif %}</td><td>{% if c.ok %}<span class="badge badge-success">Passed</span>{% else %}<span class="badge badge-danger">Failed</span>{% endif %}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% endif %}
+</section>
+{% if facts and ready %}
+<form method="post" action="/ddt/setup/computer" class="stack">
+  <input type="hidden" name="address" value="{{ address }}"><input type="hidden" name="ssh_user" value="{{ user }}"><input type="hidden" name="ssh_port" value="{{ port }}"><input type="hidden" name="kind" value="{{ kind }}">
+  <section class="card">
+    <div class="card-header"><h2>Device</h2><span class="hint">{{ facts.model or KINDS[kind] }}</span></div>
+    <div class="form">
+    <label>Name <input name="name" value="{{ form.name }}" required maxlength="60"></label>
+    <label>Short name <input name="slug" value="{{ form.slug }}" required pattern="[a-z0-9][a-z0-9\-]*" maxlength="41"> <span class="hint">Used in addresses.</span></label>
+    <label>Location <input name="location" maxlength="80"></label>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card-header"><h2>Tools</h2></div>
+    <p class="hint">{% if small %}This device has less than 2 GB of memory, so only a few are ticked. Each running tool takes some.{% else %}Everything that suits this device is ticked.{% endif %} Tools can be added and removed later. Each one only reads until you allow writes for it.</p>
+    <div class="table-wrap"><table class="table">
+    <thead><tr><th>Install</th><th>Tool</th><th>Version</th><th>Source</th></tr></thead>
+    <tbody>{% for x in tools %}<tr>
+      <td><input type="checkbox" name="tool" value="{{ x.tool.name }}" id="t-{{ x.tool.name }}"{% if x.picked %} checked{% endif %}></td>
+      <td><label for="t-{{ x.tool.name }}"><b>{{ x.tool.title }}</b><span class="hint pick-text">{{ x.tool.description }}{% if x.lacks %}. Needs {{ x.lacks|map("replace", "gpio", "the pins of a Raspberry Pi")|map("replace", "screen", "a screen on the device")|join(" and ") }}.{% endif %}</span></label></td>
+      <td class="mono">{{ x.tool.version or "Not stated" }}</td><td>{{ ui.origin(x.tool) }}</td></tr>
+    {% else %}<tr><td colspan="4" class="hint">The console is still loading its modules. Check the connection again in a moment.</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+  <div class="form-actions"><button class="btn btn-primary">Add Device and Install</button></div>
+  <p class="hint">The tools install one after another: a few minutes for all of them on a server, longer on a Raspberry Pi. You can use those that are done meanwhile.</p>
+</form>
+{% endif %}
+</div>
+{% endblock %}

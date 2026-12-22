@@ -1,0 +1,30 @@
+title = "RS-485 Wire Names"
+group = "Buses"
+words = "rs485 rs-485 a b d0 d1 data+ data- non-inverting profibus dmx modbus polarity"
+says = "A and B mean opposite things to different makers. Go by + and \u2212."
+columns = ["Who", "+ line, higher at rest", "\u2212 line, lower at rest"]
+notes = ["Meter it: with the bus powered and quiet, put the red lead on one wire and the black on the other. A positive reading means red is on +.", "With the two wires the wrong way round, nothing answers. Swap them and try again."]
+rows = [
+  ["The standard, TIA-485", "B", "A"],
+  ["Modbus over serial line", "B/B\u2032, or D1", "A/A\u2032, or D0"],
+  ["Transceiver chips: TI, ADI, Maxim", "A", "B"],
+  ["Many USB adapters, Waveshare for one", "A, or A+", "B, or B\u2212"],
+  ["Profibus", "B, red wire", "A, green wire"],
+  ["DMX512, on XLR", "Pin 3", "Pin 2"],
+]
+
+[[sources]]
+name = "Wikipedia, RS-485: signals and polarity"
+url = "https://en.wikipedia.org/wiki/RS-485"
+
+[[sources]]
+name = "Modbus Organization, Modbus over Serial Line V1.02"
+url = "https://cars.uchicago.edu/software/epics/Modbus_over_serial_line_V1_02.pdf"
+
+[[sources]]
+name = "Waveshare, USB TO RS485"
+url = "https://waveshare.com/wiki/USB_TO_RS485"
+
+[[sources]]
+name = "Wikipedia, DMX512"
+url = "https://en.wikipedia.org/wiki/DMX512"

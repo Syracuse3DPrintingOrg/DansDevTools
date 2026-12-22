@@ -1,0 +1,23 @@
+[Unit]
+Description=Launcher's root helper: tools, screen, power, Wi-Fi, USB sticks (DDT)
+PartOf=ddt-launcher.service
+
+[Service]
+# -I: only the system's own modules, never one from the folder it starts in.
+ExecStart=/usr/bin/python3 -I /opt/ddt/launcher/launcher/helper.py
+RuntimeDirectory=ddt-launcher
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+Restart=on-failure
+RestartSec=2
+# It starts units, mounts sticks and restarts the device, so it is root; what it
+# does not need is still closed. No network but NetworkManager's local socket.
+NoNewPrivileges=yes
+# Not ProtectHome: it also hides /run/user, where the screen to picture is.
+InaccessiblePaths=-/home -/root
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+MemoryMax=64M

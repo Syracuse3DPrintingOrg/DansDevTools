@@ -1,0 +1,37 @@
+title = "Grove"
+group = "Small Connectors"
+words = "grove seeed i2c uart 2.0 m5stack"
+says = "Yellow and white are the signals, red is the supply, black is ground."
+view = "Looking into the board's socket, with the latch at the bottom"
+flip = "Looking at the plug's end, with the latch at the bottom"
+shape = "grove"
+rows = ["1 2 3 4"]
+pitch = 2.0
+notes = ["On a socket that lies flat on its board the latch is on top. With the board underneath it reads 4 3 2 1 from the left: ground, supply, SDA, SCL.", "M5Stack cables have yellow and white the other way round: yellow is SDA and white is SCL.", "2.0 mm between pins, with a latch of its own.", "The supply is 3.3 or 5 V, as the board gives it. Check before mixing boards."]
+pins = [["1", "Signal 1", "bus", "I2C SCL, UART RX, or the only signal", "yellow"], ["2", "Signal 2", "bus", "I2C SDA, UART TX", "white"], ["3", "VCC", "power", "3.3 or 5 V", "red"], ["4", "GND", "gnd", "", "black"]]
+colours = ["Wire"]
+
+[[sources]]
+name = "Seeed Studio, Grove system"
+url = "https://wiki.seeedstudio.com/Grove_System/"
+face = "Text and tables: pin numbers, wire colours and signals"
+
+[[sources]]
+name = "Seeed Studio KiCad library, GROVE-HW4 footprints"
+url = "https://github.com/Seeed-Studio/OPL_Kicad_Library"
+face = "Pads from above. Upright socket with the latch at the bottom: 1 2 3 4. Flat socket with the opening at the top: 1 2 3 4"
+
+[[sources]]
+name = "Adafruit, Grove and STEMMA QT FeatherWing board file and photo"
+url = "https://github.com/adafruit/Adafruit-Grove-and-Stemma-QT-FeatherWing-PCB"
+face = "Upright sockets from above, with the latch and the solder tails on one side"
+
+[[sources]]
+name = "M5Stack, Grove2Grove picture"
+url = "https://github.com/m5stack/m5-docs/blob/master/docs/en/accessory/converter/grove2grove.md"
+face = "Flat sockets on a board marked C D V G"
+
+[[sources]]
+name = "OpenELAB, M5Stack Grove guide"
+url = "https://openelab.io/blogs/learn/m5stack-grove-interface-guide"
+face = "Tables of wire colours for Seeed and M5Stack"

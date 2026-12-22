@@ -1,0 +1,20 @@
+title = "LED Forward Voltages"
+group = "Electronics"
+words = "led forward voltage vf red green blue white infrared uv"
+says = "Red about 2 V, blue and white about 3.2 V. The data sheet comes first."
+columns = ["Colour", "Typical at 20 mA", "Notes"]
+rows = [
+  ["Infrared", "1.2 to 1.5 V", ""], ["Red", "1.8 to 2.2 V", ""], ["Orange, yellow", "2.0 to 2.2 V", ""], ["Green, old style", "2.0 to 2.2 V", "Yellowish green"], ["Green, bright", "3.0 to 3.4 V", "The one in RGB LEDs"], ["Blue", "3.0 to 3.4 V", ""], ["White", "3.0 to 3.4 V", "A blue LED under phosphor"], ["Ultraviolet", "3.2 to 4.0 V", "Mind your eyes"],
+]
+
+[[sources]]
+name = "Wikipedia, Light-emitting diode physics"
+url = "https://en.wikipedia.org/wiki/Light-emitting_diode_physics"
+
+[[sources]]
+name = "SparkFun, LED data sheet"
+url = "https://cdn.sparkfun.com/datasheets/Components/LED/LEDdatasheet.pdf"
+
+[[sources]]
+name = "Vishay, TSAL6200 infrared emitter"
+url = "https://www.vishay.com/docs/81010/tsal6200.pdf"

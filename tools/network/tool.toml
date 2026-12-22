@@ -1,0 +1,31 @@
+name = "network"
+version = "0.3.1"
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/tools/network"
+title = "Network Tester"
+description = "A handheld Ethernet and network tester: is this network working, what is on it, which switch port is this, AutoTests with limits, performance tests, switches over SNMP, and packet capture"
+port = 8820
+health = "/healthz"
+health_says = "ok"
+kiosk = "/panel"
+category = "Network"
+summary = "/api/summary"
+apt = ["ethtool", "iproute2", "iperf3", "tcpdump", "wpasupplicant"]
+writes = "With writes on, and a confirmation each time: wakes a device (Wake on LAN), introduces itself to the switch with LLDP, has an Omada switch measure the cable on a port, sends more than 10 Mb/s of test traffic through a network, gives a test port another MAC address, and slows down a wire it sits in. Without them it only measures: pings, lookups, SNMP reads, speed tests, joining networks on a test port, and lighting this port's own light."
+notes = "It tests the port the cable is in, and never takes that link down or changes its address. USB network adapters can be set aside as test ports: a small root service (ddt-network-helper) moves them into a network of their own, and refuses any port that is not on USB or that this device is reached by. SNMP and Omada logins stay on the device, in files only the tool can read. Sweeps ask the attached network only, unless a person types a private range. The check and the speed test reach Cloudflare, Google, GNOME and the NTP pool; owner lookups ask rdap.org. No address or name of the network is sent to any of them."
+
+[[accessories]]
+name = "USB network adapter, 2.5 Gb/s (Realtek RTL8156)"
+usb = "0bda:8156"
+note = "A test port. In a USB 3 socket it carries its full speed. Two of them measure a cable or sit in the middle of one."
+
+[[accessories]]
+name = "USB network adapter, gigabit (Realtek RTL8153)"
+usb = "0bda:8153"
+note = "A test port. No common USB adapter can measure where a cable is broken or draw PoE: that takes a cable tester."
+
+[[accessories]]
+name = "USB network adapter, gigabit (ASIX AX88179)"
+usb = "0b95:1790"
+note = "A test port. Other adapters that Linux knows work too."

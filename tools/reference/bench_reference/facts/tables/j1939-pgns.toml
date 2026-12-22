@@ -1,0 +1,36 @@
+title = "J1939 PGNs"
+group = "Buses"
+words = "j1939 pgn spn truck engine rpm dm1 can heavy duty parameter group"
+says = "Engine speed is in 61444, coolant in 65262, faults in 65226."
+columns = ["PGN", "Hex", "Name", "What is in it"]
+notes = ["All ones (FF) in a byte means not available.", "Low byte first."]
+rows = [
+  ["0", "0000", "TSC1", "Torque and speed control, to the engine"], ["59392", "E800", "ACKM", "Yes, no, or not now, to a request"], ["59904", "EA00", "RQST", "Asks for a PGN: three bytes, low byte first"], ["60160", "EB00", "TP.DT", "Data of a long message, seven bytes at a time"], ["60416", "EC00", "TP.CM", "Opens and closes a long message"], ["60928", "EE00", "ACL", "Address claimed, with the device's name"],
+  ["61441", "F001", "EBC1", "Brake pedal, ABS"], ["61442", "F002", "ETC1", "Transmission shaft speeds, driveline"], ["61443", "F003", "EEC2", "Accelerator pedal, engine load"], ["61444", "F004", "EEC1", "Engine speed: bytes 4 and 5, 0.125 rpm a bit"], ["61445", "F005", "ETC2", "Gear, current and selected"],
+  ["65226", "FECA", "DM1", "Active fault codes and lamps"], ["65227", "FECB", "DM2", "Earlier fault codes"], ["65228", "FECC", "DM3", "Clears earlier fault codes"], ["65235", "FED3", "DM11", "Clears active fault codes"], ["65242", "FEDA", "SOFT", "Software version"], ["65248", "FEE0", "VD", "Distance: trip and total"], ["65253", "FEE5", "HOURS", "Engine hours: bytes 1 to 4, 0.05 h a bit"], ["65257", "FEE9", "LFC", "Fuel used: trip and total"], ["65259", "FEEB", "CI", "Make, model, serial number"], ["65260", "FEEC", "VI", "Vehicle identification number"],
+  ["65262", "FEEE", "ET1", "Coolant: byte 1, 1 \u00b0C a bit, from \u221240"], ["65263", "FEEF", "EFL/P1", "Oil pressure: byte 4, 4 kPa a bit"], ["65265", "FEF1", "CCVS1", "Road speed: bytes 2 and 3, 1/256 km/h a bit"], ["65266", "FEF2", "LFE1", "Fuel rate: bytes 1 and 2, 0.05 L/h a bit"], ["65269", "FEF5", "AMB", "Outside air: temperature and pressure"], ["65270", "FEF6", "IC1", "Boost pressure, intake temperature"], ["65271", "FEF7", "VEP1", "Battery voltage, alternator"], ["65276", "FEFC", "DD1", "Fuel level: byte 2, 0.4% a bit"],
+]
+
+[[sources]]
+name = "Hatz, CAN Protocol H50"
+url = "https://dsp.hatz.com/images/docu-files/SPNFMI-CAN/H50_CAN-Protokoll.pdf"
+
+[[sources]]
+name = "Enovation Controls, PV100 Implementation of SAE J1939 Parameters"
+url = "https://www.enovationcontrols.com/uploaded/documents/pdfs/0710174.pdf"
+
+[[sources]]
+name = "Axiomatic, UMAX030200 User Manual (DM3, DM11, ACKM)"
+url = "https://www.axiomatic.com/wp-content/uploads/UMAX030200.pdf"
+
+[[sources]]
+name = "Simma Software, J1939 presentation (transport, VIN)"
+url = "https://customdesignspros.github.io/wp-content/uploads/j1939-presentation.pdf"
+
+[[sources]]
+name = "ISOBUS Data Dictionary, PGN 61441"
+url = "https://www.isobus.net/isobus/pGNAndSPN/2308?type=PGN"
+
+[[sources]]
+name = "Murphy, FuelCAN FLC300 Installation Instructions (fuel level)"
+url = "https://manualmachine.com/murphy/fuelcanflc300/20802517-installation-instructions-manual"

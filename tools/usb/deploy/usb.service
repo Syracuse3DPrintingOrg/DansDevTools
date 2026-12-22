@@ -1,0 +1,30 @@
+[Unit]
+Description=USB and Drives (DDT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ddt-usb
+WorkingDirectory=/opt/ddt/usb
+Environment=USB_STATE_DIR=/var/lib/usb
+EnvironmentFile=-/etc/ddt/usb.env
+# The root helper is installed with the tool and lives only as long as it.
+ExecStartPre=+/bin/sh -c 'install -m 644 /opt/ddt/usb/deploy/usb-helper.service /run/systemd/system/ddt-usb-helper.service && systemctl daemon-reload && systemctl restart --no-block ddt-usb-helper.service'
+ExecStart=/opt/ddt/usb/.venv/bin/python -m usb_drives --host 0.0.0.0 --port 8880
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# Not PrivateDevices: which tool has a serial port open is told from the port's node in /dev, without opening it.
+# Opening is what this forbids, for every device there is.
+DevicePolicy=closed
+StateDirectory=usb
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=384M
+
+[Install]
+WantedBy=multi-user.target

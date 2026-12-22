@@ -1,0 +1,30 @@
+name = "thermal"
+version = "0.4.0"
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/tools/thermal"
+title = "Thermal Camera"
+description = "A thermal camera: a live picture with temperatures, the part of a circuit board that gets hot first, a watch with alarms, recordings and reports"
+port = 8940
+health = "/healthz"
+health_says = "ok"
+kiosk = "/panel"
+summary = "/api/summary"
+category = "Measure"
+groups = ["i2c", "video"]
+udev = true
+notes = "It finds the sensor by itself: an MLX90640 or MLX90641 array, an AMG8833 or an MLX90614 on the header's I2C bus (GPIO 2 and 3), a USB camera of the InfiRay P2 Pro and Topdon TC001 kind, or a FLIR C5 on USB, which is a webcam for other tools again when this one does not use it. I2C has to be on (dtparam=i2c_arm=on, i2c-dev). At the usual 100 kHz the picture is updated 4 times a second; dtparam=i2c_arm_baudrate=400000 makes that 16. It writes nothing that lasts to a sensor, so it has no writes switch. Pictures and recordings are kept in /var/lib/thermal, 1 GB at most. /panel?demo=1 shows it on a pretend camera."
+
+[[accessories]]
+name = "USB thermal camera (InfiRay P2 Pro, Topdon TC001)"
+usb = "0bda:5830"
+note = "256 x 192 points. Some webcams share the number, so the tool looks for the double-height picture that carries the temperatures."
+
+[[accessories]]
+name = "FLIR C5 thermal camera"
+usb = "09cb:100b"
+note = "160 x 120 points, with the camera's own calibration. Switch it on. It is also a webcam, and only one tool can use it at a time."
+
+[[accessories]]
+name = "MLX90640 thermal array (32 x 24 points)"
+note = "On the header: 3.3 V, ground, SDA on GPIO 2, SCL on GPIO 3. The 55 degree lens is the one for circuit boards."

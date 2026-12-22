@@ -1,0 +1,37 @@
+title = "Modbus Drive Factory Settings"
+group = "Buses"
+words = "modbus rtu servo stepper drive leadshine stepperonline kinco delta oriental moons panasonic schneider zdt baud parity address default"
+says = "Find nothing on the bus? Try these before the wiring."
+columns = ["Drive", "Factory setting", "Watch for"]
+notes = ["From the makers' manuals. None of these has been confirmed on a drive on a bench.", "Read only while you look: a write to the wrong register can start a motor."]
+rows = [
+  ["Leadshine RS, StepperOnline CL57RS, CL86RS, DM556RS", "38400 8N1, address 1", "The address may be on DIP switches"],
+  ["Leadshine ELD2-RS", "38400 8N2", "The manual's DIP switch table says 9600"],
+  ["Kinco FD", "19200 8N1, address 1", "Free DIN1 and DIN3 first. 32 bit values come low word first"],
+  ["Schneider Lexium 32", "19200 8E1, address 1", ""],
+  ["Panasonic MINAS A6", "9600 8E1, address 1", ""],
+  ["Delta ASDA-B3-L", "38400 8N2, address 127", "32 bit values come low word first"],
+  ["ZDT Emm42 V5", "115200 8N1, address 1", "Choose Modbus in the Checksum menu first"],
+  ["MOONS' STF-R", "8N1, baud on switch S2", "The manual counts registers from 40001: take that off"],
+  ["Oriental Motor AZ, CVD-R", "115200 8E1", "AZ: set the protocol switch to Modbus"],
+]
+
+[[sources]]
+name = "Leadshine, CS2RS-D1008 manual"
+url = "https://chelyabinsk.purelogic.ru/docs/elektronika/Driver_CS2RS-D1008_manual_en.pdf"
+
+[[sources]]
+name = "Kinco, FD4S User Manual"
+url = "https://anaheimautomation.com/media/anaheim/files/manuals/servo/L011807_-_FD4S_User_Manual.pdf"
+
+[[sources]]
+name = "Schneider Electric, Lexium 32C manual 0198441113762"
+url = "https://docs.rs-online.com/7740/A700000008632098.pdf"
+
+[[sources]]
+name = "Delta, ASDA-B3 User Manual"
+url = "https://www.damencnc.com/userdata/file/6725-5_Delta__ASDA_B3_Manual_English_2024.pdf"
+
+[[sources]]
+name = "Oriental Motor, AZ Series Function Edition HM-60262"
+url = "https://www.orientalmotor.com/products/pdfs/opmanuals/HM-60262-8E.pdf"

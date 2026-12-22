@@ -1,0 +1,40 @@
+title = "RJ45 Ethernet Jack"
+group = "Network"
+words = "rj45 ethernet 8p8c t568a t568b cat5 cat6 poe network crossover"
+says = "Both ends T568B, or both T568A. The two swap green and orange."
+view = "Looking into the jack, with the slot for the clip at the bottom"
+flip = "Looking at the plug's end, with the clip at the bottom"
+shape = "rj"
+rows = ["1 2 3 4 5 6 7 8"]
+notes = [
+  "Holding a plug with its clip away from you and the cable coming down, pin 1 is on the left.",
+  "10 and 100 Mbit/s use pins 1, 2, 3 and 6. Gigabit uses all four pairs, DA to DD, both ways at once.",
+  "PoE mode A is on 1 2 and 3 6, mode B on 4 5 (+) and 7 8 (\u2212). Passive 24 V PoE is usually 4 5 (+) and 7 8 (\u2212).",
+]
+pins = [
+  ["1", "TX+, DA+", "bus", "Pair 2 in T568B, pair 3 in T568A", "white/orange", "white/green"], ["2", "TX\u2212, DA\u2212", "bus", "Pair 2 in T568B, pair 3 in T568A", "orange", "green"],
+  ["3", "RX+, DB+", "bus", "Pair 3 in T568B, pair 2 in T568A", "white/green", "white/orange"], ["4", "DC+", "io", "Pair 1. Gigabit, and + in PoE mode B", "blue", "blue"],
+  ["5", "DC\u2212", "io", "Pair 1. Gigabit, and + in PoE mode B", "white/blue", "white/blue"], ["6", "RX\u2212, DB\u2212", "bus", "Pair 3 in T568B, pair 2 in T568A", "green", "orange"],
+  ["7", "DD+", "io", "Pair 4. Gigabit, and \u2212 in PoE mode B", "white/brown", "white/brown"], ["8", "DD\u2212", "io", "Pair 4. Gigabit, and \u2212 in PoE mode B", "brown", "brown"],
+]
+colours = ["T568B", "T568A"]
+
+[[sources]]
+name = "Wikipedia, ANSI/TIA-568"
+url = "https://en.wikipedia.org/wiki/ANSI/TIA-568"
+face = "Table of pins, pairs, Ethernet signals and T568A and T568B colours"
+
+[[sources]]
+name = "Wikipedia, Modular connector"
+url = "https://en.wikipedia.org/wiki/Modular_connector"
+face = "In words: seen head on with the clip at the bottom, a jack has contact 1 at the left and a plug at the right"
+
+[[sources]]
+name = "ICC, Where is position 1 on an RJ-45 plug and jack"
+url = "https://icc.com/help/position-1-located-rj-45-modular-plug-jack/"
+face = "In words: position 1 of a plug is at the left with the clip pointed away from you"
+
+[[sources]]
+name = "Wikipedia, Power over Ethernet"
+url = "https://en.wikipedia.org/wiki/Power_over_Ethernet"
+face = "PoE modes A and B and passive PoE, by pin"

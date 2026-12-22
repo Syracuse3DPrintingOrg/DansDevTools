@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ t.title }} log{% endblock %}
+{% block body %}
+<div class="page-header">
+  <div><h1>{{ t.title }} Log</h1><p class="hint">The last 300 lines on {{ d.name }}.</p></div>
+  <div class="actions"><a class="btn" href="/ddt/devices/{{ d.slug }}">Back to {{ d.name }}</a><a class="btn btn-primary" href="/ddt/devices/{{ d.slug }}/log/{{ t.name }}">Refresh</a></div>
+</div>
+{% if error %}<div class="alert alert-danger"><strong>The log could not be read.</strong> {{ error }}</div>
+{% elif text %}<pre class="log" data-end>{{ text }}</pre>
+{% else %}<div class="empty">Nothing logged yet.</div>{% endif %}
+{% endblock %}

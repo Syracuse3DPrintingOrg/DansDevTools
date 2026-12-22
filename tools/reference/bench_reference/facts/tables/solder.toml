@@ -1,0 +1,23 @@
+title = "Solder Alloys"
+group = "Electronics"
+words = "solder alloy melting temperature leaded lead-free sac305 bismuth low temperature reflow iron"
+says = "Leaded melts at 183 \u00b0C, lead-free SAC305 at 217 to 220 \u00b0C, bismuth paste at 138 \u00b0C."
+columns = ["Alloy", "Starts to melt", "All liquid", "Used for"]
+notes = ["An alloy with one temperature is eutectic: it goes from solid to liquid at once and leaves fewer dull joints.", "Do not mix bismuth solder with leaded: a part of the joint then melts under 100 \u00b0C."]
+rows = [
+  ["Sn63 Pb37", "183 \u00b0C", "183 \u00b0C", "Hand soldering and repair"], ["Sn60 Pb40", "183 \u00b0C", "190 \u00b0C", "Hand soldering"], ["Sn62 Pb36 Ag2", "179 \u00b0C", "179 \u00b0C", "Silver plated parts"],
+  ["SAC305 (Sn96.5 Ag3 Cu0.5)", "217 \u00b0C", "220 \u00b0C", "The usual lead-free, wire and paste"], ["Sn99.3 Cu0.7", "227 \u00b0C", "227 \u00b0C", "Lead-free wire and wave soldering"], ["Sn96.5 Ag3.5", "221 \u00b0C", "221 \u00b0C", "Lead-free, stronger"], ["Sn95 Sb5", "235 \u00b0C", "240 \u00b0C", "Hot places, plumbing"],
+  ["Sn42 Bi58", "138 \u00b0C", "138 \u00b0C", "Low temperature paste, heat sensitive parts"], ["In52 Sn48", "118 \u00b0C", "118 \u00b0C", "Glass, very low temperature"], ["Pb90 Sn10", "275 \u00b0C", "302 \u00b0C", "High temperature, balls of ceramic BGA parts"], ["Au80 Sn20", "280 \u00b0C", "280 \u00b0C", "Die attach"],
+]
+
+[[sources]]
+name = "Wikipedia, Solder alloys"
+url = "https://en.wikipedia.org/wiki/Solder_alloys"
+
+[[sources]]
+name = "AIM Solder, SAC305"
+url = "https://aimsolder.com/products/solder-alloys/sac305"
+
+[[sources]]
+name = "Chip Quik, Sn99.3 Cu0.7 wire"
+url = "https://www.mouser.com/datasheet/3/888/1/SMD-SC-SN99.3CU0.7-0.031-1oz.pdf"

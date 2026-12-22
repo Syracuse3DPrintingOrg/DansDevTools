@@ -1,0 +1,78 @@
+title = "Battery Chemistries"
+group = "Power"
+words = "battery lithium li-ion lipo lifepo4 lfp lead acid agm nimh nicd alkaline cr2032 lto charge voltage cutoff"
+says = "Set the charger by chemistry: 4.20 V for Li-ion, 3.65 V for LiFePO\u2084, 14.4 V for a 12 V lead battery."
+columns = ["Chemistry", "Nominal", "Full, on charge", "Empty", "Notes"]
+notes = ["Never charge lithium below 0 \u00b0C. Lithium titanate is the exception.", "Per cell, except where it says 12 V."]
+rows = [
+  ["Li-ion, LiPo", "3.6 or 3.7 V", "4.20 V", "3.0 V, 2.5 V at the very least", "Constant current, then constant voltage. No float"],
+  ["Li-ion, high voltage (LiHV)", "3.8 V", "4.35 V", "3.0 V", "Only when the cell is marked for it"],
+  ["LiFePO\u2084", "3.2 V", "3.65 V", "2.5 V", "4 cells: 14.6 V charge, 12.8 V nominal"],
+  ["Lithium titanate (LTO)", "2.3 or 2.4 V", "2.7 or 2.85 V", "1.5 to 1.8 V", "The maker says which: Toshiba SCiB stops at 2.7 V"],
+  ["Lead acid 12 V, flooded", "12 V", "14.1 to 14.8 V, float 13.5 V", "11.9 V at rest, 10.5 V under load", "Store full"],
+  ["Lead acid 12 V, AGM", "12 V", "14.2 to 14.6 V, float 13.5 to 13.8 V", "11.6 V at rest, 10.5 V under load", "Do not equalize unless the maker says so"],
+  ["NiMH, NiCd", "1.2 V", "About 1.4 V, off the charger", "1.0 V", "Full shows as the voltage dipping, or heat"],
+  ["Alkaline", "1.5 V", "Fresh 1.6 V", "0.8 to 0.9 V", "Not for charging"],
+  ["Lithium coin (CR2032)", "3.0 V", "Fresh 3.0 to 3.4 V", "2.0 V", "Not for charging. 220 to 240 mAh"],
+  ["Lithium AA (LiFeS\u2082)", "1.5 V", "Fresh 1.8 V", "0.9 V", "Not for charging. Good in the cold"],
+]
+
+[[sources]]
+name = "Battery University, BU-216: Summary Table of Lithium-based Batteries"
+url = "https://batteryuniversity.com/article/bu-216-summary-table-of-lithium-based-batteries"
+
+[[sources]]
+name = "Battery University, BU-303: Confusion with Voltages"
+url = "https://batteryuniversity.com/article/bu-303-confusion-with-voltages"
+
+[[sources]]
+name = "Battery University, BU-410: Charging at High and Low Temperatures"
+url = "https://batteryuniversity.com/article/bu-410-charging-at-high-and-low-temperatures"
+
+[[sources]]
+name = "Battery University, BU-501: Basics about Discharging"
+url = "https://batteryuniversity.com/article/bu-501-basics-about-discharging"
+
+[[sources]]
+name = "Battery University, BU-903: How to Measure State-of-charge (BCI table)"
+url = "https://batteryuniversity.com/article/bu-903-how-to-measure-state-of-charge"
+
+[[sources]]
+name = "Panasonic, NCR18650B data sheet"
+url = "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/Panasonic-NCR18650B-datasheet.pdf"
+
+[[sources]]
+name = "EVLithium, Toshiba SCiB 20 Ah cell"
+url = "https://evlithium.com/Lithium-Titanate-Battery-LTO/scib-20ah-lto-battery-cell.html"
+
+[[sources]]
+name = "Trojan Battery, Flooded Battery Quick Start Guide"
+url = "https://ressupply.com/documents/trojan_battery/Flooded_Battery_Quick_Start_Guide.pdf"
+
+[[sources]]
+name = "Trojan Battery, User's Guide"
+url = "https://cdn.shopify.com/s/files/1/0656/3128/9563/files/Trojan_User_Guide.pdf"
+
+[[sources]]
+name = "Victron Energy, Gel and AGM Batteries data sheet"
+url = "https://www.victronenergy.com/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf"
+
+[[sources]]
+name = "Energizer, Nickel Metal Hydride Handbook"
+url = "https://data.energizer.com/wp-content/uploads/2020/11/nimhhandbook_ver2-2.pdf"
+
+[[sources]]
+name = "Energizer, Alkaline Application Manual"
+url = "https://data.energizer.com/pdfs/alkaline_appman.pdf"
+
+[[sources]]
+name = "Energizer, Lithium L91 and L92 Application Manual"
+url = "https://data.energizer.com/pdfs/lithiuml91l92_appman.pdf"
+
+[[sources]]
+name = "Panasonic, CR2032 data sheet"
+url = "https://energy.panasonic.com/dam/master/pdf/en/datasheet/lithium/CR2032_Datasheet_EN.pdf"
+
+[[sources]]
+name = "RS, CR2032 data sheet"
+url = "https://docs.rs-online.com/34df/A700000016242140.pdf"

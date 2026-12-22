@@ -1,0 +1,28 @@
+[Unit]
+Description=Board Programmer's root helper: who has a port open, and bootloader drives (DDT)
+PartOf=ddt-programmer.service
+
+[Service]
+# -I: only the system's own modules, never one from the folder it starts in.
+ExecStart=/usr/bin/python3 -I /opt/ddt/programmer/board_programmer/helper.py
+RuntimeDirectory=ddt-programmer
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+Restart=on-failure
+RestartSec=2
+# Root, to see which program has a device open and to mount a bootloader's drive. Nothing else is left to it.
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_SYS_PTRACE CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE CAP_SYS_ADMIN CAP_CHOWN CAP_FOWNER
+ProtectSystem=strict
+# /etc/ddt for the list of boards that are built into the tester.
+ReadWritePaths=/run/ddt-programmer /etc/ddt
+ProtectHome=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=96M
+
+[Install]
+WantedBy=multi-user.target

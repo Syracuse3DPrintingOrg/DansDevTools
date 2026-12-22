@@ -1,0 +1,39 @@
+title = "Wemos D1 Mini"
+group = "Boards"
+words = "esp8266 d1 mini wemos lolin nodemcu"
+says = "3.3 V logic. D1, D2, D5, D6 and D7 are the pins free for anything."
+view = "From above, with the antenna at the top and USB at the bottom"
+flip = "From underneath the board"
+shape = "board"
+usb = "bottom"
+antenna = "top"
+columns = ["RST A0 D0 D5 D6 D7 D8 3V3", "TX RX D1 D2 D3 D4 GND 5V"]
+notes = [
+  "D0 has no interrupts and no pull-up: never put an encoder or a pulse input on it.",
+  "At power up D3 and D4 must be high and D8 low. Nothing may pull D8 up.",
+  "The analog input takes 0 to 3.2 V on this board.",
+]
+pins = [
+  ["RST", "RST", "ctl", "Low resets the chip"], ["A0", "A0", "adc", "0 to 3.2 V"], ["D0", "GPIO16", "care", "No interrupts. Wakes the chip when tied to RST"], ["D5", "GPIO14", "io", "SPI CLK"], ["D6", "GPIO12", "io", "SPI MISO"], ["D7", "GPIO13", "io", "SPI MOSI"], ["D8", "GPIO15", "care", "Must be low at power up. SPI CS"], ["3V3", "3.3 V", "v3", "Supply out"],
+  ["TX", "GPIO1", "bus", "TXD, to the USB chip"], ["RX", "GPIO3", "bus", "RXD, from the USB chip"], ["D1", "GPIO5", "io", "I2C SCL"], ["D2", "GPIO4", "io", "I2C SDA"], ["D3", "GPIO0", "care", "Low at reset starts the download mode"], ["D4", "GPIO2", "care", "Must be high at power up. The blue LED, on when low"], ["GND", "GND", "gnd", ""], ["5V", "5 V", "power", "From USB, or 5 V in"],
+]
+
+[[sources]]
+name = "Wemos, LOLIN D1 mini"
+url = "https://www.wemos.cc/en/latest/d1/d1_mini.html"
+face = "Photos of both sides with the antenna at the top, labels on the underside, and the schematic"
+
+[[sources]]
+name = "KiCad, WEMOS_D1_mini_light footprint"
+url = "https://gitlab.com/kicad/libraries/kicad-footprints/-/blob/6.0.0/Module.pretty/WEMOS_D1_mini_light.kicad_mod"
+face = "Pads from above with the antenna at the top"
+
+[[sources]]
+name = "ESP8266 Arduino core, reference"
+url = "https://arduino-esp8266.readthedocs.io/en/latest/reference.html"
+face = "Text on GPIO16, no picture of the board"
+
+[[sources]]
+name = "ESP8266 Arduino core, boards"
+url = "https://arduino-esp8266.readthedocs.io/en/latest/boards.html"
+face = "Text on the pins that set the boot mode"

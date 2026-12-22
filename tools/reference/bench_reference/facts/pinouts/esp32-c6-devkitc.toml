@@ -1,0 +1,37 @@
+title = "ESP32-C6-DevKitC-1"
+group = "Boards"
+words = "esp32 c6 esp32c6 devkit devkitc zigbee thread espressif"
+says = "3.3 V logic. Boot pins are 4, 5, 8, 9 and 15; USB is on 12 and 13."
+view = "From above, with the antenna at the top and USB at the bottom"
+flip = "From underneath the board"
+shape = "board"
+usb = "bottom"
+antenna = "top"
+columns = ["3V3 RST 4 5 6 7 0 1 8 10 11 2 3 5V GND1 NC1", "GND2 TX RX 15 23 22 21 20 19 18 9 GND3 13 12 GND4 NC2"]
+notes = ["GPIO9 low at reset starts the download mode; GPIO8 must be high for it.", "The colour LED is on GPIO8."]
+pins = [
+  ["3V3", "3.3 V", "v3", "Supply"], ["RST", "RST", "ctl", "Low resets the chip"], ["4", "GPIO4", "care", "Boot pin. JTAG MTMS, ADC1, low power RX"], ["5", "GPIO5", "care", "Boot pin. JTAG MTDI, ADC1, low power TX"], ["6", "GPIO6", "io", "JTAG MTCK, ADC1, low power I2C SDA"], ["7", "GPIO7", "io", "JTAG MTDO, low power I2C SCL"], ["0", "GPIO0", "io", "ADC1, 32 kHz crystal"], ["1", "GPIO1", "io", "ADC1, 32 kHz crystal"],
+  ["8", "GPIO8", "care", "Boot pin and the colour LED"], ["10", "GPIO10", "io", ""], ["11", "GPIO11", "io", ""], ["2", "GPIO2", "io", "ADC1"], ["3", "GPIO3", "io", "ADC1"], ["5V", "5 V", "power", "Supply"], ["GND1", "GND", "gnd", ""], ["NC1", "Not used", "nc", ""],
+  ["GND2", "GND", "gnd", ""], ["TX", "GPIO16", "bus", "U0TXD, to the USB chip"], ["RX", "GPIO17", "bus", "U0RXD, from the USB chip"], ["15", "GPIO15", "care", "Boot pin: picks where JTAG comes from"], ["23", "GPIO23", "io", ""], ["22", "GPIO22", "io", ""], ["21", "GPIO21", "io", ""], ["20", "GPIO20", "io", ""], ["19", "GPIO19", "io", ""], ["18", "GPIO18", "io", ""],
+  ["9", "GPIO9", "care", "Boot button: low at reset starts the download mode"], ["GND3", "GND", "gnd", ""], ["13", "GPIO13", "bus", "USB D+"], ["12", "GPIO12", "bus", "USB D\u2212"], ["GND4", "GND", "gnd", ""], ["NC2", "Not used", "nc", ""],
+]
+
+[[sources]]
+name = "Espressif, ESP32-C6-DevKitC-1 user guide"
+url = "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html"
+face = "Board from above with the antenna at the top, header tables J1 (left) and J3 (right)"
+
+[[sources]]
+name = "Espressif KiCad library, ESP32-C6-DevKitC-1 footprint"
+url = "https://github.com/espressif/kicad-libraries/blob/main/footprints/Espressif.pretty/ESP32-C6-DevKitC-1.kicad_mod"
+face = "Pads from above with the antenna at the top, each one named"
+
+[[sources]]
+name = "Espressif, ESP32-C6 datasheet"
+url = "https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf"
+face = "Boot pin tables"
+
+[[sources]]
+name = "Espressif, esptool boot mode selection"
+url = "https://docs.espressif.com/projects/esptool/en/latest/esp32c6/advanced-topics/boot-mode-selection.html"
+face = "Text on GPIO8 and GPIO9"

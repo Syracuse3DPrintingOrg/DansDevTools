@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Launcher</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/static/favicon.ico" sizes="32x32">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="stylesheet" href="/static/uibroker/uibroker.css?v=__V__">
+<link rel="stylesheet" href="/static/uibroker/base.css?v=__V__">
+<link rel="stylesheet" href="/static/uibroker/finishes.css?v=__V__">
+<link rel="stylesheet" href="/static/touch/touch.css?v=__V__">
+<link rel="stylesheet" href="/static/launcher.css?v=__V__">
+<script src="/static/uibroker/theme-switcher.js?v=__V__"></script>
+</head>
+<body>
+<!-- Home: the tiles, in the touch kit's frame. -->
+<div id="home"></div>
+
+<!-- A tool, full screen. The bar shows until the tool says it has a Home of its own. -->
+<div id="tool" class="dt lx-tool" hidden>
+  <div class="lx-stage">
+    <iframe id="frame" title="Tool" allow="fullscreen; clipboard-write" src="about:blank"></iframe>
+    <div class="lx-splash" id="splash"><img id="splash-icon" alt=""><b id="splash-title"></b><span id="splash-text"></span></div>
+  </div>
+  <nav class="dt-sysbar" id="toolbar" aria-label="System">
+    <div class="dt-keys">
+      <button class="dt-icon" type="button" id="go-home" aria-label="Home" title="Home"></button>
+      <button class="dt-icon" type="button" id="reload" aria-label="Reload" title="Reload"></button>
+    </div>
+    <div class="dt-status" id="tool-status"><span class="dt-stat" id="tool-title"></span></div>
+    <span class="dt-clock dt-num" id="tool-clock"></span>
+  </nav>
+</div>
+
+<!-- Over everything: the panel that pulls down, a notification as it comes, and the dark of a resting screen. -->
+<div id="shade" class="dt lx-shade" hidden></div>
+<button id="heads" class="lx-heads" type="button" hidden></button>
+<div id="dark" class="lx-dark" hidden></div>
+
+<script src="/static/touch/touch.js?v=__V__"></script>
+<script src="/static/launcher.js?v=__V__"></script>
+<script src="/static/device.js?v=__V__"></script>
+<script src="/static/jobs.js?v=__V__"></script>
+</body>
+</html>

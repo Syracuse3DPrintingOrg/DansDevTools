@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% set nav = "overview" %}
+{% block title %}Add ESP32 Board{% endblock %}
+{% block body %}
+<div class="page-header"><div><h1>Add ESP32 Board</h1><p class="hint">DDT updates boards that run <a href="https://esphome.io" target="_blank" rel="noopener noreferrer">ESPHome</a>.</p></div>
+<div class="actions"><a class="btn btn-ghost" href="/ddt/setup">Back</a></div></div>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="post" class="form">
+<fieldset>
+<legend>Board</legend>
+<label>Name <input name="name" value="{{ form.name or "" }}" required maxlength="60" placeholder="Greenhouse sensor"></label>
+<label>Short name <input name="slug" value="{{ form.slug or "" }}" maxlength="31" pattern="[a-z][a-z0-9\-]*"> <span class="hint">Its name on the network. Made from the name when left empty.</span></label>
+<label>Chip <select name="board">{% for k, v in boards.items() %}<option value="{{ k }}"{% if form.board == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select> <span class="hint">Printed on the metal can. Board Programmer reads it from the board too.</span></label>
+</fieldset>
+<fieldset>
+<legend>State</legend>
+<label class="check"><input type="radio" name="state" value="new"{% if form.state != "running" %} checked{% endif %}> New, or with other firmware on it</label>
+<span class="hint">You get an ESPHome configuration to start from, with its key made for you.</span>
+<label class="check"><input type="radio" name="state" value="running"{% if form.state == "running" %} checked{% endif %}> Runs ESPHome already</label>
+<label>Address <input name="address" value="{{ form.address or "" }}" maxlength="253" placeholder="192.0.2.20"> <span class="hint">Only for a board that runs already.</span></label>
+<label>OTA password <input type="password" name="ota" maxlength="200" autocomplete="off"> <span class="hint">The one under ota: in its configuration, if it has one. The console keeps it to update the board.</span></label>
+<label>Encryption key <input type="password" name="key" maxlength="60" autocomplete="off"> <span class="hint">The one under encryption: in ota:, for a board that has that in place of a password.</span></label>
+</fieldset>
+<div class="form-actions"><button class="btn btn-primary">Add Board</button></div>
+</form>
+{% endblock %}

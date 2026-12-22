@@ -1,0 +1,43 @@
+title = "OBD-II Diagnostic Socket"
+group = "Serial"
+words = "obd obd2 obd-ii j1962 dlc car diagnostic can k-line vehicle"
+says = "6 is CAN high, 14 is CAN low, 16 is always live battery, 4 and 5 are ground."
+view = "Looking into the car's socket, with the wide side at the top"
+flip = "Looking at the tester's plug, with the wide side at the top"
+shape = "obd"
+rows = ["1 2 3 4 5 6 7 8", "9 10 11 12 13 14 15 16"]
+notes = [
+  "Cars sold in the US since 2008 use CAN on 6 and 14 for emissions data, at 500 kbit/s nearly always.",
+  "The rest (1, 3, 8, 9, 11, 12, 13) belong to the maker, and differ. Cars with Ethernet diagnostics (DoIP) use 3, 11, 12 and 13, or 1, 9, 12 and 13, with 8 to wake it.",
+  "Pin 16 is live with the key out.",
+  "The type B socket, on trucks, has its middle groove split in two and carries 24 V on 16. The pins are the same.",
+]
+pins = [
+  ["1", "Maker's own", "nc", "Ethernet on some"], ["2", "J1850 +", "bus", "Older Ford (PWM) and GM (VPW)"], ["3", "Maker's own", "nc", "A second CAN on many Fords, or Ethernet"], ["4", "GND", "gnd", "Chassis"], ["5", "GND", "gnd", "Signal"], ["6", "CAN H", "bus", "ISO 15765-4"], ["7", "K-line", "bus", "ISO 9141-2 and ISO 14230"], ["8", "Maker's own", "nc", "Wakes the Ethernet on some"],
+  ["9", "Maker's own", "nc", "Ethernet on some"], ["10", "J1850 \u2212", "bus", "Older Ford (PWM)"], ["11", "Maker's own", "nc", "A second CAN on many Fords, or Ethernet"], ["12", "Maker's own", "nc", "Ethernet on some"], ["13", "Maker's own", "nc", "Ethernet on some"], ["14", "CAN L", "bus", "ISO 15765-4"], ["15", "L-line", "bus", "ISO 9141-2 and ISO 14230, where fitted"], ["16", "Battery +", "power", "12 V, always live. 24 V in a type B socket"],
+]
+
+[[sources]]
+name = "Wikipedia, On-board diagnostics"
+url = "https://en.wikipedia.org/wiki/On-board_diagnostics"
+face = "Car socket (female) from the front, types A and B, and the table of all 16 pins"
+
+[[sources]]
+name = "CSS Electronics, OBD2 explained"
+url = "https://www.csselectronics.com/pages/obd2-explained-simple-intro"
+face = "Car socket from the front, protocols, bit rates and types A and B"
+
+[[sources]]
+name = "PinoutGuide, OBD-II diagnostic interface"
+url = "https://pinoutguide.com/CarElectronics/car_obd2_pinout.shtml"
+face = "Car socket from the front, and the pin table"
+
+[[sources]]
+name = "AutoPi, Setting up DoIP"
+url = "https://docs.autopi.io/developer_guides/setting-up-doip/"
+face = "Both sets of Ethernet pins"
+
+[[sources]]
+name = "PinoutGuide, Ford OBD-II"
+url = "https://pinoutguide.com/CarElectronics/ford_obd_2_pinout.shtml"
+face = "Pin table: the second CAN of a Ford on 3 and 11"

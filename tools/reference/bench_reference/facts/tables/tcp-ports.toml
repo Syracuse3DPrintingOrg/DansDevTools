@@ -1,0 +1,35 @@
+title = "TCP and UDP Ports"
+group = "Network"
+words = "port tcp udp service network firewall"
+says = "Below 1024 are the old services. Industrial ones are 102, 502, 4840, 20000, 44818 and 47808."
+columns = ["Port", "Service", "Over"]
+rows = [
+  ["20, 21", "FTP", "TCP"], ["22", "SSH, SFTP", "TCP"], ["23", "Telnet", "TCP"], ["25", "SMTP mail between servers", "TCP"], ["53", "DNS", "UDP, TCP"], ["67, 68", "DHCP: server, client", "UDP"], ["69", "TFTP", "UDP"], ["80", "HTTP", "TCP"], ["102", "Siemens S7, ISO-TSAP", "TCP"], ["110", "POP3 mail", "TCP"], ["123", "NTP time", "UDP"], ["137, 138, 139", "NetBIOS", "UDP, TCP"], ["143", "IMAP mail", "TCP"], ["161, 162", "SNMP: queries, traps", "UDP"], ["389", "LDAP", "TCP"],
+  ["443", "HTTPS, HTTP/3", "TCP, UDP"], ["445", "SMB file shares", "TCP"], ["465", "SMTP mail over TLS", "TCP"], ["502", "Modbus TCP", "TCP"], ["514", "Syslog", "UDP"], ["515", "LPD printing", "TCP"], ["554", "RTSP cameras", "TCP"], ["587", "SMTP mail from a program", "TCP"], ["623", "IPMI", "UDP"], ["631", "IPP printing", "TCP"], ["636", "LDAP over TLS", "TCP"], ["853", "DNS over TLS", "TCP"], ["993", "IMAP over TLS", "TCP"], ["995", "POP3 over TLS", "TCP"],
+  ["1194", "OpenVPN", "UDP"], ["1433", "Microsoft SQL Server", "TCP"], ["1812, 1813", "RADIUS", "UDP"], ["1883", "MQTT", "TCP"], ["1900", "SSDP, UPnP discovery", "UDP"], ["2049", "NFS", "TCP"], ["2222", "EtherNet/IP I/O data", "UDP"], ["3260", "iSCSI", "TCP"], ["3306", "MySQL, MariaDB", "TCP"], ["3389", "Remote Desktop", "TCP"], ["3702", "ONVIF camera discovery", "UDP"], ["4840", "OPC UA", "TCP"], ["5060, 5061", "SIP phones: plain, TLS", "UDP, TCP"], ["5353", "mDNS, Bonjour", "UDP"], ["5432", "PostgreSQL", "TCP"], ["5672", "AMQP", "TCP"], ["5683", "CoAP", "UDP"], ["5900", "VNC", "TCP"],
+  ["6053", "ESPHome", "TCP"], ["6379", "Redis", "TCP"], ["8080", "HTTP, when 80 is taken", "TCP"], ["8123", "Home Assistant (80 on its own OS since 2026.8)", "TCP"], ["8443", "HTTPS, when 443 is taken", "TCP"], ["8883", "MQTT over TLS", "TCP"], ["9100", "Raw printing (JetDirect, ZPL)", "TCP"], ["9600", "Omron FINS", "UDP, TCP"], ["13400", "Car diagnostics over IP (DoIP)", "TCP, UDP"], ["20000", "DNP3", "TCP"], ["44818", "EtherNet/IP", "TCP, UDP"], ["47808", "BACnet/IP", "UDP"], ["51820", "WireGuard", "UDP"],
+]
+
+[[sources]]
+name = "IANA, Service Name and Transport Protocol Port Number Registry"
+url = "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+
+[[sources]]
+name = "Wikipedia, List of TCP and UDP port numbers"
+url = "https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers"
+
+[[sources]]
+name = "Home Assistant, HTTP"
+url = "https://www.home-assistant.io/integrations/http/"
+
+[[sources]]
+name = "ESPHome, Native API Component"
+url = "https://esphome.io/components/api/"
+
+[[sources]]
+name = "WireGuard, Quick Start"
+url = "https://www.wireguard.com/quickstart/"
+
+[[sources]]
+name = "Inductive Automation, Omron FINS Driver"
+url = "https://docs.inductiveautomation.com/docs/8.3/ignition-modules/opc-ua/opc-ua-drivers/omron-fins-driver"

@@ -1,0 +1,24 @@
+title = "Ethernet Cable Categories"
+group = "Network"
+words = "cat5 cat5e cat6 cat6a cat7 cat8 ethernet cable category speed gigabit 10g"
+says = "Cat 5e carries gigabit to 100 m. For 10 gigabit to 100 m use Cat 6A."
+columns = ["Category", "Rated to", "Carries over 100 m", "Notes"]
+rows = [
+  ["Cat 5", "100 MHz", "100 Mbit/s, often gigabit", "Out of date since 2001"], ["Cat 5e", "100 MHz", "1 Gbit/s, 2.5 Gbit/s", ""], ["Cat 6", "250 MHz", "1, 2.5 and 5 Gbit/s", "10 Gbit/s to 55 m"], ["Cat 6A", "500 MHz", "10 Gbit/s", "Thicker, harder to bend"], ["Cat 7", "600 MHz", "10 Gbit/s", "Each pair shielded. Not a TIA category"], ["Cat 7A", "1000 MHz", "10 Gbit/s", "Not a TIA category"], ["Cat 8", "2000 MHz", "10 Gbit/s", "25 and 40 Gbit/s to 30 m"],
+]
+
+[[sources]]
+name = "Wikipedia, Twisted pair (cable types)"
+url = "https://en.wikipedia.org/wiki/Twisted_pair"
+
+[[sources]]
+name = "Wikipedia, Ethernet over twisted pair"
+url = "https://en.wikipedia.org/wiki/Ethernet_over_twisted_pair"
+
+[[sources]]
+name = "Fluke Networks, Category 8 Cable Testing"
+url = "https://www.flukenetworks.com/cat8"
+
+[[sources]]
+name = "trueCABLE, Why Cat8 is likely a waste of your money"
+url = "https://www.truecable.com/blogs/cable-academy/why-cat8-is-likely-a-waste-of-your-money"

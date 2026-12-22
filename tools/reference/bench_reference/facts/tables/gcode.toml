@@ -1,0 +1,22 @@
+title = "G-code"
+group = "Workshop"
+words = "gcode g-code marlin grbl cnc 3d printer command m104 m92 g28"
+says = "G moves, M switches. Send M114 to ask where it is and M115 for the firmware."
+columns = ["Code", "Does", "Example"]
+notes = ["M codes over 100 are for 3D printers (Marlin). GRBL uses $ settings instead: $100 to $102 are the steps per mm."]
+rows = [
+  ["G0, G1", "Move: fast, or at a feed rate in mm/min", "G1 X10 Y5 F1500"], ["G2, G3", "Arc, clockwise and counterclockwise", "G2 X20 Y0 I10 J0"], ["G4", "Wait: P milliseconds or S seconds on Marlin, P seconds on GRBL", "G4 P500"], ["G20, G21", "Inches, millimetres", "G21"], ["G28", "Home", "G28 X Y"], ["G29", "Probe the bed", "G29"], ["G90, G91", "Positions are absolute, relative", "G91"], ["G92", "Call this position something else", "G92 E0"],
+  ["M3, M5", "Spindle or laser on, off", "M3 S12000"], ["M18, M84", "Motors off", "M84"], ["M82, M83", "Extruder absolute, relative", "M83"], ["M92", "Steps per mm", "M92 X80 Y80 Z400 E93"], ["M104, M109", "Set the nozzle; set it and wait", "M109 S210"], ["M106, M107", "Fan on (0 to 255), off", "M106 S128"], ["M112", "Emergency stop", "M112"], ["M114", "Where is it", "M114"], ["M115", "Firmware and what it can do", "M115"], ["M119", "Endstop states", "M119"], ["M140, M190", "Set the bed; set it and wait", "M190 S60"], ["M303", "Tune the heater", "M303 E0 S210 C8"], ["M400", "Wait until every move is done", "M400"], ["M500, M503", "Save the settings, show them", "M500"],
+]
+
+[[sources]]
+name = "Marlin Firmware, G-code index"
+url = "https://github.com/MarlinFirmware/MarlinDocumentation/tree/master/docs/gcode"
+
+[[sources]]
+name = "Grbl v1.1 Settings"
+url = "https://github.com/gnea/grbl/blob/master/doc/markdown/settings.md"
+
+[[sources]]
+name = "Grbl source, motion_control.c (G4 in seconds)"
+url = "https://github.com/gnea/grbl/blob/master/grbl/motion_control.c"

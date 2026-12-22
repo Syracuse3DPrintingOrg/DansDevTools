@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% import "_ui.html" as ui %}
+{% set nav = "tools" %}
+{% block title %}{{ t.title }}{% endblock %}
+{% block body %}
+<div class="page-header">
+  <div class="tool-cell">{{ ui.logo(t) }}<div><h1>{{ t.title }}</h1><p class="hint">{{ t.description }}</p></div></div>
+</div>
+<div class="stack">
+<div class="grid-2">
+<section class="card">
+  <div class="card-header"><h2>Details</h2></div>
+  <dl class="facts">
+    <dt>Version</dt><dd>{{ t.version or "Not stated" }}</dd>
+    <dt>Origin</dt><dd>{{ ui.origin(t) }}</dd>
+    <dt>Author</dt><dd>{{ t.author or "Not stated" }}</dd>
+    <dt>Licence</dt><dd>{{ t.license or "Not stated" }}</dd>
+    <dt>Runs on</dt><dd>{{ "ESP32" if t.kind == "esp32" else "Raspberry Pi or server" }}</dd>
+    {% if t.port %}<dt>Port</dt><dd>{{ t.port }} (health <span class="mono">{{ t.health }}</span>)</dd>{% endif %}
+    {% if t.mcp %}<dt>MCP</dt><dd><span class="mono">{{ t.mcp }}</span>, bearer key</dd>{% endif %}
+    <dt>Needs</dt><dd>{{ t.needs|join(", ") or "Nothing special" }}</dd>
+    <dt>Holds</dt><dd>{{ t.claims|join(", ") or "Nothing exclusive" }}</dd>
+    <dt>Writes</dt><dd>{% if t.writes %}Read only until writes are turned on for a Dev device. {{ t.writes }}{% else %}Reads only{% endif %}</dd>
+    {% if t.secrets %}<dt>Secrets</dt><dd>{% for x in t.secrets %}<code>{{ x }}</code>{% if not loop.last %}, {% endif %}{% endfor %}<div class="hint">Saved on a device with <code>ddt secret {{ t.name }} &lt;login&gt; &lt;name&gt;</code></div></dd>{% endif %}
+    {% if t.source %}
+    <dt>Source</dt><dd>{{ t.source.repo or t.source.git_url }}{% if t.source.files %}: {% for f in t.source.files %}{{ f.from }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</dd>
+    <dt>Installer</dt><dd><code>{{ t.source.install }}</code></dd>
+    <dt>Units</dt><dd>{% for u in t.units %}<div><code>{{ u }}</code>{% if u in t.start %} (started){% endif %}</div>{% endfor %}</dd>
+    {% if t.source.prerequisites %}<dt>Before the first install</dt><dd>{{ t.source.prerequisites }}</dd>{% endif %}
+    {% elif t.firmware %}
+    <dt>Firmware</dt><dd>ESPHome, {{ t.firmware.repo or t.firmware.git_url }}/{{ t.firmware.config }}</dd>
+    <dt>Board</dt><dd>{{ t.firmware.board }}</dd>
+    {% else %}
+    <dt>Service</dt><dd><code>{{ t.units[0] }}</code></dd>
+    {% endif %}
+  </dl>
+  {% if t.notes %}<p class="hint">{{ t.notes }}</p>{% endif %}
+</section>
+<section class="card">
+  <div class="card-header"><h2>Accessories</h2></div>
+  <div class="table-wrap">
+  <table class="table">
+  <thead><tr><th>Accessory</th><th>USB ID</th><th>In Add-ons</th></tr></thead>
+  <tbody>{% for a in t.accessories %}<tr><td>{{ a.name }}{% if a.note %}<div class="hint">{{ a.note }}</div>{% endif %}</td><td>{% if a.usb %}<code>{{ a.usb }}</code>{% endif %}</td>
+  <td>{% for x in a.library %}<div><a href="/ddt/addons/{{ x.id }}">{{ x.name }}</a><div class="hint">{% if x.device_slug %}On {{ x.device_slug }}{% else %}{{ x.location or "No location" }}{% endif %}</div></div>{% else %}<span class="badge badge-warning">None</span>{% endfor %}</td></tr>{% else %}<tr><td colspan="3" class="hint">None</td></tr>{% endfor %}</tbody>
+  </table>
+  </div>
+</section>
+</div>
+
+{% if source.remote or t.source or t.firmware %}
+<section class="card" id="source">
+  <div class="card-header"><h2>Repository</h2>{% if source.remote %}{{ ui.source(source.state) }}{% endif %}</div>
+  {% if source.remote %}
+  <dl class="facts">
+    <dt>Address</dt><dd><span class="mono">{{ source.remote }}</span></dd>
+    <dt>Branch or tag</dt><dd><span class="mono">{{ source.ref }}</span></dd>
+    <dt>Head</dt><dd>{% if source.head %}<span class="mono">{{ source.head[:12] }}</span>{% else %}<span class="hint">Not read yet</span>{% endif %}{% if source.checked %}<div class="hint">Checked {{ source.checked|ago }}</div>{% endif %}</dd>
+    <dt>Published</dt><dd>{% if source.published %}<span class="mono">{{ source.published }}</span>{% else %}<span class="hint">Nothing yet</span>{% endif %}</dd>
+    {% if source.error %}<dt>Problem</dt><dd>{{ source.error }}</dd>{% endif %}
+  </dl>
+  {% if source.pending %}
+  <p class="hint">Publish requested {{ source.pending.created|ago }}{% if source.pending.by %} by {{ source.pending.by }}{% endif %}. The dev machine publishes it on its next <code>ddt sync</code>.</p>
+  {% else %}
+  <form method="post" action="/ddt/tools/{{ t.name }}/publish-request" class="form-actions">
+    <button class="btn{% if source.state in ("outdated", "unpublished") %} btn-primary{% endif %}">Publish Update</button>
+    <span class="hint">Asks the dev machine to build this tool again from {{ source.ref }} and publish it. Devices keep their build until you press Update on them.</span>
+  </form>
+  {% if source.last_request %}<p class="hint">Last request: {{ source.last_request.state }}{% if source.last_request.note %}, {{ source.last_request.note }}{% endif %} ({{ source.last_request.done|ago }}).</p>{% endif %}
+  {% endif %}
+  {% else %}
+  <p class="hint">Built from a local folder with no repository address, so the console cannot tell when it changes. Add <code>git_url</code> and <code>ref</code> to the manifest's [source] to follow its repository.</p>
+  {% endif %}
+</section>
+{% endif %}
+
+<section>
+<h2 class="label">Devices</h2>
+{% if places %}
+<div class="table-wrap">
+<table class="table">
+<thead><tr><th>Device</th><th>State</th><th>Installed</th><th>Accessories</th><th></th></tr></thead>
+<tbody>
+{% for i in places %}{% set d = i.device %}
+<tr>
+  <td><a href="/ddt/devices/{{ d.slug }}">{{ d.name }}</a> {{ ui.role(d) }}<div>{{ ui.online(d) }}</div></td>
+  <td>{% if i.state %}{{ ui.health(i) }}{% endif %}</td>
+  <td>{% if i.record %}{{ i.record.version or "" }}{% if i.record.commit != "unknown" %} <span class="mono">{{ i.record.commit }}</span>{% endif %}<div class="hint">{{ i.record.installed|ago }}</div>{% endif %}</td>
+  <td>{% include "_accessories.html" %}</td>
+  <td class="actions-cell">{% set builds = {t.name: builds[0] if builds else None} %}{% include "_actions.html" %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}<div class="empty">No device of the right kind.<br><a class="btn" href="/ddt/setup">Add Device</a></div>{% endif %}
+</section>
+
+<section>
+<h2 class="label">Builds</h2>
+{% if builds %}
+<div class="table-wrap">
+<table class="table">
+<thead><tr><th class="num">Build</th><th>Version</th><th>Source</th><th class="num">Size</th><th>Published</th></tr></thead>
+<tbody>{% for b in builds %}<tr><td class="num">{{ b.id }}</td><td class="mono">{{ b.meta.version }}</td><td>{{ b.meta.repo }} <span class="mono">{{ b.meta.commit }}</span>{% if b.meta.dirty %} <span class="badge badge-warning">Uncommitted</span>{% endif %}{% if b.meta.get("from") == "git" %}<div class="hint">From {{ b.meta.ref }} at its repository</div>{% elif b.meta.get("from") == "local" %}<div class="hint">From the local folder</div>{% endif %}</td><td class="num">{{ (b.size / 1024)|kib }}</td><td>{{ b.created|local }}<div class="hint">{{ b.by }}</div></td></tr>{% endfor %}</tbody>
+</table>
+</div>
+<p class="hint">Install, Update and Flash use the newest build.</p>
+{% else %}<div class="empty">None. Publish with <code>ddt {{ "build" if t.kind == "esp32" else "publish" }} {{ t.name }}</code>.</div>{% endif %}
+</section>
+{% if t.kind == "esp32" %}
+<section class="card">
+  <div class="card-header"><h2>Upload Firmware</h2></div>
+  <form method="post" action="/ddt/tools/{{ t.name }}/firmware" enctype="multipart/form-data" class="form">
+    <label>Image (.bin) <input type="file" name="image" accept=".bin" required></label>
+    <label>Label <input name="label" maxlength="40" placeholder="version or commit"></label>
+    <div class="form-actions"><button class="btn btn-primary">Upload</button></div>
+  </form>
+</section>
+{% endif %}
+
+<section>
+<h2 class="label">History</h2>
+{% set recent = history %}
+{% include "_jobs.html" %}
+</section>
+{% if t.catalog != "built-in" %}
+<section class="card danger-zone">
+  <div class="card-header"><h2>Delete Module</h2></div>
+  <p class="hint">Takes it and its builds out of the console. Remove it from every device first.</p>
+  <details class="confirm"><summary class="btn">Delete Module</summary><form method="post" action="/ddt/tools/{{ t.name }}/delete" class="inline"><button class="btn btn-danger">Delete {{ t.title }}</button></form></details>
+</section>
+{% endif %}
+</div>
+{% endblock %}

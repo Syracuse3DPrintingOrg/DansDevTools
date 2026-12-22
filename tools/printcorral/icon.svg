@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+  <title>PrintCorral</title>
+  <!-- source of icon-192.png and icon-512.png: the mark on a white tile with transparent corners -->
+  <rect width="64" height="64" rx="12" fill="#ffffff"/>
+  <g transform="translate(3.84 3.66) scale(0.88)">
+    <!-- printer body -->
+    <rect x="10" y="22" width="44" height="26" rx="5" fill="#1c1917"/>
+    <!-- one eye open, one winking, and the label slot -->
+    <circle cx="21" cy="32" r="3.4" fill="#ffffff"/>
+    <path d="M39.5 33Q43 29.4 46.5 33" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+    <rect x="16" y="38.5" width="30" height="2.5" rx="1.25" fill="#ffffff"/>
+    <!-- the label, stuck out like a tongue -->
+    <path d="M28 38.5V53a5 5 0 0 0 5 5H41a5 5 0 0 0 5-5V38.5Z" fill="#ffffff"/>
+    <path d="M28 41V53a5 5 0 0 0 5 5H41a5 5 0 0 0 5-5V38.5" fill="none" stroke="#1c1917" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M31 46.5h2v6h-2zM34 46.5h1v6h-1zM36 46.5h2.5v6H36zM39.5 46.5h1v6h-1zM41.5 46.5h1.5v6h-1.5z" fill="#1c1917"/>
+    <!-- the hat: crown, brim, band -->
+    <g fill="#d4762c">
+      <path d="M19 23L21.5 9C22.2 5.6 25 4.5 28 5.6L32 7.2L36 5.6C39 4.5 41.8 5.6 42.5 9L45 23Z"/>
+      <path d="M3 15C6 23 16 28 32 28C48 28 58 23 61 15C56 20 46 22.5 32 22.5C18 22.5 8 20 3 15Z"/>
+    </g>
+    <path d="M20.1 17H43.9L44.5 20.5H19.5Z" fill="#1c1917"/>
+  </g>
+</svg>

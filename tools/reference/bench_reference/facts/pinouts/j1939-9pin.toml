@@ -1,0 +1,55 @@
+title = "J1939 9 Pin Diagnostic Socket"
+group = "Serial"
+words = "j1939 j1708 deutsch 9 pin truck heavy duty hd10 diagnostic"
+says = "C is CAN high, D is CAN low, A is ground, B is battery."
+view = "Looking into the vehicle's socket, with the notch in the middle hole at the left"
+flip = "Looking at the tester's plug, with the key on the middle contact at the right"
+shape = "round"
+notes = [
+  "The black one runs at 250 kbit/s, the green one at 500 kbit/s. A black plug does not go into a green socket; a green plug goes into both.",
+  "Battery is 12 or 24 V, straight from the vehicle.",
+  "To find the way round: the notch in the middle hole points at F, and the rib on the outside of the shell is next to D.",
+  "The holes of C and J are smaller than the rest. In a green socket F is small too.",
+  "Some Caterpillar and Perkins engines have a socket with battery + on A and ground on B. Check with a meter first.",
+]
+pins = [["A", "Battery \u2212", "gnd", ""], ["B", "Battery +", "power", "12 or 24 V, unswitched"], ["C", "CAN H", "bus", "J1939 +"], ["D", "CAN L", "bus", "J1939 \u2212"], ["E", "Shield", "gnd", "CAN shield"], ["F", "J1708 +", "io", "Older trucks (J1587). A second CAN, high, on some"], ["G", "J1708 \u2212", "io", "Older trucks (J1587). A second CAN, low, on some"], ["H", "Maker's own", "nc", "Often a second CAN, high"], ["J", "Maker's own", "nc", "Often a second CAN, low"]]
+[at]
+A = [0, 0]
+B = [1.4, 0]
+C = [0.7, -0.7]
+D = [0, -1.4]
+E = [-1, -1]
+F = [-1.4, 0]
+G = [-1, 1]
+H = [0, 1.4]
+J = [0.7, 0.7]
+
+[[sources]]
+name = "TE Connectivity (Deutsch), drawing HD10-9-1939PE"
+url = "https://datasheet.lcsc.com/datasheet/pdf/260dbc8080b99bc028cda34a9c83695a.pdf?productCode=C5187511"
+face = "Vehicle socket, contact side at the left with the main rib at the top, and wire side at the right"
+
+[[sources]]
+name = "Amphenol Sine Systems, drawing AHD10-9-1939P"
+url = "https://docs.rs-online.com/1461/A700000006729023.pdf"
+face = "Vehicle socket, wire side at the left and contact side at the right, turned a quarter from the TE drawing"
+
+[[sources]]
+name = "Amphenol Sine Systems, drawing AHD16-9-1939S"
+url = "https://www.farnell.com/datasheets/1899075.pdf"
+face = "Tester plug, wire side with letters, and contact side with the key by the middle contact"
+
+[[sources]]
+name = "CSS Electronics, J1939 explained"
+url = "https://www.csselectronics.com/pages/j1939-explained-simple-intro-tutorial"
+face = "Vehicle socket from the front with the pin table, black and green types, and the Caterpillar socket"
+
+[[sources]]
+name = "Digi, Wireless Vehicle Bus Adapter, connector pinout"
+url = "https://digi.com/resources/documentation/digidocs/90001930/reference/r_hardware_connector_pinout.htm"
+face = "Table of pins A to J"
+
+[[sources]]
+name = "Perkins, 1106D troubleshooting manual"
+url = "https://www.manualslib.com/manual/1939899/Perkins-1106d.html?page=130"
+face = "Socket with battery + on A and ground on B, and 12 and 24 V readings"

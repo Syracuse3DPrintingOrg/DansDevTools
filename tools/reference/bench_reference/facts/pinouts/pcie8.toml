@@ -1,0 +1,26 @@
+title = "Graphics Card Power (PCIe 8 Pin)"
+group = "Power"
+words = "pcie pci-e gpu 8 pin 6 pin 6+2 graphics psu"
+says = "Ground is on the clip side, 12 V on the other. The opposite of a CPU plug."
+view = "Looking into the card's socket, with the clip at the top; also the plug from its wire side"
+flip = "Looking into the supply's plug, with the clip at the top"
+shape = "latch"
+rows = ["8 7 6 5", "4 3 2 1"]
+notes = ["150 W on 8 pins, 75 W on 6.", "The 6 pin plug: 1, 2 and 3 are 12 V, 4 and 6 ground, 5 sense. Pin 2 is empty on some."]
+pins = [["1", "12 V", "power", "", "yellow"], ["2", "12 V", "power", "", "yellow"], ["3", "12 V", "power", "", "yellow"], ["4", "Sense 1", "ctl", "Ground tells the card all 8 are in", "black"], ["5", "GND", "gnd", "", "black"], ["6", "Sense 0", "ctl", "Ground tells the card a plug is in", "black"], ["7", "GND", "gnd", "", "black"], ["8", "GND", "gnd", "", "black"]]
+colours = ["Wire"]
+
+[[sources]]
+name = "Intel, Desktop Platform Form Factors Power Supply Design Guide (336521)"
+url = "https://cdrdv2-public.intel.com/336521/336521_Rev2p1a.pdf"
+face = "Tables 5-4 to 5-6: pins and colours of the 6 and 8 pin plugs, and the sense pins"
+
+[[sources]]
+name = "Wikipedia, PCI Express"
+url = "https://en.wikipedia.org/wiki/PCI_Express"
+face = "6 and 8 pin sockets from the front, clip at the top"
+
+[[sources]]
+name = "MODDIY, PCIe 6-pin and 8-pin connectors explained"
+url = "https://help.moddiy.com/en/article/pcie-6-pin-and-8-pin-connectors-explained-k8fm4g/"
+face = "6 and 8 pin PCIe and CPU plugs, contact side, clip at the top"

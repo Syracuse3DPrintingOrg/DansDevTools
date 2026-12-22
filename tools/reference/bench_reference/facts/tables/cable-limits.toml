@@ -1,0 +1,55 @@
+title = "Cable Length Limits"
+group = "Buses"
+words = "cable length max distance rs485 can usb ethernet i2c modbus drop stub hdmi step dir"
+says = "Faster means shorter. These are the longest runs the standards and makers give."
+columns = ["Run", "Longest", "From"]
+notes = ["Rows that say rule of thumb are good practice, not a published limit."]
+rows = [
+  ["RS-485 Modbus trunk, up to 9600 baud", "1000 m, 26 AWG or thicker", "Modbus over Serial Line V1.02"],
+  ["RS-485 Modbus drop", "20 m; 40 m shared among the drops of one tap", "Modbus over Serial Line V1.02"],
+  ["CAN, 1 Mbit/s", "25 m", "CiA CANopen bit timing table"],
+  ["CAN, 800 kbit/s", "50 m", "CiA CANopen bit timing table"],
+  ["CAN, 500 kbit/s", "100 m", "CiA CANopen bit timing table"],
+  ["CAN, 250 kbit/s", "250 m", "CiA CANopen bit timing table"],
+  ["CAN, 125 kbit/s", "500 m", "CiA CANopen bit timing table"],
+  ["CAN, 50 kbit/s", "1000 m", "CiA CANopen bit timing table"],
+  ["CAN stub, 1 Mbit/s", "0.3 m", "ISO 11898, as TI SLLA270 gives it"],
+  ["Ethernet, copper", "100 m", "IEEE 802.3"],
+  ["USB 2.0, no hub", "5 m", "USB 2.0 specification"],
+  ["Step and direction to a servo drive", "3 m", "Delta ASDA-B3, Panasonic MINAS A6"],
+  ["I2C between boards", "0.5 m", "Rule of thumb: the limit is 400 pF, NXP UM10204"],
+  ["A switch on a 3.3 V input", "2 m", "Rule of thumb"],
+  ["24 V sensors and outputs", "30 m", "Rule of thumb: over this, add surge protection"],
+]
+
+[[sources]]
+name = "Modbus Organization, Modbus over Serial Line V1.02"
+url = "https://cars.uchicago.edu/software/epics/Modbus_over_serial_line_V1_02.pdf"
+
+[[sources]]
+name = "CAN in Automation, CANopen lower layers"
+url = "https://can-cia.org/can-knowledge/canopen-lower-layers"
+
+[[sources]]
+name = "Texas Instruments, SLLA270: Controller Area Network Physical Layer Requirements"
+url = "https://www.ti.com/lit/an/slla270/slla270.pdf"
+
+[[sources]]
+name = "Wikipedia, Ethernet over twisted pair"
+url = "https://en.wikipedia.org/wiki/Ethernet_over_twisted_pair"
+
+[[sources]]
+name = "Digi, Maximum length for a single USB cable"
+url = "https://www.digi.com/support/knowledge-base/what-is-the-maximum-length-allowable-for-a-single"
+
+[[sources]]
+name = "Delta, ASDA-B3 User Manual"
+url = "https://www.damencnc.com/userdata/file/6725-5_Delta__ASDA_B3_Manual_English_2024.pdf"
+
+[[sources]]
+name = "Panasonic, MINAS A6S Specifications"
+url = "https://mediap.industry.panasonic.eu/assets/custom-upload/Factory%20%26%20Automation/Industrial%20Motors/Manuals/mn_minas_a6s_specification_pid_en.pdf"
+
+[[sources]]
+name = "NXP, UM10204: I2C-bus specification"
+url = "https://www.nxp.com/docs/en/user-guide/UM10204.pdf"

@@ -1,0 +1,31 @@
+name = "vehicle"
+version = "0.1.1"
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/tools/vehicle"
+title = "Vehicle"
+description = "A scan tool for cars: is it healthy, what its codes mean, live values and charts, the brakes', airbags' and other modules' own codes, its CAN bus, and a history of each car with a report"
+port = 8950
+health = "/healthz"
+health_says = "ok"
+kiosk = "/panel"
+summary = "/api/summary"
+category = "Machines"
+groups = ["dialout"]
+writes = "With writes on, clears the engine's trouble codes (OBD-II service 04), after a snapshot was kept, with the car standing still and a long press. Without them it asks questions as any scan tool does, after a go-ahead given once on its screen: values, codes and part numbers. It never codes, unlocks, resets or flashes a module."
+notes = "Needs a CAN adapter with candleLight firmware (or a CANable as it ships), or an ELM327 or STN plug with USB. It switches a CAN adapter on itself, through a small helper that holds CAP_NET_ADMIN, and off again two minutes after the page is left; it listens first. Bus Monitor can use the same adapter, but only one of the two may choose the speed. VINs stay in /var/lib/vehicle, and only the part that thousands of cars share is sent to NHTSA, when a person asks for the model. /panel?demo=1 shows it on a made-up car."
+
+[[accessories]]
+name = "USB CAN adapter (CANable 2.0 or candleLight, gs_usb)"
+usb = "1d50:606f"
+note = "With an OBD-II cable to bare wires: pin 6 to CAN H, 14 to CAN L, 5 to GND, and its 120 ohm switch off. Everything in the tool works with it. PCAN, Kvaser and CH340 USB-CAN Analyzers do not."
+
+[[accessories]]
+name = "CANable 2.0 as it ships (serial-line firmware)"
+usb = "16d0:117e"
+note = "Works in this tool as it is. With candleLight firmware from its maker's updater page other tools can use it too."
+
+[[accessories]]
+name = "OBD-II plug with an STN chip (OBDLink SX or EX, vLinker FS)"
+usb = "0403:6015"
+note = "For every car since 1996, the ones from before CAN included. It cannot show the whole bus."

@@ -1,0 +1,29 @@
+name = "nfc"
+version = "0.1.1"
+author = "Syracuse3DPrinting"
+license = "MIT"
+homepage = "https://github.com/Syracuse3DPrintingOrg/DansDevTools/tree/main/tools/nfc"
+title = "NFC Tags"
+description = "Reads, writes, copies, protects and locks NFC tags with a PN532 reader, one at a time or a whole stack from a list"
+port = 8900
+health = "/healthz"
+health_says = "ok"
+kiosk = "/panel"
+summary = "/api/summary"
+category = "Radio"
+groups = ["i2c", "dialout"]
+writes = "Lets the page change the tag on the reader: write it, copy to it, erase it, lock it for good, and set or remove its password, one tag at a time or a stack of them. Without it the tool reads tags and names them. It never writes a card's number and leaves cards with keys of their own alone."
+notes = "Needs a PN532 module on the header's I2C pins (switches: 1 on, 2 off; VCC to pin 1, GND to 6, SDA to 3, SCL to 5) or on a USB serial adapter (both switches off). The screen asks once whether what it found is the reader, because I/O expander chips share its I2C address and opening a serial port restarts many boards. I2C has to be on (dtparam=i2c_arm=on) and i2c-dev loaded. It does not read 125 kHz cards. /panel?demo=1 shows it with made-up tags."
+
+[[accessories]]
+name = "PN532 NFC module (Elechouse V3 or V4, or a copy of it)"
+note = "About $8 to $24. Not the RC522, PN5180 or PN7160, which are other chips."
+
+[[accessories]]
+name = "USB serial adapter, 3.3 V (CP2102)"
+usb = "10c4:ea60"
+note = "Only to use the reader without the header. Any USB serial adapter works. One with a serial number is found again by itself."
+
+[[accessories]]
+name = "NTAG213 or NTAG215 stickers"
+note = "What phones read best. MIFARE Classic cards work here too, but not with iPhones and some Android phones."

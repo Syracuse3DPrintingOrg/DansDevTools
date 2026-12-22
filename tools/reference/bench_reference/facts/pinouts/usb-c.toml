@@ -1,0 +1,38 @@
+title = "USB-C Socket"
+group = "USB"
+words = "usb c type-c pd power delivery cc sbu thunderbolt"
+says = "The same either way up. CC1 and CC2 tell which way the cable is in, and how much power there is."
+view = "Looking into the socket"
+flip = "Looking at the plug's end"
+shape = "usb-c"
+rows = ["A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 A12", "B12 B11 B10 B9 B8 B7 B6 B5 B4 B3 B2 B1"]
+notes = [
+  "A device that takes 5 V needs 5.1 k\u03A9 from CC1 to ground and another from CC2 to ground. Without them many chargers give nothing.",
+  "A host's pull-up from CC to 5 V says what it offers: 56 k\u03A9 the USB default, 22 k\u03A9 1.5 A, 10 k\u03A9 3 A.",
+  "VBUS is 5 V until a device asks for more. With Power Delivery it can be 9, 15, 20 V, and up to 48 V.",
+  "A cable's plug has no B6 and B7. Its B5 is VCONN, power for the chip in the cable.",
+]
+pins = [
+  ["A1", "GND", "gnd", ""], ["A2", "TX1+", "io", "SuperSpeed pair"], ["A3", "TX1\u2212", "io", "SuperSpeed pair"], ["A4", "VBUS", "power", "5 V, or what Power Delivery agreed"], ["A5", "CC1", "ctl", "Configuration channel"], ["A6", "D+", "bus", "USB 2"], ["A7", "D\u2212", "bus", "USB 2"], ["A8", "SBU1", "io", "Sideband"], ["A9", "VBUS", "power", ""], ["A10", "RX2\u2212", "io", "SuperSpeed pair"], ["A11", "RX2+", "io", "SuperSpeed pair"], ["A12", "GND", "gnd", ""],
+  ["B1", "GND", "gnd", ""], ["B2", "TX2+", "io", "SuperSpeed pair"], ["B3", "TX2\u2212", "io", "SuperSpeed pair"], ["B4", "VBUS", "power", ""], ["B5", "CC2", "ctl", "Configuration channel"], ["B6", "D+", "bus", "USB 2, joined to A6 on the board"], ["B7", "D\u2212", "bus", "USB 2, joined to A7 on the board"], ["B8", "SBU2", "io", "Sideband"], ["B9", "VBUS", "power", ""], ["B10", "RX1\u2212", "io", "SuperSpeed pair"], ["B11", "RX1+", "io", "SuperSpeed pair"], ["B12", "GND", "gnd", ""],
+]
+
+[[sources]]
+name = "USB-IF, USB Type-C specification, release 2.0"
+url = "https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf"
+face = "Figure 2-1, socket from the front, and figure 2-2, plug from the front. Tables 4-24 and 4-25 for CC"
+
+[[sources]]
+name = "KiCad, USB_C_Receptacle_Molex_105450-0101 footprint"
+url = "https://gitlab.com/kicad/libraries/kicad-footprints/-/blob/master/Connector_USB.pretty/USB_C_Receptacle_Molex_105450-0101.kicad_mod"
+face = "Pads from above with the opening at the bottom, A1 and B12 at the left"
+
+[[sources]]
+name = "USB-IF, USB Power Delivery"
+url = "https://www.usb.org/usb-charger-pd"
+face = "Text on 28, 36 and 48 V"
+
+[[sources]]
+name = "Wikipedia, USB Power Delivery"
+url = "https://en.wikipedia.org/wiki/USB_Power_Delivery"
+face = "Table of the voltages"

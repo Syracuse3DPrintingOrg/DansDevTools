@@ -1,0 +1,43 @@
+title = "RJ11, RJ14 and RJ12 Phone Jack"
+group = "Network"
+words = "rj11 rj12 rj14 rj25 6p4c 6p6c 6p2c phone telephone line"
+says = "Line 1 is the middle pair, 3 and 4. Line 2 is 2 and 5, line 3 is 1 and 6."
+view = "Looking into the jack, with the slot for the clip at the bottom"
+flip = "Looking at the plug's end, with the clip at the bottom"
+shape = "rj"
+rows = ["1 2 3 4 5 6"]
+notes = [
+  "A phone line rings with about 90 V AC. Do not touch bare wires.",
+  "Flat phone cords are crossed end to end: 1 goes to 6, 2 to 5, 3 to 4. Used to carry power, they swap + and \u2212.",
+  "RJ11 fits two contacts, RJ14 four, RJ25 (often called RJ12) six, all in the same size of plug.",
+  "The colours of 1 and 6 differ from cable to cable.",
+]
+pins = [
+  ["1", "Tip 3", "io", "Third line", "white"], ["2", "Tip 2", "io", "Second line", "black"], ["3", "Ring 1", "bus", "First line, about \u221248 V when idle", "red"], ["4", "Tip 1", "bus", "First line, near ground", "green"], ["5", "Ring 2", "io", "Second line", "yellow"], ["6", "Ring 3", "io", "Third line", "blue"],
+]
+colours = ["Old US colours"]
+
+[[sources]]
+name = "Wikipedia, Registered jack"
+url = "https://en.wikipedia.org/wiki/Registered_jack"
+face = "Table of positions, tip and ring, and old colours. In words: 1 to 6 from left to right, cable entry towards you, clip down"
+
+[[sources]]
+name = "Wikipedia, Modular connector"
+url = "https://en.wikipedia.org/wiki/Modular_connector"
+face = "In words: seen head on with the clip at the bottom, a jack has contact 1 at the left and a plug at the right"
+
+[[sources]]
+name = "KiCad, footprint RJ12_Amphenol_54601-x06"
+url = "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Connector_RJ.pretty/RJ12_Amphenol_54601-x06_Horizontal.kicad_mod"
+face = "Jack from above, clip slot at the board: 1 to 6 from left to right as seen from the opening"
+
+[[sources]]
+name = "Apache Point Observatory, RJ11 basics"
+url = "https://newapo.apo.nmsu.edu/mainpage/sdss/rj11basics/"
+face = "In words: a phone cord joins pin 1 to pin 6 of the other end"
+
+[[sources]]
+name = "Wikipedia, Ringing (telephony)"
+url = "https://en.wikipedia.org/wiki/Ringing_(telephony)"
+face = "Ringing voltage and the \u221248 V supply"

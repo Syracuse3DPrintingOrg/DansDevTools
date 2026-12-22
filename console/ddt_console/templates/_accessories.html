@@ -1,0 +1,5 @@
+{% import "_ui.html" as ui %}
+{% for a in i.accessories %}
+<div>{{ a.name }}{% if a.seen == "plugged" %} <span class="badge badge-success">Plugged in</span>{% elif a.seen == "attached" %} <span class="badge badge-success">Attached</span>{% elif a.seen == "missing" %} <span class="badge badge-warning">Not seen</span>{% endif %}</div>
+{% else %}<span class="hint">None</span>{% endfor %}
+{% if i.missing %}<div class="warn">Needs {{ i.missing|join(", ") }}</div>{% endif %}

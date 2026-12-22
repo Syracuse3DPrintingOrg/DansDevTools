@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ "Add Device" if new else device.name ~ " configuration" }}{% endblock %}
+{% block body %}
+{% set c = device.config or {} %}
+<div class="page-header"><div><h1>{{ "Add Device" if new else "Configuration" }}</h1><p class="hint">{{ "A Pi, an ESP32 board or a server the console should know about." if new else "Hardware, access and notes for " ~ device.name ~ "." }}</p></div></div>
+{% if new %}<p class="hint">To set up a new Raspberry Pi, server or ESP32 board step by step, use <a href="/ddt/setup">Add Device</a>.</p>{% endif %}
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="post" class="form">
+<fieldset>
+<legend>Device</legend>
+<label>Short name <input name="slug" value="{{ device.slug }}" required pattern="[a-z0-9][a-z0-9\-]*" maxlength="41"> <span class="hint">Used in addresses, for example bench-pi.</span></label>
+<label>Display name <input name="name" value="{{ device.name }}" maxlength="60"></label>
+<label>Role
+  <select name="role">{% for k, v in ROLES.items() %}<option value="{{ k }}"{% if device.role == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+<span class="hint">Production devices are watched only. Nothing is installed on them from here.</span></label>
+<label>Kind
+  <select name="kind">{% for k, v in KINDS.items() %}<option value="{{ k }}"{% if device.kind == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+</label>
+<label>Address <input name="address" value="{{ device.address }}" required maxlength="253"></label>
+<label>Check port <input name="probe_port" value="{{ device.probe_port }}" inputmode="numeric" maxlength="5"> <span class="hint">The port tried to see whether the device is online. Blank: 22 for a Pi or server, 6053 (ESPHome API) for an ESP32.</span></label>
+</fieldset>
+
+<fieldset>
+<legend>Use</legend>
+<label>In use for <input name="purpose" value="{{ c.purpose or "" }}" maxlength="120"> <span class="hint">What the device does when no tool from the console is running, for example a vacuum bench run by hand.</span></label>
+<label>Web page <input name="web_url" value="{{ c.web_url or "" }}" maxlength="300" placeholder="http://192.0.2.10:8080/"> <span class="hint">The address of that service's page, if it has one.</span></label>
+</fieldset>
+
+<fieldset>
+<legend>Hardware</legend>
+<label>Screen
+  <select name="screen">{% for s in screens %}<option value="{{ s }}"{% if (c.screen or "") == s %} selected{% endif %}>{{ s or "None (headless)" }}</option>{% endfor %}</select>
+</label>
+<label>Rotation
+  <select name="rotation">{% for r in rotations %}<option value="{{ r }}"{% if (c.rotation or "0") == r %} selected{% endif %}>{{ r }}°</option>{% endfor %}</select>
+</label>
+<label>Other hardware <textarea name="accessories" rows="3">{{ (c.accessories or [])|join("\n") }}</textarea> <span class="hint">One per line, for anything not in Add-ons (a case, a fan, a HAT).</span></label>
+<label>Features <input name="tags" value="{{ (c.tags or [])|join(" ") }}" maxlength="400"> <span class="hint">Words a tool can ask for, for example usb3 or camera. A screen counts as screen.</span></label>
+<label>Board <input name="board" value="{{ c.board or "" }}" maxlength="80"></label>
+<label>Power supply <input name="power" value="{{ c.power or "" }}" maxlength="80"></label>
+<label>Location <input name="location" value="{{ c.location or "" }}" maxlength="80"></label>
+<label>Notes <textarea name="notes" rows="4">{{ c.notes or "" }}</textarea></label>
+</fieldset>
+
+<fieldset>
+<legend>Access</legend>
+<label>SSH user <input name="ssh_user" value="{{ device.ssh_user }}" maxlength="32"></label>
+<label>SSH port <input name="ssh_port" value="{{ device.ssh_port }}" inputmode="numeric" maxlength="5"></label>
+<label>SSH key <input name="ssh_key" value="{{ device.ssh_key }}" maxlength="80"> <span class="hint">The name of a key file in the console's secrets folder. ssh_key is the console's own deploy key.</span></label>
+<label>OTA port <input name="ota_port" value="{{ device.ota_port }}" inputmode="numeric" maxlength="5"></label>
+<label>OTA password <input name="ota_secret" value="{{ device.ota_secret }}" maxlength="80"></label>
+<label>OTA encryption key <input name="ota_noise_secret" value="{{ device.ota_noise_secret }}" maxlength="80"> <span class="hint">ESP32 only. Credential names, written to the secrets folder when the console is deployed. The values never appear here.</span></label>
+</fieldset>
+<div class="form-actions"><button class="btn btn-primary">{{ "Add Device" if new else "Save" }}</button>
+<a class="btn btn-ghost" href="{{ '/ddt/' if new else '/ddt/devices/' ~ device.slug }}">Cancel</a></div>
+</form>
+{% if not new %}
+<section class="card danger-zone">
+  <div class="card-header"><h2>Delete Device</h2></div>
+  <p class="hint">Removes the device and its readings from the console. Nothing on the device changes.</p>
+  <details class="confirm"><summary class="btn">Delete Device</summary><form method="post" action="/ddt/devices/{{ device.slug }}/delete" class="inline"><button class="btn btn-danger">Delete {{ device.name }}</button></form></details>
+</section>
+{% endif %}
+{% endblock %}

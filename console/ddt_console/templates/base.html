@@ -1,0 +1,37 @@
+{% import "_ui.html" as ui %}
+<!doctype html>
+<html lang="en" {{ uibroker_attrs | safe }}>
+<head>
+{% include "_head.html" %}
+<link rel="icon" href="/ddt/static/favicon.ico" sizes="32x32">
+<link rel="icon" href="/ddt/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ddt/static/apple-touch-icon.png">
+<title>{% block title %}{{ title or "Devices" }}{% endblock %} · DDT</title>
+</head>
+<body>
+<div class="app shell">
+  <header class="app-header bar">
+    <a class="bar-brand" href="/ddt/">DDT</a>
+    {% if not bare %}<nav class="bar-nav" aria-label="Main">
+      {% for key, label, href in (("overview", "Devices", "/ddt/"), ("tools", "Tools", "/ddt/tools"), ("addons", "Add-ons", "/ddt/addons"), ("hardware", "Hardware", "/ddt/hardware"), ("activity", "Activity", "/ddt/activity")) %}
+      <a href="{{ href }}"{% if nav == key %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>{% endif %}
+    <span class="spacer"></span>
+    {% if not bare %}<button class="bar-btn" id="search-open" type="button" aria-label="Search" title="Search (/)">{{ ui.icon("search") }}</button>
+    <a class="bar-btn" href="/ddt/settings" aria-label="Settings" title="Settings"{% if nav == "settings" %} aria-current="page"{% endif %}>{{ ui.icon("settings") }}</a>{% endif %}
+    {% include "_theme.html" %}
+  </header>
+  <main class="app-main">
+    {% block body %}{% endblock %}
+  </main>
+  <footer class="foot hint">Dan's Dev Tools {{ version }}, for hobby use only. {% if not bare %}<a href="/ddt/about">About and Licences</a>{% endif %}</footer>
+</div>
+<dialog id="search" class="search" aria-label="Search">
+  <input id="search-text" type="search" placeholder="A tool, a device or a page" autocomplete="off" spellcheck="false" aria-label="Search">
+  <div id="search-list" class="search-list"></div>
+</dialog>
+<script src="/ddt/static/console.js?v={{ asset_version }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

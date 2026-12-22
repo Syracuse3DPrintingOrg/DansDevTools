@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ ACTIONS.get(j.action, j.action) }} {{ j.tool }}{% endblock %}
+{% set nav = "activity" %}
+{% block body %}
+<div class="page-header">
+  <div>
+    <h1>{{ ACTIONS.get(j.action, j.action) }}{% if j.tool %} {{ j.tool }}{% endif %} on {{ j.device_name }} {{ ui.job(j.state, "state") }}</h1>
+    <p class="hint">Started {{ j.created|local }}{% if j.by %} by {{ j.by }}{% endif %}.</p>
+  </div>
+  <div class="actions">{% if device_slug %}<a class="btn" href="/ddt/devices/{{ device_slug }}">Back to {{ j.device_name }}</a>{% endif %}</div>
+</div>
+<pre id="log" class="log" data-job="{{ j.id }}" data-state="{{ j.state }}">{{ j.log }}</pre>
+<script src="/ddt/static/job.js?v={{ asset_version }}"></script>
+{% endblock %}

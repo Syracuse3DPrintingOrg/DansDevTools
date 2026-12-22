@@ -1,0 +1,25 @@
+title = "Micro USB Socket"
+group = "USB"
+words = "micro usb micro-b phone otg mini"
+says = "1 is 5 V, 5 is ground. Pin 4 tied to ground makes a phone act as the host."
+view = "Looking into the socket, with the wide side at the top"
+flip = "Looking at the plug's end, with the wide side at the top"
+shape = "usb-micro"
+rows = ["1 2 3 4 5"]
+notes = ["Mini-B has the same five in the same order."]
+pins = [["1", "VBUS", "power", "5 V", "red"], ["2", "D\u2212", "bus", "", "white"], ["3", "D+", "bus", "", "green"], ["4", "ID", "ctl", "Free in a normal cable, tied to ground in an OTG adapter"], ["5", "GND", "gnd", "", "black"]]
+
+[[sources]]
+name = "USB-IF, Micro-USB specification 1.01 (in the USB 2.0 archive)"
+url = "https://www.usb.org/sites/default/files/usb_20_20240927.zip"
+face = "Figure 4-12, into the socket with the wide side at the top: 1 at the left. Figure 4-7, plug end: 1 at the right"
+
+[[sources]]
+name = "KiCad, USB_Micro-B_Molex-105017-0001 footprint"
+url = "https://gitlab.com/kicad/libraries/kicad-footprints/-/blob/master/Connector_USB.pretty/USB_Micro-B_Molex-105017-0001.kicad_mod"
+face = "Pads from above with the opening at the bottom, 1 at the left"
+
+[[sources]]
+name = "USB-IF, Mini-B engineering change notice (in the USB 2.0 archive)"
+url = "https://www.usb.org/sites/default/files/usb_20_20240927.zip"
+face = "Figure 6-11, into the Mini-B socket with the wide side at the top: 1 at the left"
