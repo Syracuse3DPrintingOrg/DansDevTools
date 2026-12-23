@@ -47,7 +47,8 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 if [ "$PASSWORD" = stdin ]; then IFS= read -r NEW_PASSWORD || true; fi
 if [ "$(id -u)" -ne 0 ]; then
   command -v sudo >/dev/null || fail "Run this as root, or install sudo"
-  sudo -v || fail "This needs administrator rights"
+  # sudo -v alone asks for a password also where none is needed, when the login is in the sudo group as well.
+  sudo -n true 2>/dev/null || sudo -v || fail "This needs administrator rights"
 fi
 
 if [ "$REMOVE" = yes ]; then

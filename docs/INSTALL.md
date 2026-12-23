@@ -102,4 +102,4 @@ A file in the secrets folder (`/etc/ddt-console-secrets`, or `/secrets` in the c
 
 1. Copy `deploy/target.local.env.example` to `deploy/target.local.env` and set the host and folder.
 2. On the host, create `<folder>/ddt.env` from `deploy/ddt.env.example`, and `<folder>/secrets/` (owned by uid 99, mode 600 files) if you bring keys of your own.
-3. Run `deploy/deploy.sh v0.19.1`, or `HEAD`. It keeps a copy of the database and waits for the new version to answer.
+3. Run `deploy/deploy.sh v0.19.2`, or `HEAD`. It keeps a copy of the database and waits for the new version to answer.
