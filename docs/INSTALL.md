@@ -8,7 +8,7 @@ DDT has two parts: the **console**, a web page where devices and tools are manag
 | One server or PC | `./install.sh` on it | The same. Tools for the 40-pin header are left out |
 | A server and one or more Pis | `./install.sh --console-only` on the server, or Docker | Add Device, Raspberry Pi, for each Pi |
 
-Tested so far on Debian 13 on a PC. The tools themselves run every day on a Raspberry Pi 4 and a Compute Module 5, and the installer has not been tried on a Raspberry Pi yet: please report what you find.
+Tested on a Raspberry Pi 3 B+ with 1 GB of memory and a fresh Raspberry Pi OS Lite (64-bit), and on a PC with a fresh Debian 13. On that Pi the console took about three minutes and the six tools ticked for a small device about six more.
 
 ## Requirements
 
@@ -20,6 +20,7 @@ Tested so far on Debian 13 on a PC. The tools themselves run every day on a Rasp
 ## On a Raspberry Pi or a server
 
 ```bash
+sudo apt-get update && sudo apt-get install -y git
 git clone https://github.com/Syracuse3DPrintingOrg/DansDevTools.git
 cd DansDevTools
 ./install.sh
@@ -101,4 +102,4 @@ A file in the secrets folder (`/etc/ddt-console-secrets`, or `/secrets` in the c
 
 1. Copy `deploy/target.local.env.example` to `deploy/target.local.env` and set the host and folder.
 2. On the host, create `<folder>/ddt.env` from `deploy/ddt.env.example`, and `<folder>/secrets/` (owned by uid 99, mode 600 files) if you bring keys of your own.
-3. Run `deploy/deploy.sh v0.19.0`, or `HEAD`. It keeps a copy of the database and waits for the new version to answer.
+3. Run `deploy/deploy.sh v0.19.1`, or `HEAD`. It keeps a copy of the database and waits for the new version to answer.

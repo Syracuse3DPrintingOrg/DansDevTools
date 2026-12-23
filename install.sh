@@ -13,6 +13,8 @@
 # /etc/ddt-console.env, the service and the user ddt-console, the command ddt-console, and,
 # for the tools, the login ddt-deploy (see ddtlib/login.py) and /opt/ddt.
 set -euo pipefail
+# What is installed has to be readable by the services, whatever the person running this has set.
+umask 022
 
 APP=/opt/ddt-console
 PYTHON=/opt/ddt-python
@@ -117,7 +119,7 @@ EOF
 fi
 [ -z "$PORT" ] || as_root sed -i "s|^DDT_PORT=.*|DDT_PORT=$PORT|" "$SETTINGS"
 [ -z "$LISTEN" ] || as_root sed -i "s|^DDT_LISTEN=.*|DDT_LISTEN=$LISTEN|" "$SETTINGS"
-PORT="$(sed -n 's/^DDT_PORT=//p' "$SETTINGS")"
+PORT="$(as_root sed -n 's/^DDT_PORT=//p' "$SETTINGS")"
 
 as_root tee "$UNIT" >/dev/null <<EOF
 [Unit]
@@ -197,7 +199,7 @@ as_root systemctl restart ddt-console.service
 for _ in $(seq 60); do
   if curl -fs -m 2 -H 'Host: localhost' "http://127.0.0.1:$PORT/ddt/healthz" >/dev/null 2>&1; then
     at="$(hostname -I 2>/dev/null | awk '{print $1}')"
-    if grep -q '^DDT_LISTEN=127\.' "$SETTINGS"; then at=127.0.0.1; fi
+    if as_root grep -q '^DDT_LISTEN=127\.' "$SETTINGS"; then at=127.0.0.1; fi
     say "The console is at http://${at:-127.0.0.1}:$PORT/"
     if [ "$LATER" = yes ]; then echo "Set its password first: sudo ddt-console password"; fi
     if [ "$ADDED" = yes ]; then echo "It installs the tools now, one after another. Activity shows how far it is."; fi

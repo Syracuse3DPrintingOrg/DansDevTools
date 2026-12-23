@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `install.sh` works for a login whose new files are private to it, and picks up
+  where it stopped when it is run again.
+- The installation guide installs git first, which Raspberry Pi OS Lite does not
+  have. Tried on a Raspberry Pi 3 B+ from a freshly written card.
 - DDT is now Dan's Dev Tools, under the MIT License, and can be installed by
   anybody. `./install.sh` puts the console and its tools on a Raspberry Pi, a
   server or both, and `docker compose up` runs the console in Docker. See

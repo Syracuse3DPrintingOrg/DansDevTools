@@ -14,6 +14,7 @@ when it is done. 23 tools come with it, and you can add your own.
 On a Raspberry Pi, or a server with 64-bit Debian or Ubuntu:
 
 ```bash
+sudo apt-get update && sudo apt-get install -y git
 git clone https://github.com/Syracuse3DPrintingOrg/DansDevTools.git
 cd DansDevTools
 ./install.sh

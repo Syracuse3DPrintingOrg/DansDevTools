@@ -1,6 +1,6 @@
 [project]
 name = "ddt-console"
-version = "0.19.0"
+version = "0.19.1"
 description = "DDT console: the bench devices, their tools, deploys and the tool viewer"
 requires-python = ">=3.12"
 dependencies = [
